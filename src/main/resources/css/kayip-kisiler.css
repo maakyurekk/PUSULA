@@ -1,0 +1,143 @@
+
+.record-page {
+    -fx-background-color: #181d23;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+}
+
+.page-title {
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e1e5e9;
+}
+
+.stat-panel {
+    -fx-background-color: #20262d;
+    -fx-border-color: #343d46;
+    -fx-padding: 16px;
+}
+
+.stat-value,
+.stat-orange,
+.stat-green {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.stat-value {
+    -fx-text-fill: #e1e5e9;
+}
+
+.stat-orange {
+    -fx-text-fill: #d99546;
+}
+
+.stat-green {
+    -fx-text-fill: #55b881;
+}
+
+.text-field,
+.text-area,
+.combo-box,
+.date-picker {
+    -fx-background-color: #14191e;
+    -fx-border-color: #39434d;
+    -fx-background-radius: 2px;
+    -fx-border-radius: 2px;
+    -fx-text-fill: #e1e5e9;
+    -fx-prompt-text-fill: #89949f;
+}
+
+.text-field {
+    -fx-padding: 9px;
+}
+
+.text-field:focused {
+    -fx-border-color: #d99546;
+}
+
+.table-view {
+    -fx-background-color: #1b2229;
+    -fx-border-color: #343d46;
+    -fx-table-cell-border-color: #303942;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #252d35;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #cbd2d9;
+    -fx-padding: 12px 5px;
+}
+
+.table-row-cell {
+    -fx-background-color: #1b2229;
+    -fx-cell-size: 42px;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #20262d;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #59462f;
+}
+
+.table-cell {
+    -fx-text-fill: #d5dae0;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.danger-button {
+    -fx-background-color: #713d3d;
+    -fx-background-radius: 2px;
+    -fx-text-fill: #ffffff;
+    -fx-padding: 9px 16px;
+    -fx-cursor: hand;
+}
+
+.danger-button:hover {
+    -fx-background-color: #984444;
+}
+
+.record-dialog {
+    -fx-background-color: #181d23;
+}
+
+.record-dialog .header-panel {
+    -fx-background-color: #20262d;
+}
+
+.record-dialog .label {
+    -fx-text-fill: #d5dae0;
+}
+
+.record-dialog .scroll-pane,
+.record-dialog .scroll-pane .viewport {
+    -fx-background-color: #181d23;
+}
+
+.record-dialog .text-area .content {
+    -fx-background-color: #14191e;
+}
+
+.record-dialog .combo-box .list-cell {
+    -fx-text-fill: #d5dae0;
+    -fx-background-color: #20262d;
+}
+
+.record-dialog .button {
+    -fx-background-color: #303942;
+    -fx-text-fill: #e1e5e9;
+    -fx-background-radius: 2px;
+    -fx-padding: 8px 18px;
+}
+
+.record-dialog .button:default {
+    -fx-background-color: #d99546;
+    -fx-text-fill: #14191e;
+}

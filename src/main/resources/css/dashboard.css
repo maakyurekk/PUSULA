@@ -1,0 +1,686 @@
+
+@import "operasyon-merkezi.css";
+
+/* GENEL */
+
+.root {
+
+    -fx-background-color: #181d23;
+
+    -fx-font-family: "Segoe UI";
+
+    -fx-font-size: 13px;
+
+    -fx-accent: #d99546;
+
+    -fx-focus-color: #d99546;
+
+    -fx-faint-focus-color: transparent;
+}
+
+.label {
+
+    -fx-text-fill: #dce1e6;
+}
+
+.button {
+
+    -fx-cursor: hand;
+
+    -fx-background-radius: 0;
+
+    -fx-border-radius: 0;
+
+    -fx-focus-traversable: false;
+}
+
+/* UST PANEL */
+
+.top-bar {
+
+    -fx-background-color: #20262d;
+
+    -fx-border-color: #39424c;
+
+    -fx-border-width: 0 0 1 0;
+}
+
+.app-title {
+
+    -fx-font-size: 29px;
+
+    -fx-font-weight: bold;
+
+    -fx-text-fill: #d99546;
+}
+
+.app-description {
+
+    -fx-font-size: 9px;
+
+    -fx-font-weight: bold;
+
+    -fx-text-fill: #89949f;
+}
+
+.top-subtitle {
+
+    -fx-font-size: 15px;
+
+    -fx-font-weight: bold;
+
+    -fx-text-fill: #e1e5e9;
+}
+
+/* SOL MENU */
+
+.sidebar {
+
+    -fx-background-color: #1b2229;
+
+    -fx-border-color: #303942;
+
+    -fx-border-width: 0 1 0 0;
+}
+
+.section-title {
+
+    -fx-font-size: 11px;
+
+    -fx-font-weight: bold;
+
+    -fx-text-fill: #a5afb9;
+}
+
+.sidebar-brand {
+
+    -fx-font-size: 19px;
+
+    -fx-font-weight: bold;
+
+    -fx-text-fill: #d99546;
+}
+
+.nav-button {
+
+    -fx-background-color: transparent;
+
+    -fx-text-fill: #bfc7d0;
+
+    -fx-alignment: CENTER_LEFT;
+
+    -fx-font-size: 13px;
+
+    -fx-padding: 13 12 13 12;
+
+    -fx-border-color: transparent;
+
+    -fx-border-width: 0 0 0 3;
+}
+
+.nav-button:hover {
+
+    -fx-background-color: #2b333c;
+
+    -fx-text-fill: #ffffff;
+}
+
+.nav-active {
+
+    -fx-background-color: #34312d;
+
+    -fx-text-fill: #e4a85f;
+
+    -fx-font-size: 13px;
+
+    -fx-font-weight: bold;
+
+    -fx-alignment: CENTER_LEFT;
+
+    -fx-padding: 13 12 13 12;
+
+    -fx-border-color: #d99546;
+
+    -fx-border-width: 0 0 0 3;
+}
+
+.nav-active:hover {
+
+    -fx-background-color: #40392f;
+}
+
+/* MERKEZ */
+
+.workspace {
+
+    -fx-background-color: #181d23;
+}
+
+.statistics-container {
+
+    -fx-background-color: #181d23;
+}
+
+.operasyon-istatistikler {
+
+    -fx-background-color: #181d23;
+
+    -fx-padding: 12;
+
+    -fx-spacing: 10;
+}
+
+.operasyon-stat {
+
+    -fx-background-color: #20262d;
+
+    -fx-border-color: #343e48;
+
+    -fx-border-width: 1;
+
+    -fx-background-radius: 0;
+
+    -fx-border-radius: 0;
+}
+
+.map-toolbar {
+
+    -fx-background-color: #252c33;
+
+    -fx-border-color: #39424c;
+
+    -fx-border-width: 1 0 1 0;
+}
+
+.map-container {
+
+    -fx-background-color: #181d23;
+}
+
+/* SAG PANEL */
+
+.right-panel {
+
+    -fx-background-color: #20262d;
+}
+
+.right-scroll {
+
+    -fx-background-color: #20262d;
+
+    -fx-background: #20262d;
+
+    -fx-border-color: #39424c;
+
+    -fx-border-width: 0 0 0 1;
+
+    -fx-padding: 0;
+}
+
+.right-scroll > .viewport {
+
+    -fx-background-color: #20262d;
+}
+
+.coordinate-panel {
+
+    -fx-background-color: #20262d;
+
+    -fx-border-color: #39424c;
+
+    -fx-border-width: 1 0 0 0;
+}
+
+.operasyon-panel {
+
+    -fx-background-color: #20262d;
+}
+
+.coordinate-value {
+
+    -fx-font-family: "Consolas";
+
+    -fx-font-size: 17px;
+
+    -fx-font-weight: bold;
+
+    -fx-text-fill: #d99546;
+}
+
+/* YAZILAR */
+
+.muted-label {
+
+    -fx-font-size: 11px;
+
+    -fx-text-fill: #89949f;
+}
+
+.value-label {
+
+    -fx-font-size: 14px;
+
+    -fx-font-weight: bold;
+
+    -fx-text-fill: #e1e5e9;
+}
+
+.online-label {
+
+    -fx-font-size: 11px;
+
+    -fx-text-fill: #55b881;
+}
+
+/* BUTONLAR */
+
+.tool-button {
+
+    -fx-background-color: #303942;
+
+    -fx-border-color: #46515d;
+
+    -fx-border-width: 1;
+
+    -fx-text-fill: #dce1e6;
+
+    -fx-font-size: 12px;
+
+    -fx-padding: 8 12 8 12;
+}
+
+.tool-button:hover {
+
+    -fx-background-color: #404b57;
+
+    -fx-border-color: #64717d;
+
+    -fx-text-fill: #ffffff;
+}
+
+.tool-button:pressed {
+
+    -fx-background-color: #252c33;
+}
+
+.zoom-button {
+
+    -fx-background-color: #303942;
+
+    -fx-border-color: #46515d;
+
+    -fx-border-width: 1;
+
+    -fx-text-fill: #e1e5e9;
+
+    -fx-font-size: 16px;
+
+    -fx-font-weight: bold;
+
+    -fx-min-width: 34px;
+
+    -fx-min-height: 32px;
+
+    -fx-padding: 3 8 3 8;
+}
+
+.zoom-button:hover {
+
+    -fx-background-color: #d99546;
+
+    -fx-text-fill: #181d23;
+}
+
+.primary-button {
+
+    -fx-background-color: #d99546;
+
+    -fx-text-fill: #181d23;
+
+    -fx-font-weight: bold;
+
+    -fx-font-size: 12px;
+
+    -fx-padding: 10 13 10 13;
+
+    -fx-border-color: #d99546;
+
+    -fx-border-width: 1;
+}
+
+.primary-button:hover {
+
+    -fx-background-color: #e5ad6b;
+
+    -fx-border-color: #e5ad6b;
+}
+
+.primary-button:pressed {
+
+    -fx-background-color: #b87936;
+}
+
+.logout-button {
+
+    -fx-background-color: transparent;
+
+    -fx-text-fill: #e27979;
+
+    -fx-border-color: #844c50;
+
+    -fx-border-width: 1;
+
+    -fx-padding: 9 16 9 16;
+
+    -fx-font-size: 12px;
+}
+
+.logout-button:hover {
+
+    -fx-background-color: #653438;
+
+    -fx-text-fill: #ffffff;
+}
+
+.button:disabled {
+
+    -fx-opacity: 0.45;
+
+    -fx-cursor: default;
+}
+
+/* HARITA RENKLERI */
+
+.legend-red {
+
+    -fx-text-fill: #e65c5c;
+
+    -fx-font-size: 16px;
+}
+
+.legend-blue {
+
+    -fx-text-fill: #579bdf;
+
+    -fx-font-size: 16px;
+}
+
+.legend-yellow {
+
+    -fx-text-fill: #e4c454;
+
+    -fx-font-size: 16px;
+}
+
+.legend-green {
+
+    -fx-text-fill: #55b881;
+
+    -fx-font-size: 16px;
+}
+
+.legend-orange {
+
+    -fx-text-fill: #d99546;
+
+    -fx-font-size: 16px;
+}
+
+/* AYIRICILAR */
+
+.separator .line {
+
+    -fx-border-color: #39424c;
+
+    -fx-border-width: 1 0 0 0;
+}
+
+.separator:vertical .line {
+
+    -fx-border-width: 0 0 0 1;
+}
+
+/* ALT DURUM CUBUGU */
+
+.status-bar {
+
+    -fx-background-color: #20262d;
+
+    -fx-border-color: #39424c;
+
+    -fx-border-width: 1 0 0 0;
+}
+
+.map-attribution {
+
+    -fx-text-fill: #89949f;
+
+    -fx-font-size: 10px;
+
+    -fx-border-color: transparent;
+
+    -fx-padding: 0;
+}
+
+.map-attribution:hover {
+
+    -fx-text-fill: #d99546;
+}
+
+/* SCROLLBAR */
+
+.scroll-bar:vertical {
+
+    -fx-background-color: #181d23;
+
+    -fx-pref-width: 9px;
+}
+
+.scroll-bar:horizontal {
+
+    -fx-background-color: #181d23;
+
+    -fx-pref-height: 9px;
+}
+
+.scroll-bar .track {
+
+    -fx-background-color: #181d23;
+
+    -fx-background-radius: 0;
+}
+
+.scroll-bar .thumb {
+
+    -fx-background-color: #48535e;
+
+    -fx-background-radius: 0;
+}
+
+.scroll-bar .thumb:hover {
+
+    -fx-background-color: #687580;
+}
+
+.scroll-bar .increment-button,
+
+.scroll-bar .decrement-button {
+
+    -fx-background-color: transparent;
+
+    -fx-padding: 0;
+}
+
+.scroll-bar .increment-arrow,
+
+.scroll-bar .decrement-arrow {
+
+    -fx-background-color: transparent;
+
+    -fx-padding: 0;
+}
+
+/* TABLOLAR */
+
+.table-view {
+
+    -fx-background-color: #181d23;
+
+    -fx-border-color: #39424c;
+
+    -fx-background-radius: 0;
+
+    -fx-border-radius: 0;
+}
+
+.table-view .column-header-background {
+
+    -fx-background-color: #252c33;
+}
+
+.table-view .column-header,
+
+.table-view .filler {
+
+    -fx-background-color: #252c33;
+
+    -fx-border-color: #39424c;
+
+    -fx-border-width: 0 1 1 0;
+}
+
+.table-view .column-header .label {
+
+    -fx-text-fill: #aeb8c2;
+
+    -fx-font-weight: bold;
+
+    -fx-padding: 10 6 10 6;
+}
+
+.table-row-cell {
+
+    -fx-background-color: #20262d;
+
+    -fx-border-color: #303942;
+
+    -fx-border-width: 0 0 1 0;
+
+    -fx-cell-size: 38px;
+}
+
+.table-row-cell:odd {
+
+    -fx-background-color: #1c2229;
+}
+
+.table-row-cell:selected {
+
+    -fx-background-color: #59452e;
+}
+
+.table-cell {
+
+    -fx-text-fill: #dce1e6;
+
+    -fx-border-color: transparent;
+
+    -fx-padding: 8;
+}
+
+/* FORM ALANLARI */
+
+.text-field,
+
+.password-field,
+
+.text-area,
+
+.combo-box,
+
+.date-picker {
+
+    -fx-background-color: #252c33;
+
+    -fx-border-color: #404b57;
+
+    -fx-background-radius: 0;
+
+    -fx-border-radius: 0;
+
+    -fx-text-fill: #e1e5e9;
+
+    -fx-prompt-text-fill: #77828d;
+}
+
+.text-field:focused,
+
+.password-field:focused,
+
+.text-area:focused,
+
+.combo-box:focused {
+
+    -fx-border-color: #d99546;
+}
+
+.text-area .content {
+
+    -fx-background-color: #252c33;
+
+    -fx-background-radius: 0;
+}
+
+.combo-box .list-cell {
+
+    -fx-text-fill: #dce1e6;
+
+    -fx-background-color: #252c33;
+}
+
+.combo-box-popup .list-view {
+
+    -fx-background-color: #252c33;
+
+    -fx-border-color: #46515d;
+}
+
+.combo-box-popup .list-cell:hover {
+
+    -fx-background-color: #59452e;
+}
+
+/* ILERLEME CUBUGU */
+
+.progress-bar .track {
+
+    -fx-background-color: #303942;
+
+    -fx-background-radius: 0;
+}
+
+.progress-bar .bar {
+
+    -fx-background-color: #55b881;
+
+    -fx-background-radius: 0;
+
+    -fx-background-insets: 0;
+}
+
+/* TOOLTIP */
+
+.tooltip {
+
+    -fx-background-color: #252c33;
+
+    -fx-text-fill: #e1e5e9;
+
+    -fx-border-color: #46515d;
+
+    -fx-background-radius: 0;
+
+    -fx-border-radius: 0;
+
+    -fx-font-size: 12px;
+}

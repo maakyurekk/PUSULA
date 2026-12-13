@@ -1,0 +1,154 @@
+
+.bulgu-page {
+    -fx-background-color: #181d23;
+    -fx-font-family: "Segoe UI";
+}
+
+.bulgu-page .label {
+    -fx-text-fill: #dce1e6;
+}
+
+.bulgu-page .page-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f0f2f4;
+}
+
+.bulgu-page .muted-label {
+    -fx-text-fill: #89949f;
+    -fx-font-size: 12px;
+}
+
+.bulgu-page .stat-panel {
+    -fx-background-color: #20262d;
+    -fx-border-color: #39424c;
+    -fx-padding: 16;
+    -fx-spacing: 8;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+
+.bulgu-page .stat-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e1e5ea;
+}
+
+.bulgu-page .stat-red {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e65c5c;
+}
+
+.bulgu-page .stat-orange {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #d99546;
+}
+
+.bulgu-page .stat-green {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #55b881;
+}
+
+.bulgu-page .text-field {
+    -fx-background-color: #15191e;
+    -fx-border-color: #39424c;
+    -fx-text-fill: #e1e5ea;
+    -fx-prompt-text-fill: #89949f;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-padding: 12;
+}
+
+.bulgu-page .text-field:focused {
+    -fx-border-color: #d99546;
+}
+
+.bulgu-page .button {
+    -fx-background-color: #303942;
+    -fx-border-color: #49535e;
+    -fx-text-fill: #dce1e6;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-padding: 11 15;
+    -fx-cursor: hand;
+}
+
+.bulgu-page .button:hover {
+    -fx-background-color: #414c56;
+}
+
+.bulgu-page .primary-button {
+    -fx-background-color: #d99546;
+    -fx-border-color: #d99546;
+    -fx-text-fill: #181d23;
+    -fx-font-weight: bold;
+}
+
+.bulgu-page .primary-button:hover {
+    -fx-background-color: #e9aa61;
+}
+
+.bulgu-page .danger-button {
+    -fx-background-color: #693e40;
+    -fx-border-color: #915052;
+    -fx-text-fill: #ffffff;
+}
+
+.bulgu-page .danger-button:hover {
+    -fx-background-color: #915052;
+}
+
+.bulgu-page .table-view {
+    -fx-background-color: #182027;
+    -fx-border-color: #39424c;
+    -fx-background-radius: 0;
+    -fx-padding: 0;
+}
+
+.bulgu-page .table-view .column-header-background {
+    -fx-background-color: #252d36;
+}
+
+.bulgu-page .table-view .column-header,
+.bulgu-page .table-view .filler {
+    -fx-background-color: #252d36;
+    -fx-border-color: #39424c;
+    -fx-size: 42;
+}
+
+.bulgu-page .table-view .column-header .label {
+    -fx-text-fill: #dce1e6;
+    -fx-font-weight: bold;
+}
+
+.bulgu-page .table-row-cell {
+    -fx-background-color: #182027;
+    -fx-border-color: transparent transparent #303942 transparent;
+    -fx-cell-size: 42;
+}
+
+.bulgu-page .table-row-cell:odd {
+    -fx-background-color: #1d252d;
+}
+
+.bulgu-page .table-row-cell:selected {
+    -fx-background-color: #55432e;
+}
+
+.bulgu-page .table-cell {
+    -fx-text-fill: #dce1e6;
+    -fx-border-color: transparent;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.bulgu-page .scroll-bar {
+    -fx-background-color: #20262d;
+}
+
+.bulgu-page .scroll-bar .thumb {
+    -fx-background-color: #49535e;
+    -fx-background-radius: 0;
+}

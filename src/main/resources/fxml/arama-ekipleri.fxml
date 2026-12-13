@@ -1,0 +1,127 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pusula.controller.AramaEkibiController"
+      spacing="18"
+      styleClass="team-page"
+      stylesheets="@../css/arama-ekipleri.css">
+
+    <padding>
+        <Insets top="25" bottom="25"
+                left="25" right="25"/>
+    </padding>
+
+    <Label text="Arama Ekipleri"
+           styleClass="page-title"/>
+
+    <Label text="Personel ve ekip koordinasyonu"
+           styleClass="muted-label"/>
+
+    <HBox spacing="12">
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              styleClass="stat-panel">
+            <Label text="TOPLAM EKİP"/>
+            <Label fx:id="toplamLabel" text="0"
+                   styleClass="stat-value"/>
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              styleClass="stat-panel">
+            <Label text="PERSONEL"/>
+            <Label fx:id="personelLabel" text="0"
+                   styleClass="stat-value"/>
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              styleClass="stat-panel">
+            <Label text="HAZIR EKİP"/>
+            <Label fx:id="hazirLabel" text="0"
+                   styleClass="stat-green"/>
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              styleClass="stat-panel">
+            <Label text="GÖREVDE"/>
+            <Label fx:id="gorevLabel" text="0"
+                   styleClass="stat-orange"/>
+        </VBox>
+
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+
+        <TextField fx:id="aramaField"
+                   promptText="Ekip veya ekip lideri ara..."
+                   HBox.hgrow="ALWAYS"/>
+
+        <Button text="+ Yeni ekip"
+                onAction="#yeniEkip"
+                styleClass="primary-button"/>
+
+        <Button text="Yenile"
+                onAction="#yenile"
+                styleClass="tool-button"/>
+
+    </HBox>
+
+    <TableView fx:id="ekipTable"
+               VBox.vgrow="ALWAYS">
+
+        <columns>
+
+            <TableColumn fx:id="idColumn"
+                         text="ID" prefWidth="50"/>
+
+            <TableColumn fx:id="adColumn"
+                         text="Ekip adı" prefWidth="150"/>
+
+            <TableColumn fx:id="liderColumn"
+                         text="Ekip lideri" prefWidth="150"/>
+
+            <TableColumn fx:id="personelColumn"
+                         text="Personel" prefWidth="80"/>
+
+            <TableColumn fx:id="turColumn"
+                         text="Ekip türü" prefWidth="150"/>
+
+            <TableColumn fx:id="durumColumn"
+                         text="Durum" prefWidth="120"/>
+
+        </columns>
+
+        <placeholder>
+            <Label text="Henüz ekip kaydı bulunmuyor."/>
+        </placeholder>
+
+    </TableView>
+
+    <HBox spacing="10">
+
+        <Button text="Detaylar"
+                onAction="#detayGoster"
+                styleClass="tool-button"/>
+
+        <Button text="Düzenle"
+                onAction="#duzenle"
+                styleClass="tool-button"/>
+
+        <Button text="Haritada göster"
+                onAction="#haritadaGoster"
+                styleClass="primary-button"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Sil"
+                onAction="#sil"
+                styleClass="danger-button"/>
+
+    </HBox>
+
+    <Label fx:id="messageLabel"
+           wrapText="true"
+           styleClass="muted-label"/>
+
+</VBox>

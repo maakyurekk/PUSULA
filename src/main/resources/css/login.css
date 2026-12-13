@@ -1,0 +1,90 @@
+
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-background-color: #191e24;
+}
+
+.brand-panel {
+    -fx-background-color: #14191e;
+    -fx-border-color: #303840;
+    -fx-border-width: 0 1 0 0;
+}
+
+.brand-title {
+    -fx-font-size: 48px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e9edf0;
+}
+
+.brand-description {
+    -fx-font-size: 19px;
+    -fx-text-fill: #a4adb6;
+}
+
+.accent-line {
+    -fx-background-color: #d99546;
+}
+
+.version-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #77818c;
+}
+
+.login-panel {
+    -fx-background-color: #191e24;
+}
+
+.label {
+    -fx-text-fill: #d5dae0;
+}
+
+.login-title {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e9edf0;
+}
+
+.subtitle {
+    -fx-text-fill: #89939e;
+}
+
+.text-field,
+.password-field {
+    -fx-background-color: #14191e;
+    -fx-border-color: #39434d;
+    -fx-border-radius: 2px;
+    -fx-background-radius: 2px;
+    -fx-text-fill: #e9edf0;
+    -fx-prompt-text-fill: #68737e;
+    -fx-pref-height: 42px;
+    -fx-padding: 10px;
+}
+
+.text-field:focused,
+.password-field:focused {
+    -fx-border-color: #d99546;
+}
+
+.login-button {
+    -fx-background-color: #d99546;
+    -fx-background-radius: 2px;
+    -fx-text-fill: #14191e;
+    -fx-font-weight: bold;
+    -fx-pref-height: 42px;
+    -fx-cursor: hand;
+}
+
+.login-button:hover {
+    -fx-background-color: #e5a65e;
+}
+
+.hyperlink {
+    -fx-text-fill: #a4adb6;
+    -fx-border-color: transparent;
+    -fx-underline: false;
+}
+
+.hyperlink:hover {
+    -fx-text-fill: #d99546;
+}

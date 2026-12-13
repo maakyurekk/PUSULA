@@ -1,0 +1,453 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:id="dashboardRoot"
+            fx:controller="com.pusula.controller.DashboardController"
+            stylesheets="@../css/dashboard.css"
+            prefWidth="1440"
+            prefHeight="900">
+
+    <top>
+
+        <HBox alignment="CENTER_LEFT"
+              spacing="20"
+              styleClass="top-bar">
+
+            <padding>
+                <Insets top="13"
+                        bottom="13"
+                        left="22"
+                        right="22"/>
+            </padding>
+
+            <VBox spacing="2">
+
+                <Label text="PUSULA"
+                       styleClass="app-title"/>
+
+                <Label text="ARAMA KURTARMA KOORDİNASYONU"
+                       styleClass="app-description"/>
+
+            </VBox>
+
+            <Separator orientation="VERTICAL"/>
+
+            <VBox spacing="4">
+
+                <Label text="OPERASYON KOMUTA MERKEZİ"
+                       styleClass="top-subtitle"/>
+
+                <Label text="Operasyon Yönetim Sistemi"
+                       styleClass="muted-label"/>
+
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <VBox alignment="CENTER_RIGHT"
+                  spacing="4">
+
+                <Label text="AKTİF OPERATÖR"
+                       styleClass="muted-label"/>
+
+                <Label fx:id="kullaniciLabel"
+                       text="Operatör"
+                       styleClass="value-label"/>
+
+            </VBox>
+
+            <Button text="Çıkış yap"
+                    onAction="#cikisYap"
+                    styleClass="logout-button"/>
+
+        </HBox>
+
+    </top>
+
+    <left>
+
+        <VBox prefWidth="215"
+              spacing="8"
+              styleClass="sidebar">
+
+            <padding>
+                <Insets top="24"
+                        bottom="18"
+                        left="12"
+                        right="12"/>
+            </padding>
+
+            <Label text="KOMUTA MERKEZİ"
+                   styleClass="section-title"/>
+
+            <Separator/>
+
+            <Button fx:id="operasyonButton"
+                    text="Operasyon Merkezi"
+                    maxWidth="Infinity"
+                    onAction="#operasyonMerkeziniAc"
+                    styleClass="nav-active"/>
+
+            <Label text="OPERASYON YÖNETİMİ"
+                   styleClass="section-title">
+
+                <VBox.margin>
+                    <Insets top="18"/>
+                </VBox.margin>
+
+            </Label>
+
+            <Separator/>
+
+            <Button fx:id="kayipKisilerButton"
+                    text="Kayıp Kişiler"
+                    maxWidth="Infinity"
+                    onAction="#kayipKisileriAc"
+                    styleClass="nav-button"/>
+
+            <Button fx:id="aramaEkipleriButton"
+                    text="Arama Ekipleri"
+                    maxWidth="Infinity"
+                    onAction="#aramaEkipleriniAc"
+                    styleClass="nav-button"/>
+
+            <Button fx:id="aramaBolgeleriButton"
+                    text="Arama Bölgeleri"
+                    maxWidth="Infinity"
+                    onAction="#aramaBolgeleriniAc"
+                    styleClass="nav-button"/>
+
+            <Button fx:id="bulgularButton"
+                    text="Bulgu Kayıtları"
+                    maxWidth="Infinity"
+                    onAction="#bulgulariAc"
+                    styleClass="nav-button"/>
+
+            <Label text="RAPORLAMA"
+                   styleClass="section-title">
+
+                <VBox.margin>
+                    <Insets top="18"/>
+                </VBox.margin>
+
+            </Label>
+
+            <Separator/>
+
+            <Button fx:id="operasyonGecmisiButton"
+                    text="Operasyon Geçmişi"
+                    maxWidth="Infinity"
+                    onAction="#operasyonGecmisiniAc"
+                    styleClass="nav-button"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Separator/>
+
+            <Label text="PUSULA"
+                   styleClass="sidebar-brand"/>
+
+            <Label text="Arama Kurtarma Koordinasyon Sistemi"
+                   wrapText="true"
+                   styleClass="muted-label"/>
+
+            <Label text="Sürüm 1.0.0"
+                   styleClass="muted-label"/>
+
+            <Label text="Eğitim amaçlı prototip"
+                   wrapText="true"
+                   styleClass="muted-label"/>
+
+        </VBox>
+
+    </left>
+
+    <center>
+
+        <VBox fx:id="haritaWorkspace"
+              styleClass="workspace"
+              spacing="0">
+
+            <HBox fx:id="istatistikContainer"
+                  styleClass="statistics-container"/>
+
+            <HBox alignment="CENTER_LEFT"
+                  spacing="8"
+                  styleClass="map-toolbar">
+
+                <padding>
+                    <Insets top="10"
+                            bottom="10"
+                            left="14"
+                            right="14"/>
+                </padding>
+
+                <Label text="OPERASYON HARİTASI"
+                       styleClass="section-title"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="Yenile"
+                        onAction="#operasyonuYenile"
+                        styleClass="tool-button"/>
+
+                <Button text="Katmanlar"
+                        onAction="#tumOperasyonuGoster"
+                        styleClass="tool-button"/>
+
+                <Separator orientation="VERTICAL"/>
+
+                <Button text="+"
+                        onAction="#yakinlastir"
+                        styleClass="zoom-button"/>
+
+                <Button text="-"
+                        onAction="#uzaklastir"
+                        styleClass="zoom-button"/>
+
+                
+
+                <Button text="Temizle"
+                        onAction="#isaretleriTemizle"
+                        styleClass="tool-button"/>
+
+            </HBox>
+
+            <StackPane fx:id="mapContainer"
+                       minWidth="0"
+                       minHeight="0"
+                       styleClass="map-container"
+                       VBox.vgrow="ALWAYS"/>
+
+        </VBox>
+
+    </center>
+
+    <right>
+
+        <ScrollPane prefWidth="280"
+                    minWidth="250"
+                    fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED"
+                    styleClass="right-scroll">
+
+            <content>
+
+                <VBox spacing="0"
+                      styleClass="right-panel">
+
+                    <VBox fx:id="operasyonPanelContainer"
+                          spacing="0"/>
+
+                    <VBox spacing="12"
+                          styleClass="coordinate-panel">
+
+                        <padding>
+                            <Insets top="15"
+                                    bottom="15"
+                                    left="14"
+                                    right="14"/>
+                        </padding>
+
+                        <Label text="SEÇİLİ KONUM"
+                               styleClass="section-title"/>
+
+                        <Separator/>
+
+                        <Label text="Enlem"
+                               styleClass="muted-label"/>
+
+                        <Label fx:id="latitudeLabel"
+                               text="--"
+                               styleClass="coordinate-value"/>
+
+                        <Label text="Boylam"
+                               styleClass="muted-label"/>
+
+                        <Label fx:id="longitudeLabel"
+                               text="--"
+                               styleClass="coordinate-value"/>
+
+                        <Button text="Konumu işaretle"
+                                maxWidth="Infinity"
+                                onAction="#konumuIsaretle"
+                                styleClass="primary-button"/>
+
+                    </VBox>
+
+                    <VBox spacing="10"
+                          styleClass="coordinate-panel">
+
+                        <padding>
+                            <Insets top="15"
+                                    bottom="15"
+                                    left="14"
+                                    right="14"/>
+                        </padding>
+
+                        <Label text="SEKTÖR PLANLAMA"
+                               styleClass="section-title"/>
+
+                        <Separator/>
+
+                        <Button text="+ Arama bölgesi çiz"
+                                maxWidth="Infinity"
+                                onAction="#bolgeCiziminiBaslat"
+                                styleClass="primary-button"/>
+
+                        <Button text="Çizimi iptal et"
+                                maxWidth="Infinity"
+                                onAction="#bolgeCiziminiIptalEt"
+                                styleClass="tool-button"/>
+
+                        <Label text="Bölge oluşturmak için haritadan karşılıklı iki köşe seçin."
+                               wrapText="true"
+                               styleClass="muted-label"/>
+
+                    </VBox>
+
+                    <VBox spacing="8"
+                          styleClass="coordinate-panel">
+
+                        <padding>
+                            <Insets top="15"
+                                    bottom="20"
+                                    left="14"
+                                    right="14"/>
+                        </padding>
+
+                        <Label text="HARİTA AÇIKLAMALARI"
+                               styleClass="section-title"/>
+
+                        <Separator/>
+
+                        <HBox spacing="10"
+                              alignment="CENTER_LEFT">
+
+                            <Label text="●"
+                                   styleClass="legend-red"/>
+
+                            <Label text="Kayıp kişi"
+                                   styleClass="muted-label"/>
+
+                        </HBox>
+
+                        <HBox spacing="10"
+                              alignment="CENTER_LEFT">
+
+                            <Label text="●"
+                                   styleClass="legend-blue"/>
+
+                            <Label text="Arama ekibi"
+                                   styleClass="muted-label"/>
+
+                        </HBox>
+
+                        <HBox spacing="10"
+                              alignment="CENTER_LEFT">
+
+                            <Label text="●"
+                                   styleClass="legend-yellow"/>
+
+                            <Label text="Bulgu noktası"
+                                   styleClass="muted-label"/>
+
+                        </HBox>
+
+                        <HBox spacing="10"
+                              alignment="CENTER_LEFT">
+
+                            <Label text="●"
+                                   styleClass="legend-green"/>
+
+                            <Label text="Bulunan kişi"
+                                   styleClass="muted-label"/>
+
+                        </HBox>
+
+                        <Separator/>
+
+                        <HBox spacing="10"
+                              alignment="CENTER_LEFT">
+
+                            <Label text="■"
+                                   styleClass="legend-yellow"/>
+
+                            <Label text="Bekleyen bölge"
+                                   styleClass="muted-label"/>
+
+                        </HBox>
+
+                        <HBox spacing="10"
+                              alignment="CENTER_LEFT">
+
+                            <Label text="■"
+                                   styleClass="legend-orange"/>
+
+                            <Label text="Aranan bölge"
+                                   styleClass="muted-label"/>
+
+                        </HBox>
+
+                        <HBox spacing="10"
+                              alignment="CENTER_LEFT">
+
+                            <Label text="■"
+                                   styleClass="legend-green"/>
+
+                            <Label text="Tamamlanan bölge"
+                                   styleClass="muted-label"/>
+
+                        </HBox>
+
+                    </VBox>
+
+                </VBox>
+
+            </content>
+
+        </ScrollPane>
+
+    </right>
+
+    <bottom>
+
+        <HBox spacing="15"
+              alignment="CENTER_LEFT"
+              styleClass="status-bar">
+
+            <padding>
+                <Insets top="8"
+                        bottom="8"
+                        left="15"
+                        right="15"/>
+            </padding>
+
+            <Label text="● Oturum aktif"
+                   styleClass="online-label"/>
+
+            <Separator orientation="VERTICAL"/>
+
+            <Label fx:id="statusLabel"
+                   text="Operasyon merkezi hazır"
+                   styleClass="muted-label"
+                   maxWidth="Infinity"
+                   HBox.hgrow="ALWAYS"/>
+
+            <Hyperlink text="© OpenStreetMap contributors"
+                       onAction="#haritaAtfiAc"
+                       styleClass="map-attribution"/>
+
+            <Separator orientation="VERTICAL"/>
+
+            <Label text="PUSULA v1.0.0"
+                   styleClass="muted-label"/>
+
+        </HBox>
+
+    </bottom>
+
+</BorderPane>

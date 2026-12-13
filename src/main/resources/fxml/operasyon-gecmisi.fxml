@@ -1,0 +1,181 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pusula.controller.OperasyonLogController"
+      stylesheets="@../css/operasyon-gecmisi.css"
+      styleClass="log-page"
+      spacing="18">
+
+    <padding>
+        <Insets top="25" bottom="25"
+                left="25" right="25"/>
+    </padding>
+
+    <Label text="Operasyon Geçmişi"
+           styleClass="page-title"/>
+
+    <Label text="Sistem faaliyetleri ve operatör işlemleri"
+           styleClass="muted-label"/>
+
+    <HBox spacing="12">
+
+        <VBox styleClass="log-stat"
+              spacing="8"
+              HBox.hgrow="ALWAYS">
+
+            <Label text="TOPLAM İŞLEM"/>
+
+            <Label fx:id="toplamLabel"
+                   text="0"
+                   styleClass="log-value"/>
+
+        </VBox>
+
+        <VBox styleClass="log-stat"
+              spacing="8"
+              HBox.hgrow="ALWAYS">
+
+            <Label text="BUGÜNKÜ İŞLEM"/>
+
+            <Label fx:id="bugunLabel"
+                   text="0"
+                   styleClass="log-orange"/>
+
+        </VBox>
+
+        <VBox styleClass="log-stat"
+              spacing="8"
+              HBox.hgrow="ALWAYS">
+
+            <Label text="LİSTELENEN İŞLEM"/>
+
+            <Label fx:id="listelenenLabel"
+                   text="0"
+                   styleClass="log-green"/>
+
+        </VBox>
+
+    </HBox>
+
+    <FlowPane hgap="10" vgap="10">
+
+        <VBox spacing="5">
+
+            <Label text="Modül"/>
+
+            <ComboBox fx:id="modulCombo"
+                      prefWidth="165"/>
+
+        </VBox>
+
+        <VBox spacing="5">
+
+            <Label text="İşlem türü"/>
+
+            <ComboBox fx:id="islemCombo"
+                      prefWidth="175"/>
+
+        </VBox>
+
+        <VBox spacing="5">
+
+            <Label text="Başlangıç tarihi"/>
+
+            <DatePicker fx:id="baslangicPicker"
+                        prefWidth="145"/>
+
+        </VBox>
+
+        <VBox spacing="5">
+
+            <Label text="Bitiş tarihi"/>
+
+            <DatePicker fx:id="bitisPicker"
+                        prefWidth="145"/>
+
+        </VBox>
+
+    </FlowPane>
+
+    <HBox spacing="10">
+
+        <TextField fx:id="aramaField"
+                   promptText="Operatör veya açıklama ara..."
+                   HBox.hgrow="ALWAYS"/>
+
+        <Button text="Filtrele"
+                onAction="#filtrele"
+                styleClass="primary-button"/>
+
+        <Button text="Filtreleri temizle"
+                onAction="#filtreleriTemizle"
+                styleClass="tool-button"/>
+
+    </HBox>
+
+    <TableView fx:id="logTable"
+               VBox.vgrow="ALWAYS">
+
+        <columns>
+
+            <TableColumn fx:id="idColumn"
+                         text="ID"
+                         prefWidth="55"/>
+
+            <TableColumn fx:id="tarihColumn"
+                         text="Tarih"
+                         prefWidth="150"/>
+
+            <TableColumn fx:id="kullaniciColumn"
+                         text="Operatör"
+                         prefWidth="115"/>
+
+            <TableColumn fx:id="modulColumn"
+                         text="Modül"
+                         prefWidth="125"/>
+
+            <TableColumn fx:id="islemColumn"
+                         text="İşlem"
+                         prefWidth="145"/>
+
+            <TableColumn fx:id="hedefColumn"
+                         text="Hedef ID"
+                         prefWidth="75"/>
+
+            <TableColumn fx:id="aciklamaColumn"
+                         text="Açıklama"
+                         prefWidth="240"/>
+
+        </columns>
+
+        <placeholder>
+            <Label text="İşlem kaydı bulunamadı."/>
+        </placeholder>
+
+    </TableView>
+
+    <HBox spacing="10">
+
+        <Button text="İşlem detayları"
+                onAction="#detayGoster"
+                styleClass="tool-button"/>
+
+        <Button text="Yenile"
+                onAction="#yenile"
+                styleClass="tool-button"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="CSV dışa aktar"
+                onAction="#csvAktar"
+                styleClass="primary-button"/>
+
+    </HBox>
+
+    <Label fx:id="messageLabel"
+           wrapText="true"
+           styleClass="muted-label"/>
+
+</VBox>

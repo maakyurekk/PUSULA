@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pusula.controller.RegisterController"
+      prefWidth="960"
+      prefHeight="580"
+      stylesheets="@../css/login.css">
+
+    <VBox prefWidth="440"
+          alignment="CENTER_LEFT"
+          spacing="12"
+          styleClass="brand-panel">
+
+        <padding>
+            <Insets left="50" right="40"/>
+        </padding>
+
+        <Label text="PUSULA"
+               styleClass="brand-title"/>
+
+        <Label text="Arama Kurtarma"
+               styleClass="brand-description"/>
+
+        <Label text="Koordinasyon Sistemi"
+               styleClass="brand-description"/>
+
+        <Region prefWidth="45"
+                maxWidth="45"
+                prefHeight="2"
+                styleClass="accent-line"/>
+
+        <Label text="Sürüm 1.0.0"
+               styleClass="version-label"/>
+
+    </VBox>
+
+    <VBox alignment="CENTER_LEFT"
+          spacing="9"
+          HBox.hgrow="ALWAYS"
+          styleClass="login-panel">
+
+        <padding>
+            <Insets left="65" right="65"/>
+        </padding>
+
+        <Label text="Hesap oluştur"
+               styleClass="login-title"/>
+
+        <Label text="Operatör kayıt işlemleri"
+               styleClass="subtitle"/>
+
+        <HBox spacing="10">
+
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Ad"/>
+                <TextField fx:id="adField"
+                           promptText="Adınız"/>
+            </VBox>
+
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Soyad"/>
+                <TextField fx:id="soyadField"
+                           promptText="Soyadınız"/>
+            </VBox>
+
+        </HBox>
+
+        <Label text="Kullanıcı adı"/>
+
+        <TextField fx:id="usernameField"
+                   promptText="Kullanıcı adı"/>
+
+        <Label text="E-posta"/>
+
+        <TextField fx:id="emailField"
+                   promptText="E-posta adresiniz"/>
+
+        <Label text="Şifre"/>
+
+        <PasswordField fx:id="passwordField"
+                       promptText="En az 8 karakter"/>
+
+        <Label text="Şifre tekrar"/>
+
+        <PasswordField fx:id="confirmPasswordField"
+                       promptText="Şifrenizi tekrar girin"/>
+
+        <Button text="Hesap oluştur"
+                maxWidth="Infinity"
+                onAction="#kayitOl"
+                styleClass="login-button"/>
+
+        <Label fx:id="messageLabel"
+               wrapText="true"
+               style="-fx-text-fill: #e08080;"/>
+
+        <Hyperlink text="Giriş ekranına dön"
+                   onAction="#girisEkraninaDon"/>
+
+    </VBox>
+
+</HBox>

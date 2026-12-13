@@ -1,0 +1,122 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pusula.controller.KayipKisiController"
+      spacing="18"
+      styleClass="record-page"
+      stylesheets="@../css/kayip-kisiler.css">
+
+    <padding>
+        <Insets top="25" bottom="25"
+                left="25" right="25"/>
+    </padding>
+
+    <Label text="Kayıp Kişiler"
+           styleClass="page-title"/>
+
+    <Label text="Kayıp kişi kayıt ve takip işlemleri"
+           styleClass="muted-label"/>
+
+    <HBox spacing="12">
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              styleClass="stat-panel">
+            <Label text="TOPLAM KAYIT"/>
+            <Label fx:id="toplamLabel" text="0"
+                   styleClass="stat-value"/>
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              styleClass="stat-panel">
+            <Label text="ARANIYOR"/>
+            <Label fx:id="arananLabel" text="0"
+                   styleClass="stat-orange"/>
+        </VBox>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS"
+              styleClass="stat-panel">
+            <Label text="BULUNDU"/>
+            <Label fx:id="bulunanLabel" text="0"
+                   styleClass="stat-green"/>
+        </VBox>
+
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+
+        <TextField fx:id="aramaField"
+                   promptText="Ad veya soyad ile ara..."
+                   HBox.hgrow="ALWAYS"/>
+
+        <Button text="+ Yeni kayıt"
+                onAction="#yeniKayit"
+                styleClass="primary-button"/>
+
+        <Button text="Yenile"
+                onAction="#yenile"
+                styleClass="tool-button"/>
+
+    </HBox>
+
+    <TableView fx:id="kisiTable"
+               VBox.vgrow="ALWAYS">
+
+        <columns>
+
+            <TableColumn fx:id="idColumn"
+                         text="ID" prefWidth="55"/>
+
+            <TableColumn fx:id="adColumn"
+                         text="Ad Soyad" prefWidth="180"/>
+
+            <TableColumn fx:id="yasColumn"
+                         text="Yaş" prefWidth="65"/>
+
+            <TableColumn fx:id="tarihColumn"
+                         text="Kaybolma tarihi"
+                         prefWidth="160"/>
+
+            <TableColumn fx:id="yerColumn"
+                         text="Son görülen yer"
+                         prefWidth="190"/>
+
+            <TableColumn fx:id="durumColumn"
+                         text="Durum" prefWidth="110"/>
+
+        </columns>
+
+        <placeholder>
+            <Label text="Henüz kayıt bulunmuyor."/>
+        </placeholder>
+
+    </TableView>
+
+    <HBox spacing="10">
+
+        <Button text="Detaylar"
+                onAction="#detayGoster"
+                styleClass="tool-button"/>
+
+        <Button text="Düzenle"
+                onAction="#duzenle"
+                styleClass="tool-button"/>
+
+        <Button text="Haritada göster"
+                onAction="#haritadaGoster"
+                styleClass="primary-button"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Sil"
+                onAction="#sil"
+                styleClass="danger-button"/>
+
+    </HBox>
+
+    <Label fx:id="messageLabel"
+           wrapText="true"
+           styleClass="muted-label"/>
+
+</VBox>

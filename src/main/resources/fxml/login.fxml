@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pusula.controller.LoginController"
+      prefWidth="960"
+      prefHeight="580"
+      stylesheets="@../css/login.css">
+
+    <VBox prefWidth="440"
+          alignment="CENTER_LEFT"
+          spacing="12"
+          styleClass="brand-panel">
+
+        <padding>
+            <Insets left="50" right="40"/>
+        </padding>
+
+        <Label text="PUSULA"
+               styleClass="brand-title"/>
+
+        <Label text="Arama Kurtarma"
+               styleClass="brand-description"/>
+
+        <Label text="Koordinasyon Sistemi"
+               styleClass="brand-description"/>
+
+        <Region prefWidth="45"
+                maxWidth="45"
+                prefHeight="2"
+                styleClass="accent-line"/>
+
+        <Label text="Sürüm 1.0.0"
+               styleClass="version-label"/>
+
+    </VBox>
+
+    <VBox alignment="CENTER_LEFT"
+          spacing="14"
+          HBox.hgrow="ALWAYS"
+          styleClass="login-panel">
+
+        <padding>
+            <Insets left="65" right="65"/>
+        </padding>
+
+        <Label text="Oturum aç"
+               styleClass="login-title"/>
+
+        <Label text="Operasyon merkezine erişim"
+               styleClass="subtitle"/>
+
+        <Region prefHeight="12"/>
+
+        <Label text="Kullanıcı adı"/>
+
+        <TextField fx:id="usernameField"
+                   promptText="Kullanıcı adı"/>
+
+        <Label text="Şifre"/>
+
+        <PasswordField fx:id="passwordField"
+                       promptText="Şifre"
+                       onAction="#girisYap"/>
+
+        <Button text="Giriş yap"
+                maxWidth="Infinity"
+                onAction="#girisYap"
+                defaultButton="true"
+                styleClass="login-button"/>
+
+        <Label fx:id="messageLabel"
+               wrapText="true"
+               style="-fx-text-fill: #e08080;"/>
+
+        <Hyperlink text="Yeni kullanıcı oluştur"
+                   onAction="#kayitEkraniniAc"/>
+
+    </VBox>
+
+</HBox>

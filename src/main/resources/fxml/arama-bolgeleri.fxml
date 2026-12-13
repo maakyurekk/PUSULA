@@ -1,0 +1,176 @@
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pusula.controller.AramaBolgesiController"
+      stylesheets="@../css/arama-bolgeleri.css"
+      styleClass="region-page"
+      spacing="18">
+
+    <padding>
+        <Insets top="22" right="22" bottom="22" left="22"/>
+    </padding>
+
+    <Label text="Arama Bölgeleri"
+           styleClass="page-title"/>
+
+    <Label text="Arama bölgelerinin planlanması ve ekip koordinasyonu"
+           styleClass="muted-label"/>
+
+    <HBox spacing="12">
+
+        <VBox spacing="8"
+              maxWidth="Infinity"
+              HBox.hgrow="ALWAYS"
+              styleClass="stat-panel">
+
+            <Label text="TOPLAM BÖLGE"/>
+
+            <Label fx:id="toplamLabel"
+                   text="0"
+                   styleClass="stat-value"/>
+
+        </VBox>
+
+        <VBox spacing="8"
+              maxWidth="Infinity"
+              HBox.hgrow="ALWAYS"
+              styleClass="stat-panel">
+
+            <Label text="TOPLAM ALAN"/>
+
+            <Label fx:id="alanLabel"
+                   text="0.00 km²"
+                   styleClass="stat-value"/>
+
+        </VBox>
+
+        <VBox spacing="8"
+              maxWidth="Infinity"
+              HBox.hgrow="ALWAYS"
+              styleClass="stat-panel">
+
+            <Label text="TAMAMLANAN"/>
+
+            <Label fx:id="tamamlananLabel"
+                   text="0"
+                   styleClass="stat-green"/>
+
+        </VBox>
+
+        <VBox spacing="8"
+              maxWidth="Infinity"
+              HBox.hgrow="ALWAYS"
+              styleClass="stat-panel">
+
+            <Label text="ARAMA İLERLEMESİ"/>
+
+            <Label fx:id="ilerlemeLabel"
+                   text="0%"
+                   styleClass="stat-orange"/>
+
+            <ProgressBar fx:id="ilerlemeBar"
+                         progress="0"
+                         maxWidth="Infinity"/>
+
+        </VBox>
+
+    </HBox>
+
+    <HBox spacing="10"
+          alignment="CENTER_LEFT">
+
+        <TextField fx:id="aramaField"
+                   promptText="Bölge, kayıp kişi veya ekip ara..."
+                   HBox.hgrow="ALWAYS"/>
+
+        <Button text="+ Yeni bölge"
+                onAction="#yeniBolge"
+                styleClass="primary-button"/>
+
+        <Button text="Haritadan çiz"
+                onAction="#haritadanCiz"/>
+
+        <Button text="Yenile"
+                onAction="#yenile"/>
+
+    </HBox>
+
+    <TableView fx:id="bolgeTable"
+               VBox.vgrow="ALWAYS">
+
+        <columns>
+
+            <TableColumn fx:id="idColumn"
+                         text="ID"
+                         prefWidth="55"/>
+
+            <TableColumn fx:id="adColumn"
+                         text="Bölge adı"
+                         prefWidth="170"/>
+
+            <TableColumn fx:id="kisiColumn"
+                         text="Kayıp kişi"
+                         prefWidth="160"/>
+
+            <TableColumn fx:id="ekipColumn"
+                         text="Atanan ekip"
+                         prefWidth="160"/>
+
+            <TableColumn fx:id="alanColumn"
+                         text="Alan (km²)"
+                         prefWidth="100"/>
+
+            <TableColumn fx:id="oncelikColumn"
+                         text="Öncelik"
+                         prefWidth="100"/>
+
+            <TableColumn fx:id="durumColumn"
+                         text="Durum"
+                         prefWidth="120"/>
+
+        </columns>
+
+        <placeholder>
+
+            <Label text="Henüz arama bölgesi kaydı bulunmuyor."/>
+
+        </placeholder>
+
+    </TableView>
+
+    <HBox spacing="10"
+          alignment="CENTER_LEFT">
+
+        <Button text="Düzenle"
+                onAction="#duzenle"/>
+
+        <Button text="Ekip ata"
+                onAction="#ekipAta"
+                styleClass="primary-button"/>
+
+        <Button text="Durum değiştir"
+                onAction="#durumDegistir"/>
+
+        <Button text="Haritada göster"
+                onAction="#haritadaGoster"/>
+
+        <Button text="Tüm bölgeleri göster"
+                onAction="#tumBolgeleriGoster"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Sil"
+                onAction="#sil"
+                styleClass="danger-button"/>
+
+    </HBox>
+
+    <Label fx:id="messageLabel"
+           text=""
+           wrapText="true"
+           styleClass="muted-label"/>
+
+</VBox>

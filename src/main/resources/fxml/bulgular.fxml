@@ -1,0 +1,167 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pusula.controller.BulguController"
+      stylesheets="@../css/bulgular.css"
+      styleClass="bulgu-page"
+      spacing="18">
+
+    <padding>
+        <Insets top="25" bottom="25"
+                left="25" right="25"/>
+    </padding>
+
+    <Label text="Bulgu Kayıtları"
+           styleClass="page-title"/>
+
+    <Label text="Arama sırasında tespit edilen bulgular"
+           styleClass="muted-label"/>
+
+    <HBox spacing="12">
+
+        <VBox spacing="8"
+              HBox.hgrow="ALWAYS"
+              styleClass="bulgu-stat">
+
+            <Label text="TOPLAM BULGU"/>
+
+            <Label fx:id="toplamLabel"
+                   text="0"
+                   styleClass="bulgu-value"/>
+
+        </VBox>
+
+        <VBox spacing="8"
+              HBox.hgrow="ALWAYS"
+              styleClass="bulgu-stat">
+
+            <Label text="KRİTİK BULGU"/>
+
+            <Label fx:id="kritikLabel"
+                   text="0"
+                   styleClass="bulgu-red"/>
+
+        </VBox>
+
+        <VBox spacing="8"
+              HBox.hgrow="ALWAYS"
+              styleClass="bulgu-stat">
+
+            <Label text="İNCELENMEDİ"/>
+
+            <Label fx:id="incelenmediLabel"
+                   text="0"
+                   styleClass="bulgu-orange"/>
+
+        </VBox>
+
+        <VBox spacing="8"
+              HBox.hgrow="ALWAYS"
+              styleClass="bulgu-stat">
+
+            <Label text="İLİŞKİLİ BULGU"/>
+
+            <Label fx:id="iliskiliLabel"
+                   text="0"
+                   styleClass="bulgu-green"/>
+
+        </VBox>
+
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+
+        <TextField fx:id="aramaField"
+                   promptText="Bulgu, kişi veya bölge ara..."
+                   HBox.hgrow="ALWAYS"/>
+
+        <Button text="+ Yeni bulgu"
+                onAction="#yeniBulgu"
+                styleClass="primary-button"/>
+
+        <Button text="Yenile"
+                onAction="#yenile"
+                styleClass="tool-button"/>
+
+    </HBox>
+
+    <TableView fx:id="bulguTable"
+               VBox.vgrow="ALWAYS">
+
+        <columns>
+
+            <TableColumn fx:id="idColumn"
+                         text="ID"
+                         prefWidth="45"/>
+
+            <TableColumn fx:id="baslikColumn"
+                         text="Bulgu"
+                         prefWidth="140"/>
+
+            <TableColumn fx:id="turColumn"
+                         text="Tür"
+                         prefWidth="110"/>
+
+            <TableColumn fx:id="kisiColumn"
+                         text="Kayıp kişi"
+                         prefWidth="140"/>
+
+            <TableColumn fx:id="bolgeColumn"
+                         text="Bölge"
+                         prefWidth="110"/>
+
+            <TableColumn fx:id="onemColumn"
+                         text="Önem"
+                         prefWidth="85"/>
+
+            <TableColumn fx:id="durumColumn"
+                         text="Durum"
+                         prefWidth="115"/>
+
+            <TableColumn fx:id="tarihColumn"
+                         text="Tespit tarihi"
+                         prefWidth="145"/>
+
+        </columns>
+
+        <placeholder>
+            <Label text="Henüz bulgu kaydı bulunmuyor."/>
+        </placeholder>
+
+    </TableView>
+
+    <FlowPane hgap="10" vgap="8">
+
+        <Button text="Detay"
+                onAction="#detayGoster"
+                styleClass="tool-button"/>
+
+        <Button text="Düzenle"
+                onAction="#duzenle"
+                styleClass="tool-button"/>
+
+        <Button text="Durumu değiştir"
+                onAction="#durumDegistir"
+                styleClass="tool-button"/>
+
+        <Button text="Haritada göster"
+                onAction="#haritadaGoster"
+                styleClass="primary-button"/>
+
+        <Button text="Tüm bulgular"
+                onAction="#tumBulgulariGoster"
+                styleClass="tool-button"/>
+
+        <Button text="Sil"
+                onAction="#sil"
+                styleClass="danger-button"/>
+
+    </FlowPane>
+
+    <Label fx:id="messageLabel"
+           wrapText="true"
+           styleClass="muted-label"/>
+
+</VBox>

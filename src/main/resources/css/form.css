@@ -1,0 +1,119 @@
+
+.dialog-pane {
+    -fx-background-color: #181d23;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #20262d;
+    -fx-padding: 18;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: #e1e5ea;
+    -fx-font-size: 17px;
+}
+
+.dialog-pane .label {
+    -fx-text-fill: #dce1e6;
+}
+
+.dialog-pane .required-label {
+    -fx-text-fill: #d99546;
+}
+
+.dialog-pane .text-field,
+.dialog-pane .text-area,
+.dialog-pane .combo-box,
+.dialog-pane .date-picker {
+    -fx-background-color: #15191e;
+    -fx-border-color: #39424c;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-text-fill: #e1e5ea;
+    -fx-prompt-text-fill: #89949f;
+}
+
+.dialog-pane .text-field {
+    -fx-padding: 10;
+}
+
+.dialog-pane .text-field:focused,
+.dialog-pane .text-area:focused,
+.dialog-pane .combo-box:focused {
+    -fx-border-color: #d99546;
+}
+
+.dialog-pane .text-area .content {
+    -fx-background-color: #15191e;
+    -fx-background-radius: 0;
+}
+
+.dialog-pane .combo-box .list-cell {
+    -fx-background-color: #20262d;
+    -fx-text-fill: #e1e5ea;
+}
+
+.dialog-pane .combo-box-popup .list-view {
+    -fx-background-color: #20262d;
+}
+
+.dialog-pane .combo-box-popup .list-cell:hover,
+.dialog-pane .combo-box-popup .list-cell:selected {
+    -fx-background-color: #55432e;
+    -fx-text-fill: white;
+}
+
+.dialog-pane .button {
+    -fx-background-color: #303942;
+    -fx-text-fill: #e1e5ea;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-padding: 11 18;
+    -fx-cursor: hand;
+}
+
+.dialog-pane .button:hover {
+    -fx-background-color: #414c56;
+}
+
+.dialog-pane .primary-button {
+    -fx-background-color: #d99546;
+    -fx-text-fill: #181d23;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane .primary-button:hover {
+    -fx-background-color: #e9aa61;
+}
+
+.dialog-pane .scroll-pane,
+.dialog-pane .scroll-pane .viewport {
+    -fx-background-color: #181d23;
+}
+
+.dialog-pane .scroll-bar {
+    -fx-background-color: #20262d;
+}
+
+.dialog-pane .scroll-bar .thumb {
+    -fx-background-color: #49535e;
+    -fx-background-radius: 0;
+}
+
+.dialog-pane .button-bar {
+    -fx-padding: 15;
+}
+
+.dialog-pane .error-label {
+    -fx-text-fill: #e65c5c;
+}
+
+.dialog-pane .success-label {
+    -fx-text-fill: #55b881;
+}
+
+.dialog-pane .muted-label {
+    -fx-text-fill: #89949f;
+}

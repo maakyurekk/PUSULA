@@ -1,0 +1,91 @@
+
+.operasyon-panel {
+    -fx-background-color: #20262d;
+    -fx-border-color: #303942;
+    -fx-border-width: 1 0 0 0;
+}
+
+.operasyon-istatistikler {
+    -fx-background-color: #181d23;
+    -fx-border-color: #303942;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 12;
+    -fx-spacing: 10;
+}
+
+.operasyon-stat {
+    -fx-background-color: #20262d;
+    -fx-border-color: #303942;
+    -fx-border-width: 1;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+
+.operasyon-ilerleme {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #55b881;
+}
+
+.operasyon-panel .check-box {
+    -fx-font-size: 12px;
+    -fx-padding: 3 0 3 0;
+}
+
+.operasyon-panel .check-box .box {
+    -fx-background-color: #181d23;
+    -fx-border-color: #52606b;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+}
+
+.operasyon-panel .check-box:selected .box {
+    -fx-background-color: #d99546;
+    -fx-border-color: #d99546;
+}
+
+.operasyon-panel .check-box:selected .mark {
+    -fx-background-color: #181d23;
+}
+
+.operasyon-panel .combo-box {
+    -fx-background-color: #252c33;
+    -fx-border-color: #404952;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+
+.operasyon-panel .combo-box .list-cell {
+    -fx-background-color: #252c33;
+    -fx-text-fill: #d5dae0;
+}
+
+.operasyon-panel .combo-box-popup .list-view {
+    -fx-background-color: #252c33;
+    -fx-border-color: #404952;
+}
+
+.operasyon-panel .combo-box-popup .list-cell:hover {
+    -fx-background-color: #55432e;
+    -fx-text-fill: #ffffff;
+}
+
+.operasyon-panel .combo-box-popup .list-cell:selected {
+    -fx-background-color: #55432e;
+    -fx-text-fill: #ffffff;
+}
+
+.operasyon-panel .progress-bar {
+    -fx-padding: 0;
+}
+
+.operasyon-panel .progress-bar .track {
+    -fx-background-color: #303942;
+    -fx-background-radius: 0;
+}
+
+.operasyon-panel .progress-bar .bar {
+    -fx-background-color: #55b881;
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+}
