@@ -135,3 +135,9 @@
     -fx-background-color: #d99546;
     -fx-text-fill: #14191e;
 }
+
+.detail-panel { -fx-background-color: #222a32; -fx-border-color: #394650; -fx-padding: 10; -fx-background-radius: 5; -fx-border-radius: 5; }
+.detail-heading { -fx-font-weight: bold; -fx-text-fill: #e3a455; }
+.detail-scroll, .detail-scroll > .viewport { -fx-background-color: transparent; }
+.table-row-cell:selected { -fx-background-color: #394957; }
+.table-row-cell:selected .table-cell { -fx-text-fill: #f2f5f8; }

@@ -1,84 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
 
 <HBox xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.pusula.controller.LoginController"
-      prefWidth="960"
-      prefHeight="580"
-      stylesheets="@../css/login.css">
+      prefWidth="960" prefHeight="580" stylesheets="@../css/login.css">
+    <StackPane minWidth="400" prefWidth="400" maxWidth="400" styleClass="brand-panel">
+        <Group mouseTransparent="true" StackPane.alignment="BOTTOM_CENTER">
+            <SVGPath fill="#173248" content="M0 68 L59 48 L90 57 L166 11 L193 32 L218 24 L265 53 L307 39 L352 0 L399 28 L399 116 L0 116 Z"/>
+            <SVGPath fill="#10283c" content="M0 46 L46 58 L89 82 L145 53 L178 65 L217 55 L261 32 L330 71 L399 46 L399 116 L0 116 Z"/>
+            <SVGPath fill="#0a1c2e" content="M0 82 L57 69 L122 96 L203 68 L263 81 L320 60 L342 62 L399 39 L399 116 L0 116 Z"/>
+        </Group>
+        <VBox alignment="CENTER" spacing="7">
+            <padding><Insets bottom="36"/></padding>
+            <Group mouseTransparent="true">
+                <Circle radius="72" fill="TRANSPARENT" stroke="#37566e"/>
+                <Circle radius="59" fill="#112b40" stroke="#55768e"/>
+                <SVGPath fill="#aac2d5" content="M-1 -77 h2 v13 h-2 Z M-1 64 h2 v13 h-2 Z M-77 -1 h13 v2 h-13 Z M64 -1 h13 v2 h-13 Z"/>
+                <Group rotate="28">
+                    <SVGPath styleClass="brand-needle" content="M0 -52 L17 0 L0 -7 L-17 0 Z"/>
+                    <SVGPath fill="#e1edf8" content="M0 52 L17 0 L0 7 L-17 0 Z"/>
+                    <Circle radius="3.5" styleClass="brand-needle"/>
+                </Group>
+            </Group>
+            <Region prefHeight="7"/>
+            <Label text="PUSULA" styleClass="brand-title"/>
+            <Label text="Arama Kurtarma Koordinasyon Sistemi" styleClass="brand-description"/>
+            <Region prefHeight="12"/>
+            <Region prefHeight="2" maxHeight="2" maxWidth="36" styleClass="accent-line"/>
+            <Region prefHeight="7"/>
+            <Label text="Sürüm 2.0.0   ·   Eğitim amaçlı prototip" styleClass="version-label"/>
+        </VBox>
+    </StackPane>
 
-    <VBox prefWidth="440"
-          alignment="CENTER_LEFT"
-          spacing="12"
-          styleClass="brand-panel">
-
-        <padding>
-            <Insets left="50" right="40"/>
-        </padding>
-
-        <Label text="PUSULA"
-               styleClass="brand-title"/>
-
-        <Label text="Arama Kurtarma"
-               styleClass="brand-description"/>
-
-        <Label text="Koordinasyon Sistemi"
-               styleClass="brand-description"/>
-
-        <Region prefWidth="45"
-                maxWidth="45"
-                prefHeight="2"
-                styleClass="accent-line"/>
-
-        <Label text="Sürüm 1.0.0"
-               styleClass="version-label"/>
-
-    </VBox>
-
-    <VBox alignment="CENTER_LEFT"
-          spacing="14"
-          HBox.hgrow="ALWAYS"
-          styleClass="login-panel">
-
-        <padding>
-            <Insets left="65" right="65"/>
-        </padding>
-
-        <Label text="Oturum aç"
-               styleClass="login-title"/>
-
-        <Label text="Operasyon merkezine erişim"
-               styleClass="subtitle"/>
-
-        <Region prefHeight="12"/>
-
+    <VBox HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="10" styleClass="login-panel">
+        <padding><Insets left="77" right="77"/></padding>
+        <Label text="Oturum aç" styleClass="login-title"/>
+        <Label text="Operasyon merkezine erişmek için giriş yapın." styleClass="subtitle"/>
+        <Region prefHeight="9"/>
         <Label text="Kullanıcı adı"/>
-
-        <TextField fx:id="usernameField"
-                   promptText="Kullanıcı adı"/>
-
+        <TextField fx:id="usernameField" promptText="Kullanıcı adınız" accessibleText="Kullanıcı adı"/>
+        <Region prefHeight="1"/>
         <Label text="Şifre"/>
-
-        <PasswordField fx:id="passwordField"
-                       promptText="Şifre"
-                       onAction="#girisYap"/>
-
-        <Button text="Giriş yap"
-                maxWidth="Infinity"
-                onAction="#girisYap"
-                defaultButton="true"
-                styleClass="login-button"/>
-
-        <Label fx:id="messageLabel"
-               wrapText="true"
-               style="-fx-text-fill: #e08080;"/>
-
-        <Hyperlink text="Yeni kullanıcı oluştur"
-                   onAction="#kayitEkraniniAc"/>
-
+        <PasswordField fx:id="passwordField" promptText="Şifreniz" accessibleText="Şifre" onAction="#girisYap"/>
+        <Region prefHeight="3"/>
+        <Button text="Giriş yap" maxWidth="Infinity" styleClass="login-button"
+                defaultButton="true" onAction="#girisYap"/>
+        <Label fx:id="messageLabel" minHeight="20" maxWidth="Infinity" wrapText="true"/>
+        <HBox alignment="CENTER" spacing="5">
+            <Label text="Hesabınız yok mu?" styleClass="subtitle"/>
+            <Hyperlink text="Hesap oluştur" onAction="#kayitEkraniniAc"/>
+        </HBox>
     </VBox>
-
 </HBox>

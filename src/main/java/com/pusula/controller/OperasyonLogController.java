@@ -1,5 +1,7 @@
-
 package com.pusula.controller;
+import com.pusula.util.Gorunum;
+import com.pusula.util.Tema;
+import com.pusula.util.DetayPenceresi;
 
 import com.pusula.dao.OperasyonLogDAO;
 import com.pusula.model.OperasyonLog;
@@ -68,8 +70,17 @@ public class OperasyonLogController {
             "dd.MM.yyyy HH:mm:ss"
         );
 
+    @FXML private javafx.scene.layout.VBox seciliDetay;
+
     @FXML
     private void initialize() {
+        javafx.application.Platform.runLater(() -> {
+            Gorunum.panel(logTable, seciliDetay, x -> x.getIslemTarihi()+" · "+Gorunum.ad(x.getModul())+" / "+Gorunum.ad(x.getIslem())+"\nOperatör: "+Gorunum.ad(x.getKullaniciAdi())+" · Hedef: "+x.getHedefId()+"\n"+Gorunum.ad(x.getAciklama()));
+            Gorunum.kolon(modulColumn);
+            Gorunum.kolon(aciklamaColumn);
+            Gorunum.combo(modulCombo); Gorunum.combo(islemCombo);
+        });
+
 
         modulCombo.getItems().addAll(
 
@@ -150,7 +161,7 @@ public class OperasyonLogController {
 
                     super.updateItem(item, empty);
 
-                    setText(empty ? null : item);
+                    setText(empty ? null : Gorunum.ad(item));
 
                     if (empty || item == null) {
 
@@ -362,42 +373,15 @@ public class OperasyonLogController {
             return;
         }
 
-        Alert alert = new Alert(
-            Alert.AlertType.INFORMATION
-        );
-
-        alert.setTitle("PUSULA");
-
-        alert.setHeaderText("İşlem detayları");
-
-        alert.setContentText(
-
-            "Kayıt ID: " + log.getId()
-
-            + "\nOperatör: "
-            + log.getKullaniciAdi()
-
-            + "\nModül: "
-            + log.getModul()
-
-            + "\nİşlem: "
-            + log.getIslem()
-
-            + "\nHedef ID: "
-            + log.getHedefId()
-
-            + "\nTarih: "
-            + log.getIslemTarihi()
-                .format(FORMAT)
-
-            + "\n\nAçıklama:\n"
-            + log.getAciklama()
-        );
-
-        alert.getDialogPane()
-            .setPrefWidth(550);
-
-        alert.showAndWait();
+        new DetayPenceresi(logTable.getScene().getWindow(), "İşlem ayrıntıları")
+            .satir("Kayıt ID", log.getId())
+            .satir("Operatör", log.getKullaniciAdi())
+            .satir("Modül", Gorunum.ad(log.getModul()))
+            .satir("İşlem", Gorunum.ad(log.getIslem()))
+            .satir("Hedef ID", log.getHedefId())
+            .satir("Tarih", log.getIslemTarihi().format(FORMAT))
+            .satir("Açıklama", log.getAciklama())
+            .goster();
     }
 
     @FXML
@@ -555,6 +539,7 @@ public class OperasyonLogController {
 
         alert.setContentText(mesaj);
 
+        Tema.pencere(alert.getDialogPane());
         alert.showAndWait();
     }
 }

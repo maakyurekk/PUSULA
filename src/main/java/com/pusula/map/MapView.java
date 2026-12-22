@@ -51,6 +51,33 @@ public class MapView extends Region {
         Duration.ofDays(7).toMillis();
 
     private final Canvas canvas;
+    private boolean markerDetailsEnabled;
+    private final Map<MapMarker,String> markerDetails = new HashMap<>();
+    public void enableMarkerDetails() { markerDetailsEnabled=true; }
+    public void addMarker(MapMarker m,String details) { markerDetails.put(m,details); addMarker(m); }
+    private final List<javafx.geometry.Rectangle2D> labelBounds = new ArrayList<>();
+    private boolean reserveLabel(double x, double y, double w, double h) {
+        var r = new javafx.geometry.Rectangle2D(x,y,w,h);
+        if (x < 0 || y < 0 || x+w > canvas.getWidth() || y+h > canvas.getHeight()-25) return false;
+        for (var other : labelBounds) if (other.intersects(r)) return false;
+        labelBounds.add(r); return true;
+    }
+    public void fitOperation() {
+        List<MapCoordinate> points = new ArrayList<>();
+        for (MapMarker m : markers) points.add(m.getCoordinate());
+        for (SearchArea a : searchAreas) { points.add(a.getNorthWest()); points.add(a.getSouthEast()); }
+        if (points.isEmpty()) return;
+        double minX=Double.POSITIVE_INFINITY,minY=minX,maxX=Double.NEGATIVE_INFINITY,maxY=maxX;
+        for (MapCoordinate p : points) {
+            Point2D w=toWorld(p.getLatitude(),p.getLongitude(),0);
+            minX=Math.min(minX,w.getX()); maxX=Math.max(maxX,w.getX());
+            minY=Math.min(minY,w.getY()); maxY=Math.max(maxY,w.getY());
+        }
+        int z=17;
+        while(z>MIN_ZOOM && ((maxX-minX)*Math.pow(2,z)>Math.max(1,canvas.getWidth()-140) || (maxY-minY)*Math.pow(2,z)>Math.max(1,canvas.getHeight()-140))) z--;
+        MapCoordinate c=fromWorld((minX+maxX)/2,(minY+maxY)/2,0);
+        setCenter(c.getLatitude(),c.getLongitude()); setZoom(z);
+    }
 
     private final HttpClient httpClient;
 
@@ -248,6 +275,20 @@ public class MapView extends Region {
         });
 
         canvas.setOnMouseReleased(event -> {
+            if (event.getButton() == MouseButton.SECONDARY && markerDetailsEnabled) {
+                List<MapMarker> hits = new ArrayList<>();
+                for (MapMarker m : markers) if (coordinateToScreen(m.getCoordinate()).distance(event.getX(),event.getY()) <= 18) hits.add(m);
+                if (!hits.isEmpty()) {
+                    javafx.scene.control.ContextMenu menu = new javafx.scene.control.ContextMenu();
+                    for (MapMarker m : hits) {
+                        var item = new javafx.scene.control.MenuItem(m.getTitle());
+                        item.setOnAction(e -> { var a = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION); a.setHeaderText(m.getTitle()); a.setContentText(markerDetails.getOrDefault(m, String.format(java.util.Locale.US,"Enlem: %.6f\nBoylam: %.6f",m.getCoordinate().getLatitude(),m.getCoordinate().getLongitude()))); a.showAndWait(); });
+                        menu.getItems().add(item);
+                    }
+                    menu.show(canvas,event.getScreenX(),event.getScreenY());
+                }
+                return;
+            }
 
             if (event.getButton()
                     != MouseButton.PRIMARY) {
@@ -625,6 +666,7 @@ public class MapView extends Region {
     public void clearMarkers() {
 
         markers.clear();
+        markerDetails.clear();
 
         drawMap();
     }
@@ -672,6 +714,7 @@ public class MapView extends Region {
     public void clearAll() {
 
         markers.clear();
+        markerDetails.clear();
 
         searchAreas.clear();
 
@@ -706,6 +749,7 @@ public class MapView extends Region {
 
         drawTiles(gc);
 
+        labelBounds.clear();
         drawSearchAreas(gc);
 
         drawMarkers(gc);
@@ -1117,16 +1161,10 @@ public class MapView extends Region {
                 )
             );
 
-            gc.fillRect(
-
-                x,
-
-                y,
-
-                width,
-
-                height
-            );
+            var vertices = area.getVertices();
+            double[] px = new double[vertices.size()], py = new double[vertices.size()];
+            for(int i=0;i<vertices.size();i++){var pt=coordinateToScreen(vertices.get(i));px[i]=pt.getX();py[i]=pt.getY();}
+            if(vertices.isEmpty()) gc.fillRect(x,y,width,height); else if(vertices.size()>=3) gc.fillPolygon(px,py,px.length);
 
             // Bolge sinirlari
 
@@ -1144,20 +1182,12 @@ public class MapView extends Region {
                 gc.setLineDashes();
             }
 
-            gc.strokeRect(
-
-                x,
-
-                y,
-
-                width,
-
-                height
-            );
+            if(vertices.isEmpty()) gc.strokeRect(x,y,width,height); else if(vertices.size()>=3) gc.strokePolygon(px,py,px.length); else gc.strokePolyline(px,py,px.length);
 
             gc.setLineDashes();
 
             // Kose noktalari
+            if(vertices.isEmpty()) {
 
             gc.setFill(color);
 
@@ -1183,6 +1213,7 @@ public class MapView extends Region {
                 6, 6
             );
 
+            } else { for(int i=0;i<px.length;i++) gc.fillOval(px[i]-3,py[i]-3,6,6); }
             // Bolge adi ve durum etiketi
 
             double centerX = x + width / 2.0;
@@ -1211,6 +1242,7 @@ public class MapView extends Region {
                 statusText.length() * 7 + 20
             );
 
+            if (!reserveLabel(centerX-labelWidth/2, centerY-22,labelWidth,44)) continue;
             gc.setFill(
 
                 Color.web("#181d23", 0.90)
@@ -1381,6 +1413,13 @@ public class MapView extends Region {
             double labelWidth =
                 title.length() * 7.2 + 18;
 
+            double labelY = y - 40;
+            boolean placed = false;
+            for (int offset : new int[]{0,-25,55,-50,80}) {
+                if (reserveLabel(x-labelWidth/2,labelY+offset,labelWidth,22)) { labelY+=offset; placed=true; break; }
+            }
+            if (!placed) continue;
+            if (labelY != y-40) { gc.setStroke(color); gc.setLineWidth(1); gc.strokeLine(x,y,x,labelY+11); }
             gc.setFill(
 
                 Color.web("#181d23", 0.90)
@@ -1390,7 +1429,7 @@ public class MapView extends Region {
 
                 x - labelWidth / 2.0,
 
-                y - 40,
+                labelY,
 
                 labelWidth,
 
@@ -1424,7 +1463,7 @@ public class MapView extends Region {
 
                 x,
 
-                y - 25
+                labelY + 15
             );
 
             gc.setTextAlign(

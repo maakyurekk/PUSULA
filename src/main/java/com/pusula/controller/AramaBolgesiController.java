@@ -1,5 +1,9 @@
-
 package com.pusula.controller;
+import com.pusula.map.PolygonGeometry;
+import com.pusula.util.Gorunum;
+import com.pusula.util.KayitFormu;
+import com.pusula.util.Tema;
+import static com.pusula.util.KayitFormu.alan;
 
 import com.pusula.dao.*;
 import com.pusula.model.*;
@@ -11,8 +15,6 @@ import javafx.collections.*;
 import javafx.collections.transformation.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
-import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
@@ -64,8 +66,14 @@ public class AramaBolgesiController {
         }
     }
 
+    @FXML private javafx.scene.layout.VBox seciliDetay;
+
     @FXML
     private void initialize() {
+        javafx.application.Platform.runLater(() -> {
+            Gorunum.panel(bolgeTable, seciliDetay, x -> x.getBolgeAdi()+" · "+Gorunum.ad(x.getDurum())+"\nEkip: "+Gorunum.ad(x.getEkipAdi())+" · Kişi: "+Gorunum.ad(x.getKayipKisiAdi())+"\nAlan: "+String.format(java.util.Locale.ROOT,"%.3f",x.getAlanKm2())+" km² · Öncelik: "+Gorunum.ad(x.getOncelik())+"\n"+Gorunum.ad(x.getAciklama()));
+            Gorunum.kolon(oncelikColumn);
+        });
 
         idColumn.setCellValueFactory(d ->
             new SimpleIntegerProperty(d.getValue().getId()));
@@ -107,7 +115,7 @@ public class AramaBolgesiController {
                         return;
                     }
 
-                    setText(item);
+                    setText(Gorunum.ad(item));
 
                     String renk = switch (item) {
                         case "TAMAMLANDI" -> "#55b881";
@@ -231,6 +239,8 @@ public class AramaBolgesiController {
         }
     }
 
+    public void polygonOlustur(BolgeSecici.Sonuc sonuc){ pendingPolygon=sonuc; try {formAc(null,sonuc.birinci(),sonuc.ikinci());} finally {pendingPolygon=null;} }
+    private BolgeSecici.Sonuc pendingPolygon;
     public void koordinatlardanOlustur(
             MapCoordinate birinci,
             MapCoordinate ikinci) {
@@ -300,33 +310,8 @@ public class AramaBolgesiController {
                 return;
             }
 
-            Dialog<ButtonType> dialog = new Dialog<>();
-
-            dialog.setTitle("PUSULA");
-
-            dialog.setHeaderText(mevcut == null
-                ? "Yeni arama bölgesi oluştur"
-                : "Arama bölgesini düzenle");
-
-            dialog.initOwner(
-                bolgeTable.getScene().getWindow());
-
-            dialog.setResizable(true);
-
-            ButtonType kaydet = new ButtonType(
-                "Kaydet", ButtonBar.ButtonData.OK_DONE);
-
-            ButtonType iptal = new ButtonType(
-                "İptal", ButtonBar.ButtonData.CANCEL_CLOSE);
-
-            DialogPane pane = dialog.getDialogPane();
-
-            pane.getButtonTypes().addAll(kaydet, iptal);
-
-            pane.setPrefWidth(780);
-            pane.setPrefHeight(680);
-
-            temaUygula(pane);
+            KayitFormu form = new KayitFormu(bolgeTable.getScene().getWindow(),
+                KayitFormu.Tur.BOLGE, mevcut != null);
 
             TextField ad = new TextField();
 
@@ -394,31 +379,27 @@ public class AramaBolgesiController {
                         mevcut.getBati()),
                     new MapCoordinate(
                         mevcut.getGuney(),
-                        mevcut.getDogu())
+                        mevcut.getDogu()), PolygonGeometry.decode(mevcut.getPolygon())
                 );
             }
 
+            if(pendingPolygon!=null) secim[0]=pendingPolygon;
             Label bolgeBilgi = new Label();
 
             bolgeBilgi.setWrapText(true);
 
             Button bolgeButton = new Button(
-                "Haritadan bölge seç");
-
-            bolgeButton.setMaxWidth(Double.MAX_VALUE);
-
-            bolgeButton.getStyleClass().add(
-                "primary-button");
+                "Haritadan seç");
 
             Runnable bilgiGuncelle = () -> {
 
                 if (secim[0] == null) {
 
                     bolgeBilgi.setText(
-                        "Henüz arama bölgesi seçilmedi.");
+                        "Henüz seçilmedi");
 
                     bolgeBilgi.setStyle(
-                        "-fx-text-fill:#89949f;");
+                        "-fx-text-fill:-pusula-soluk;");
 
                     return;
                 }
@@ -432,17 +413,18 @@ public class AramaBolgesiController {
                     secim[0].ikinci().getLongitude()
                 );
 
+                gecici.setPolygon(PolygonGeometry.encode(secim[0].vertices()));
                 bolgeBilgi.setText(String.format(
                     Locale.US,
-                    "Bölge seçildi. Alan: %.3f km²",
+                    "Alan   %.3f km²",
                     gecici.getAlanKm2()
                 ));
 
                 bolgeBilgi.setStyle(
-                    "-fx-text-fill:#55b881;");
+                    "-fx-text-fill:#77dbb0;");
 
                 bolgeButton.setText(
-                    "Haritadan bölgeyi değiştir");
+                    "Bölgeyi değiştir");
             };
 
             bolgeButton.setOnAction(event -> {
@@ -475,7 +457,7 @@ public class AramaBolgesiController {
                 }
 
                 BolgeSecici.sec(
-                    pane.getScene().getWindow(),
+                    form.pencere(),
                     merkez,
                     secim[0]
                 ).ifPresent(s -> {
@@ -487,43 +469,17 @@ public class AramaBolgesiController {
 
             bilgiGuncelle.run();
 
-            VBox bolgePanel = new VBox(
-                8, bolgeButton, bolgeBilgi);
+            Gorunum.combo(oncelik);
+            Gorunum.combo(durum);
+            aciklama.setPromptText("Arazi, erişim veya ekip için ek bilgiler");
+            form.satir(alan("Bölge adı *", ad), alan("Kayıp kişi *", kisi));
+            form.satir(alan("Arama ekibi", ekip));
+            form.satir(alan("Öncelik *", oncelik), alan("Durum *", durum));
+            form.konum("Arama bölgesi *", bolgeBilgi, bolgeButton);
+            form.satir(alan("Açıklama", aciklama));
 
-            GridPane grid = formGrid();
-
-            alanEkle(grid, 0, "Bölge adı *", ad);
-            alanEkle(grid, 1, "Kayıp kişi *", kisi);
-            alanEkle(grid, 2, "Arama ekibi", ekip);
-            alanEkle(grid, 3, "Arama bölgesi *", bolgePanel);
-            alanEkle(grid, 4, "Öncelik *", oncelik);
-            alanEkle(grid, 5, "Durum *", durum);
-            alanEkle(grid, 6, "Açıklama", aciklama);
-
-            Label zorunlu = new Label("* Zorunlu alanlar");
-
-            zorunlu.getStyleClass().add("required-label");
-
-            grid.add(zorunlu, 0, 7, 2, 1);
-
-            Label hata = new Label();
-
-            hata.setWrapText(true);
-            hata.getStyleClass().add("error-label");
-
-            grid.add(hata, 0, 8, 2, 1);
-
-            ScrollPane scroll = new ScrollPane(grid);
-
-            scroll.setFitToWidth(true);
-            scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-
-            pane.setContent(scroll);
-
-            Node kaydetButton = pane.lookupButton(kaydet);
-
-            kaydetButton.getStyleClass().add("primary-button");
-
+            Label hata = form.hata();
+            Button kaydetButton = form.kaydetDugmesi();
             kaydetButton.addEventFilter(
                 ActionEvent.ACTION, event -> {
 
@@ -578,6 +534,7 @@ public class AramaBolgesiController {
                         secim[0].ikinci().getLongitude()
                     );
 
+                    b.setPolygon(PolygonGeometry.encode(secim[0].vertices()));
                     if (!b.koordinatlarGecerliMi()) {
 
                         throw new IllegalArgumentException(
@@ -601,24 +558,19 @@ public class AramaBolgesiController {
 
                     event.consume();
                     hata.setText(e.getMessage());
-                    scroll.setVvalue(1);
 
                 } catch (SQLException e) {
 
                     event.consume();
                     hata.setText("Veri tabanı kayıt hatası.");
                     e.printStackTrace();
-                    scroll.setVvalue(1);
                 }
             });
 
-            dialog.showAndWait().ifPresent(result -> {
-
-                if (result == kaydet) {
-                    yenile();
-                    messageLabel.setText("Bölge kaydedildi.");
-                }
-            });
+            if (form.goster()) {
+                yenile();
+                messageLabel.setText("Bölge kaydedildi.");
+            }
 
         } catch (SQLException e) {
 
@@ -652,7 +604,7 @@ public class AramaBolgesiController {
             dialog.setHeaderText("Arama ekibi ata");
             dialog.setContentText("Ekip:");
 
-            temaUygula(dialog.getDialogPane());
+            Tema.pencere(dialog.getDialogPane());
 
             dialog.showAndWait().ifPresent(s -> {
 
@@ -698,9 +650,10 @@ public class AramaBolgesiController {
 
         dialog.setTitle("PUSULA");
         dialog.setHeaderText("Bölge durumunu değiştir");
-        dialog.setContentText("Durum:");
+        dialog.setContentText("Durum");
+        Tema.durumSecimi(dialog);
 
-        temaUygula(dialog.getDialogPane());
+        Tema.pencere(dialog.getDialogPane());
 
         dialog.showAndWait().ifPresent(durum -> {
 
@@ -765,7 +718,7 @@ public class AramaBolgesiController {
         alert.setTitle("PUSULA");
         alert.setHeaderText("Bölge silinsin mi?");
 
-        temaUygula(alert.getDialogPane());
+        Tema.pencere(alert.getDialogPane());
 
         if (alert.showAndWait().orElse(iptal) != sil) {
             return;
@@ -796,68 +749,6 @@ public class AramaBolgesiController {
         return b;
     }
 
-    private GridPane formGrid() {
-
-        GridPane grid = new GridPane();
-
-        grid.setPadding(new Insets(20));
-        grid.setHgap(18);
-        grid.setVgap(14);
-
-        ColumnConstraints sol = new ColumnConstraints();
-
-        sol.setMinWidth(165);
-        sol.setPrefWidth(180);
-
-        ColumnConstraints sag = new ColumnConstraints();
-
-        sag.setMinWidth(240);
-        sag.setHgrow(Priority.ALWAYS);
-        sag.setFillWidth(true);
-
-        grid.getColumnConstraints().addAll(sol, sag);
-
-        return grid;
-    }
-
-    private void alanEkle(
-            GridPane grid, int satir,
-            String baslik, Node alan) {
-
-        Label label = new Label(baslik);
-
-        label.setWrapText(true);
-        label.setMinWidth(155);
-
-        if (baslik.endsWith("*")) {
-            label.getStyleClass().add("required-label");
-        }
-
-        if (alan instanceof Region region) {
-            region.setMaxWidth(Double.MAX_VALUE);
-        }
-
-        GridPane.setHgrow(alan, Priority.ALWAYS);
-
-        grid.add(label, 0, satir);
-        grid.add(alan, 1, satir);
-    }
-
-    private void temaUygula(DialogPane pane) {
-
-        var css = getClass().getResource("/css/form.css");
-
-        if (css != null) {
-            pane.getStylesheets().add(css.toExternalForm());
-        }
-
-        Node cancel = pane.lookupButton(ButtonType.CANCEL);
-
-        if (cancel instanceof Button button) {
-            button.setText("İptal");
-        }
-    }
-
     private void hataGoster(String mesaj, Exception e) {
 
         messageLabel.setText(mesaj);
@@ -870,7 +761,7 @@ public class AramaBolgesiController {
         alert.setHeaderText("İşlem başarısız");
         alert.setContentText(mesaj);
 
-        temaUygula(alert.getDialogPane());
+        Tema.pencere(alert.getDialogPane());
 
         alert.showAndWait();
     }

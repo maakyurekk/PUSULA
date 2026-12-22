@@ -4,6 +4,10 @@ package com.pusula.model;
 public class AramaBolgesi {
 
     private int id;
+    private String polygon;
+    public String getPolygon(){return polygon;}
+    public void setPolygon(String value){polygon=value;}
+
 
     private String bolgeAdi;
 
@@ -150,6 +154,7 @@ public class AramaBolgesi {
 
     public double getAlanKm2() {
 
+        if(polygon!=null&&!polygon.isBlank()) return com.pusula.map.PolygonGeometry.area(com.pusula.map.PolygonGeometry.decode(polygon));
         double yaricap = 6371.0088;
 
         double kuzeyRad = Math.toRadians(kuzey);
@@ -176,7 +181,7 @@ public class AramaBolgesi {
 
     public boolean koordinatlarGecerliMi() {
 
-        return Double.isFinite(kuzey)
+        return (polygon==null||polygon.isBlank()||com.pusula.map.PolygonGeometry.valid(com.pusula.map.PolygonGeometry.decode(polygon))) && Double.isFinite(kuzey)
             && Double.isFinite(guney)
             && Double.isFinite(dogu)
             && Double.isFinite(bati)

@@ -72,7 +72,7 @@ public class LoginController {
                 usernameField.getScene().getWindow();
 
             stage.getScene().setRoot(root);
-            stage.setTitle("PUSULA - Operasyon Merkezi");
+            stage.setTitle(com.pusula.util.Database.demo() ? "PUSULA - Sunum Sürümü (Kurgusal Veriler)" : "PUSULA - Operasyon Merkezi");
             stage.setResizable(true);
             stage.setMaximized(true);
 

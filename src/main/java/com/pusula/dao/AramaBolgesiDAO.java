@@ -42,9 +42,9 @@ public class AramaBolgesiDAO {
                 bati,
                 oncelik,
                 durum,
-                aciklama
+                aciklama, polygon
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """;
 
         boolean sonuc;
@@ -171,7 +171,7 @@ public class AramaBolgesiDAO {
                 bati = ?,
                 oncelik = ?,
                 durum = ?,
-                aciklama = ?
+                aciklama = ?, polygon = ?
 
             WHERE id = ?
             """;
@@ -187,7 +187,7 @@ public class AramaBolgesiDAO {
 
             parametreleriAyarla(ps, bolge);
 
-            ps.setInt(11, bolge.getId());
+            ps.setInt(12, bolge.getId());
 
             sonuc = ps.executeUpdate() > 0;
         }
@@ -418,6 +418,7 @@ public class AramaBolgesiDAO {
             rs.getString("aciklama")
         );
 
+        bolge.setPolygon(rs.getString("polygon"));
         return bolge;
     }
 
@@ -449,6 +450,7 @@ public class AramaBolgesiDAO {
         ps.setString(8, bolge.getOncelik());
         ps.setString(9, bolge.getDurum());
         ps.setString(10, bolge.getAciklama());
+        ps.setString(11, bolge.getPolygon());
     }
 
     // VERI DOGRULAMA

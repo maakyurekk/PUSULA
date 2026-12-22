@@ -1,129 +1,50 @@
+# PUSULA – Arama Kurtarma Koordinasyon Sistemi
 
-# PUSULA
-### Arama Kurtarma Koordinasyon Sistemi
-### Search and Rescue Coordination System
+Muhammed Akyürek · Bolu Abant İzzet Baysal Üniversitesi · Bilgisayar Mühendisliği
 
-![Version](https://img.shields.io/badge/Version-1.0.0-orange)
-![Java](https://img.shields.io/badge/Java-21+-red)
-![JavaFX](https://img.shields.io/badge/JavaFX-21-blue)
-![MySQL](https://img.shields.io/badge/MySQL-8.0-blue)
-![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey)
+PUSULA, kayıp kişi bilgilerini, arama ekiplerini, harita tabanlı arama bölgelerini, bulguları ve operasyon geçmişini tek bir masaüstü uygulamasında yönetmeyi amaçlayan akademik bir projedir.
 
-## Proje Hakkında
+## Öğretim elemanı için hızlı başlangıç (Windows 10/11, 64 bit)
 
-PUSULA, arama kurtarma operasyonlarının dijital ortamda
-planlanması, yönetilmesi ve takip edilmesi amacıyla
-geliştirilmiş bir masaüstü yazılımıdır.
+[Releases](https://github.com/maakyurekk/PUSULA/releases) bölümünde Windows paketi yayımlandığında:
+1. `PUSULA-1.1.0.exe` kurulum dosyasını indirin ve çalıştırın. Alternatif olarak `PUSULA-Windows-x64.zip` dosyasını tamamen çıkarıp içindeki `PUSULA.exe` dosyasını çift tıklayın.
+2. Kullanıcı adı: **demo**, parola: **PusulaDemo2026!**
+3. Kurgusal kayıp kişiyi, ekip, arama bölgesi, bulgu ve operasyon geçmişini inceleyin; yeni kayıtlar da ekleyebilirsiniz.
 
-Nesne tabanlı programlama prensipleri kullanılarak
-Java ile geliştirilmiştir.
+Sunum paketi kendi Java çalışma ortamına ve gömülü H2 veritabanına sahiptir. MySQL, Maven veya IDE kurulumu gerekmez. İlk açılışta tamamen kurgusal kayıtlar otomatik oluşturulur. Değişiklikler Windows kullanıcısının `%LOCALAPPDATA%\PUSULA\Sunum` klasöründe kalıcı olarak saklanır. Harita döşemeleri için internet gerekir. Sunum veritabanını gerçek kişisel verilerle kullanmayın.
 
-## Özellikler
+## Kaynak kodları ve orijinal MySQL modu
 
-- Kullanıcı kayıt ve giriş sistemi
-- Kayıp kişi kayıt ve takip sistemi
-- Arama kurtarma ekiplerinin yönetimi
-- OpenStreetMap tabanlı interaktif harita
-- Harita üzerinden konum seçimi
-- Arama bölgelerinin oluşturulması
-- Ekiplere görev atanması
-- Bulgu ve delil kayıtlarının yönetimi
-- Operasyon geçmişinin görüntülenmesi
-- CSV formatında dışa aktarma
-- İstatistik ve kontrol paneli
-- Koyu temalı kullanıcı arayüzü
+- Java 21+, JavaFX 21, FXML, CSS, Maven, JDBC, MySQL, OpenStreetMap.
+- Ekranlar: kullanıcı kaydı ve giriş, kontrol paneli, kayıp kişiler, ekipler, arama bölgeleri, bulgular, operasyon geçmişi.
+- Nesne yönelimli yapı: controller, DAO, model, service, map ve util paketleri.
 
-## Kullanılan Teknolojiler
+### MySQL ile çalıştırma
+1. Java JDK 21+, Maven ve MySQL Server kurulu olmalıdır.
+2. MySQL Workbench üzerinden `database/kurulum.sql` çalıştırın. Bu betik `pusula_v2_db` oluşturur; mevcut tabloları silmez.
+3. Mevcut bir V2 veritabanınız varsa önce yedek alın, ardından `database/polygon_gecis.sql` çalıştırın.
+4. PowerShell'de bağlantı bilgilerini girip başlatın:
 
-| Teknoloji | Kullanım Alanı |
-|---|---|
-| Java | Uygulama geliştirme |
-| JavaFX | Grafiksel kullanıcı arayüzü |
-| FXML | Arayüz tasarımı |
-| CSS | Görsel tasarım |
-| MySQL | Veritabanı yönetimi |
-| JDBC | Veritabanı bağlantısı |
-| Maven | Bağımlılık ve derleme yönetimi |
-| OpenStreetMap | Harita altyapısı |
-| PBKDF2 | Parola özetleme |
-| jpackage | Windows paketleme |
-| WiX Toolset | Kurulum dosyası oluşturma |
+```powershell
+$env:PUSULA_DB_USER = "pusula_app" # kendi MySQL kullanıcınız
+$env:PUSULA_DB_PASSWORD = "kendi-parolaniz"
+$env:PUSULA_MODE = "mysql"
+mvn clean javafx:run
+```
 
-## Kurulum
+MySQL yöneticisi, uygulama kullanıcısına yalnızca `pusula_v2_db` için SELECT, INSERT, UPDATE, DELETE yetkisi vermelidir; şema kurulumu yönetici hesabıyla yapılır. Gerekirse `PUSULA_V2_DB_URL` değişkeniyle bağlantı adresini belirleyin. Eski `pusula_db` verileri otomatik taşınmaz.
 
-### Gereksinimler
+### Kaynaktan sunum modunu çalıştırma
+```powershell
+$env:PUSULA_MODE = "demo"
+mvn clean javafx:run
+```
 
-- Java JDK 21 veya üzeri
-- Apache Maven
-- MySQL Server 8.0
-- Harita verileri için internet bağlantısı
+### Windows kurulum paketi oluşturma
+Windows x64 bilgisayarda Java 21 JDK, Maven ve WiX Toolset 3.x kurulu iken `powershell -ExecutionPolicy Bypass -File scripts/build-windows.ps1` çalıştırın. Paketler `release` klasöründe hazırlanır. GitHub Actions iş akışı aynı derlemeyi yapar.
 
-### Veritabanı
+## Güvenlik ve kullanım sınırları
 
-MySQL Workbench üzerinden aşağıdaki SQL dosyasını
-çalıştırın:
+Sunum profili kişisel veri içermeyen yerel eğitim örneğidir; gerçek operasyonlarda veya gerçek kayıp kişi verilerinde kullanılmamalıdır. MySQL modu orijinal çalışma şeklini korur. Gerçek operasyonlarda kullanmadan önce saha, güvenlik ve sistem doğrulaması gerekir. Git deposunda özel veritabanı yedekleri, parolalar ve kişisel dosyalar tutulmaz.
 
-    database/pusula_db.sql
-
-PowerShell üzerinden MySQL bağlantı ayarlarını tanımlayın:
-
-    $env:PUSULA_DB_USER = "root"
-    $env:PUSULA_DB_PASSWORD = "MYSQL_SIFRENIZ"
-
-### Uygulamayı Çalıştırma
-
-    mvn clean javafx:run
-
-## Proje Yapısı
-
-    Pusula/
-    ├── src/
-    │   └── main/
-    │       ├── java/
-    │       └── resources/
-    ├── database/
-    │   └── pusula_db.sql
-    ├── screenshots/
-    ├── pom.xml
-    ├── .gitignore
-    └── README.md
-
-## Windows Kurulum Paketi
-
-Windows kurulum paketi yayınlandığında GitHub Releases
-bölümünden indirilebilir.
-
-Paket Java çalışma ortamını içerir.
-MySQL Server ayrıca kurulmalıdır.
-
-## About the Project
-
-PUSULA is a desktop-based search and rescue coordination
-system developed using Java and object-oriented
-programming principles.
-
-The application provides missing person management,
-rescue team coordination, interactive mapping,
-search area management, findings tracking and
-operation history.
-
-## Developer
-
-**Muhammed Akyürek**
-
-Computer Engineering Student
-
-Bolu Abant Izzet Baysal University
-
-## Project Status
-
-Version: 1.0.0
-
-Developed as an academic software engineering project.
-
-## Disclaimer
-
-This application is an educational prototype.
-It is not certified for real-world emergency operations.
-
-Map data © OpenStreetMap contributors.
+Harita verileri © OpenStreetMap contributors.

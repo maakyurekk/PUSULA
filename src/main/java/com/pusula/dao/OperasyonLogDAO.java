@@ -226,10 +226,8 @@ public class OperasyonLogDAO {
             SELECT COUNT(*)
             FROM operasyon_loglari
 
-            WHERE islem_tarihi >= CURRENT_DATE
-
-            AND islem_tarihi <
-                CURRENT_DATE + INTERVAL 1 DAY
+            WHERE islem_tarihi >= ?
+            AND islem_tarihi < ?
             """;
 
         try (
@@ -237,15 +235,14 @@ public class OperasyonLogDAO {
                 Database.getConnection();
 
             PreparedStatement ps =
-                conn.prepareStatement(sql);
-
-            ResultSet rs =
-                ps.executeQuery()
+                conn.prepareStatement(sql)
         ) {
-
-            return rs.next()
-                ? rs.getLong(1)
-                : 0;
+            java.time.LocalDate today = java.time.LocalDate.now();
+            ps.setTimestamp(1, java.sql.Timestamp.valueOf(today.atStartOfDay()));
+            ps.setTimestamp(2, java.sql.Timestamp.valueOf(today.plusDays(1).atStartOfDay()));
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getLong(1) : 0;
+            }
         }
     }
 

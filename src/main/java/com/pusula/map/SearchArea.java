@@ -6,6 +6,9 @@ import javafx.scene.paint.Color;
 public class SearchArea {
 
     private final String name;
+    private java.util.List<MapCoordinate> vertices = java.util.List.of();
+    public void setVertices(java.util.List<MapCoordinate> p){vertices=java.util.List.copyOf(p);}
+    public java.util.List<MapCoordinate> getVertices(){return vertices;}
 
     private final MapCoordinate northWest;
     private final MapCoordinate southEast;

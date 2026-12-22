@@ -152,3 +152,15 @@
     -fx-background-color: #49535e;
     -fx-background-radius: 0;
 }
+
+.detail-panel { -fx-background-color: #222a32; -fx-border-color: #394650; -fx-padding: 10; -fx-background-radius: 5; -fx-border-radius: 5; }
+.detail-heading { -fx-font-weight: bold; -fx-text-fill: #e3a455; }
+.detail-scroll, .detail-scroll > .viewport { -fx-background-color: transparent; }
+.table-row-cell:selected { -fx-background-color: #394957; }
+.table-row-cell:selected .table-cell { -fx-text-fill: #f2f5f8; }
+
+.bulgu-page .bulgu-stat { -fx-background-color: #20262d; -fx-border-color: #39424c; -fx-padding: 14; }
+.bulgu-page .bulgu-value, .bulgu-page .bulgu-red, .bulgu-page .bulgu-orange, .bulgu-page .bulgu-green { -fx-font-size: 26px; -fx-font-weight: bold; }
+.bulgu-page .bulgu-red { -fx-text-fill: #e65c5c; }
+.bulgu-page .bulgu-orange { -fx-text-fill: #d99546; }
+.bulgu-page .bulgu-green { -fx-text-fill: #55b881; }

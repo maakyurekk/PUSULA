@@ -1,1182 +1,389 @@
-
 package com.pusula.controller;
 
-import com.pusula.model.*;
 import com.pusula.map.*;
-import com.pusula.util.Oturum;
+import com.pusula.model.*;
 import com.pusula.service.LogService;
-
+import com.pusula.util.Gorunum;
+import com.pusula.util.Oturum;
+import com.pusula.util.Tema;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 import java.awt.Desktop;
-import java.net.URI;
 import java.io.IOException;
+import java.net.URI;
 import java.util.List;
 import java.util.Locale;
 
 public class DashboardController {
-
     @FXML private BorderPane dashboardRoot;
-
+    @FXML private MenuButton temaMenu;
     @FXML private Label kullaniciLabel;
     @FXML private Label latitudeLabel;
     @FXML private Label longitudeLabel;
     @FXML private Label statusLabel;
-
     @FXML private Button operasyonButton;
     @FXML private Button kayipKisilerButton;
     @FXML private Button aramaEkipleriButton;
     @FXML private Button aramaBolgeleriButton;
     @FXML private Button bulgularButton;
     @FXML private Button operasyonGecmisiButton;
-
     @FXML private StackPane mapContainer;
     @FXML private VBox haritaWorkspace;
     @FXML private VBox operasyonPanelContainer;
     @FXML private HBox istatistikContainer;
 
-    private Kullanici aktifKullanici;
-
     private MapView mapView;
-
-    private MapCoordinate seciliKonum;
-
     private OperasyonHaritaController operasyonHarita;
-
-    private Node haritaEkrani;
-    private Node sagPanel;
-
-    private boolean bolgeCizimModu = false;
-
-    private MapCoordinate ilkKose;
-
-    // BASLANGIC
+    @FXML private VBox ilerlemeContainer;
+    @FXML private ToggleButton detayToggle;
+    @FXML private ScrollPane sagKaydir;
+    private MapCoordinate seciliKonum;
+    private MapMarker geciciIsaret;
+    private Timeline zamanlayici;
+    private boolean katmanModu = true;
 
     @FXML
     private void initialize() {
-
-        haritaEkrani = dashboardRoot.getCenter();
-        sagPanel = dashboardRoot.getRight();
-
+        Tema.menu(temaMenu, dashboardRoot, statusLabel);
+        sagKaydir.visibleProperty().bind(detayToggle.selectedProperty());
+        sagKaydir.managedProperty().bind(sagKaydir.visibleProperty());
+        detayToggle.selectedProperty().addListener((o,a,b) -> detayToggle.setText(
+            b ? "Katmanlar ve konum   ▴" : "Katmanlar ve konum   ▾"));
+        sagKaydir.maxHeightProperty().bind(javafx.beans.binding.Bindings.max(65, mapContainer.heightProperty().subtract(196)));
         mapView = new MapView();
-
-        mapContainer.getChildren().add(mapView);
-
+        mapView.enableMarkerDetails();
         mapView.setCenter(40.735, 31.606);
         mapView.setZoom(12);
-
-        mapView.setOnCoordinateSelected(
-            this::haritaTiklandi
-        );
-
+        mapContainer.getChildren().add(mapView);
+        mapView.setOnCoordinateSelected(konum -> {
+            konumSec(konum);
+            statusLabel.setText("Seçili konum  " + konum);
+        });
         aktifMenu(operasyonButton);
 
-        operasyonHarita =
-            new OperasyonHaritaController(mapView);
+        operasyonHarita = new OperasyonHaritaController(mapView);
+        HBox kartlar = operasyonHarita.getIstatistikPaneli();
+        HBox.setHgrow(kartlar, Priority.ALWAYS);
+        istatistikContainer.getChildren().add(kartlar);
+        operasyonPanelContainer.getChildren().add(operasyonHarita.getPanel());
+        ilerlemeContainer.getChildren().add(operasyonHarita.getIlerlemePaneli());
+        operasyonHarita.setRefreshAllowed(this::yenilenebilir);
+        operasyonHarita.setOnKatmanSecimi(() -> {
+            katmanModu = true;
+            geciciIsaret = null;
+            statusLabel.setText("Seçili katmanlar gösteriliyor.");
+        });
 
-        istatistikContainer.getChildren().add(
-            operasyonHarita.getIstatistikPaneli()
-        );
-
-        HBox.setHgrow(
-            operasyonHarita.getIstatistikPaneli(),
-            Priority.ALWAYS
-        );
-
-        operasyonPanelContainer.getChildren().add(
-            operasyonHarita.getPanel()
-        );
-
-        statusLabel.setText(
-            "Operasyon merkezi hazır"
-        );
-
-        operasyonHarita.verileriYenile();
+        // Liste ve tek kayıt görünümünde otomatik yenileme haritayı değiştirmesin.
+        zamanlayici = new Timeline(new KeyFrame(Duration.seconds(15), e -> {
+            if (yenilenebilir()) operasyonHarita.verileriYenile();
+        }));
+        zamanlayici.setCycleCount(Timeline.INDEFINITE);
+        dashboardRoot.sceneProperty().addListener((obs, eski, yeni) -> {
+            if (yeni == null) {
+                zamanlayici.stop();
+                operasyonHarita.kapat();
+            } else {
+                zamanlayici.play();
+                operasyonHarita.verileriYenile();
+            }
+        });
     }
 
-    // OTURUM YONETIMI
+    private boolean yenilenebilir() {
+        return katmanModu && dashboardRoot.getScene() != null
+            && dashboardRoot.getCenter() == haritaWorkspace;
+    }
 
     public void setKullanici(Kullanici kullanici) {
-
-        aktifKullanici = kullanici;
-
         Oturum.baslat(kullanici);
-
-        kullaniciLabel.setText(
-            kullanici.getTamAd()
-        );
-
-        if (!LogService.giris()) {
-
-            statusLabel.setText(
-                "Giriş başarılı ancak log oluşturulamadı."
-            );
-        }
+        kullaniciLabel.setText(kullanici.getTamAd());
+        kullaniciLabel.setTooltip(new Tooltip(kullanici.getTamAd()));
+        if (!LogService.giris()) statusLabel.setText("Giriş yapıldı ancak işlem geçmişi yazılamadı.");
     }
-
-    // MENU YONETIMI
 
     private void aktifMenu(Button secilen) {
-
-        Button[] butonlar = {
-
-            operasyonButton,
-            kayipKisilerButton,
-            aramaEkipleriButton,
-            aramaBolgeleriButton,
-            bulgularButton,
-            operasyonGecmisiButton
-        };
-
-        for (Button button : butonlar) {
-
-            if (button == null) {
-                continue;
-            }
-
-            button.getStyleClass().removeAll(
-                "nav-active",
-                "nav-button"
-            );
-
-            button.getStyleClass().add(
-
-                button == secilen
-
-                    ? "nav-active"
-
-                    : "nav-button"
-            );
+        for (Button b : List.of(operasyonButton, kayipKisilerButton, aramaEkipleriButton,
+                aramaBolgeleriButton, bulgularButton, operasyonGecmisiButton)) {
+            b.getStyleClass().removeAll("nav-active", "nav-button");
+            b.getStyleClass().add(b == secilen ? "nav-active" : "nav-button");
         }
     }
 
-    private FXMLLoader ekranYukleyici(
-            String dosya) {
-
-        return new FXMLLoader(
-
-            getClass().getResource(
-                "/fxml/" + dosya
-            )
-        );
+    private FXMLLoader yukleyici(String dosya) throws IOException {
+        var kaynak = getClass().getResource("/fxml/" + dosya);
+        if (kaynak == null) throw new IOException("Ekran dosyası bulunamadı: " + dosya);
+        return new FXMLLoader(kaynak);
     }
 
-    private void ekranGoster(
-            Parent root,
-            Button button,
-            String mesaj) {
-
-        cizimiIptalEt();
-
-        dashboardRoot.setCenter(root);
-        dashboardRoot.setRight(null);
-
-        aktifMenu(button);
-
-        statusLabel.setText(mesaj);
-    }
-
-    private void haritaEkraniniGoster() {
-
-        cizimiIptalEt();
-
-        dashboardRoot.setCenter(haritaEkrani);
-        dashboardRoot.setRight(sagPanel);
-
-        aktifMenu(operasyonButton);
-
-        mapView.drawMap();
-    }
-
-    // OPERASYON MERKEZI
-
-    @FXML
-    private void operasyonMerkeziniAc() {
-
-        haritaEkraniniGoster();
-
-        operasyonHarita.haritayiGuncelle();
-
-        operasyonHarita.verileriYenile();
-
-        statusLabel.setText(
-            "Operasyon merkezi hazır"
-        );
-    }
-
-    @FXML
-    private void operasyonuYenile() {
-
-        cizimiIptalEt();
-
-        operasyonHarita.verileriYenile();
-
-        statusLabel.setText(
-            "Operasyon verileri yenileniyor..."
-        );
-    }
-
-    @FXML
-    private void tumOperasyonuGoster() {
-
-        haritaEkraniniGoster();
-
-        operasyonHarita.haritayiGuncelle();
-
-        statusLabel.setText(
-            "Seçili operasyon katmanları gösteriliyor."
-        );
-    }
-
-    // KAYIP KISILER
-
-    @FXML
-    private void kayipKisileriAc() {
-
+    private <T> T listeAc(String dosya, Button menu, Class<T> tur) {
         try {
-
-            FXMLLoader loader =
-                ekranYukleyici(
-                    "kayip-kisiler.fxml"
-                );
-
-            Parent root = loader.load();
-
-            KayipKisiController controller =
-                loader.getController();
-
-            controller.setHaritaListener(
-                this::kayipKisiyiHaritadaGoster
-            );
-
-            if (seciliKonum != null) {
-
-                controller.setSeciliKonum(
-                    seciliKonum.getLatitude(),
-                    seciliKonum.getLongitude()
-                );
-            }
-
-            ekranGoster(
-
-                root,
-
-                kayipKisilerButton,
-
-                "Kayıp kişi yönetimi"
-            );
-
-        } catch (IOException e) {
-
-            hataGoster(
-                "Kayıp kişi ekranı açılamadı.", e
-            );
-        }
-    }
-
-    private void kayipKisiyiHaritadaGoster(
-            KayipKisi kisi) {
-
-        Color renk =
-
-            "BULUNDU".equals(kisi.getDurum())
-
-                ? Color.web("#55b881")
-
-                : Color.web("#e65c5c");
-
-        noktaGoster(
-
-            kisi.getEnlem(),
-
-            kisi.getBoylam(),
-
-            kisi.getTamAd(),
-
-            renk
-        );
-
-        statusLabel.setText(
-
-            "Kayıp kişi: " + kisi.getTamAd()
-
-            + " | Durum: " + kisi.getDurum()
-        );
-    }
-
-    // ARAMA EKIPLERI
-
-    @FXML
-    private void aramaEkipleriniAc() {
-
-        try {
-
-            FXMLLoader loader =
-                ekranYukleyici(
-                    "arama-ekipleri.fxml"
-                );
-
-            Parent root = loader.load();
-
-            AramaEkibiController controller =
-                loader.getController();
-
-            controller.setHaritaListener(
-                this::ekibiHaritadaGoster
-            );
-
-            if (seciliKonum != null) {
-
-                controller.setSeciliKonum(
-
-                    seciliKonum.getLatitude(),
-
-                    seciliKonum.getLongitude()
-                );
-            }
-
-            ekranGoster(
-
-                root,
-
-                aramaEkipleriButton,
-
-                "Arama ekibi yönetimi"
-            );
-
-        } catch (IOException e) {
-
-            hataGoster(
-                "Arama ekibi ekranı açılamadı.", e
-            );
-        }
-    }
-
-    private void ekibiHaritadaGoster(
-            AramaEkibi ekip) {
-
-        if (!ekip.konumuVarMi()) {
-
-            statusLabel.setText(
-                "Ekibin kayıtlı konumu bulunmuyor."
-            );
-
-            return;
-        }
-
-        noktaGoster(
-
-            ekip.getEnlem(),
-
-            ekip.getBoylam(),
-
-            ekip.getEkipAdi(),
-
-            Color.web("#579bdf")
-        );
-
-        statusLabel.setText(
-
-            "Ekip: " + ekip.getEkipAdi()
-
-            + " | Personel: "
-            + ekip.getPersonelSayisi()
-
-            + " | Durum: "
-            + ekip.getDurum()
-        );
-    }
-
-    // ARAMA BOLGELERI
-
-    @FXML
-    private void aramaBolgeleriniAc() {
-
-        cizimiIptalEt();
-
-        bolgeEkraniniYukle();
-    }
-
-    private AramaBolgesiController
-            bolgeEkraniniYukle() {
-
-        try {
-
-            FXMLLoader loader =
-                ekranYukleyici(
-                    "arama-bolgeleri.fxml"
-                );
-
-            Parent root = loader.load();
-
-            AramaBolgesiController controller =
-                loader.getController();
-
-            controller.setHaritaListener(
-                this::bolgeyiHaritadaGoster
-            );
-
-            controller.setTumHaritaListener(
-                this::tumBolgeleriHaritadaGoster
-            );
-
-            controller.setCizimListener(
-                this::bolgeCiziminiBaslat
-            );
-
-            ekranGoster(
-
-                root,
-
-                aramaBolgeleriButton,
-
-                "Arama bölgesi yönetimi"
-            );
-
+            FXMLLoader loader = yukleyici(dosya);
+            Parent ekran = loader.load();
+            T controller = tur.cast(loader.getController());
+
+            dashboardRoot.setCenter(ekran);
+            aktifMenu(menu);
+            statusLabel.setText(menu.getText());
             return controller;
-
-        } catch (IOException e) {
-
-            hataGoster(
-                "Arama bölgesi ekranı açılamadı.", e
-            );
-
+        } catch (IOException | ClassCastException e) {
+            hataGoster(menu.getText() + " ekranı açılamadı.", e);
             return null;
         }
     }
 
-    private SearchArea haritaBolgesiOlustur(
-            AramaBolgesi bolge) {
-
-        SearchArea area = new SearchArea(
-
-            bolge.getBolgeAdi(),
-
-            new MapCoordinate(
-
-                bolge.getKuzey(),
-
-                bolge.getBati()
-            ),
-
-            new MapCoordinate(
-
-                bolge.getGuney(),
-
-                bolge.getDogu()
-            )
-        );
-
-        area.setStatus(
-            bolge.getDurum()
-        );
-
-        return area;
+    @FXML private void kayipKisileriAc() {
+        var c = listeAc("kayip-kisiler.fxml", kayipKisilerButton, KayipKisiController.class);
+        if (c == null) return;
+        c.setHaritaListener(k -> noktaGoster(k.getEnlem(), k.getBoylam(), k.getTamAd(),
+            "BULUNDU".equals(k.getDurum()) ? "#55b881" : "#e65c5c",
+            "Kayıp kişi · " + Gorunum.ad(k.getDurum())));
+        if (seciliKonum != null) c.setSeciliKonum(seciliKonum.getLatitude(), seciliKonum.getLongitude());
     }
 
-    private void bolgeyiHaritadaGoster(
-            AramaBolgesi bolge) {
-
-        haritaEkraniniGoster();
-
-        mapView.clearMarkers();
-
-        mapView.clearSearchAreas();
-
-        mapView.addSearchArea(
-            haritaBolgesiOlustur(bolge)
-        );
-
-        mapView.setCenter(
-
-            bolge.getMerkezEnlem(),
-
-            bolge.getMerkezBoylam()
-        );
-
-        seciliKonum = new MapCoordinate(
-
-            bolge.getMerkezEnlem(),
-
-            bolge.getMerkezBoylam()
-        );
-
-        koordinatlariGuncelle(seciliKonum);
-
-        statusLabel.setText(
-
-            String.format(
-
-                Locale.US,
-
-                "Bölge: %s | Alan: %.2f km² | Durum: %s",
-
-                bolge.getBolgeAdi(),
-
-                bolge.getAlanKm2(),
-
-                bolge.getDurum()
-            )
-        );
+    @FXML private void aramaEkipleriniAc() {
+        var c = listeAc("arama-ekipleri.fxml", aramaEkipleriButton, AramaEkibiController.class);
+        if (c == null) return;
+        c.setHaritaListener(ekip -> {
+            if (!ekip.konumuVarMi()) {
+                statusLabel.setText("Ekibin kayıtlı konumu bulunmuyor.");
+                return;
+            }
+            noktaGoster(ekip.getEnlem(), ekip.getBoylam(), ekip.getEkipAdi(), "#579bdf",
+                ekip.getPersonelSayisi() + " personel · " + Gorunum.ad(ekip.getDurum()));
+        });
+        if (seciliKonum != null) c.setSeciliKonum(seciliKonum.getLatitude(), seciliKonum.getLongitude());
     }
 
-    private void tumBolgeleriHaritadaGoster(
-            List<AramaBolgesi> bolgeler) {
+    @FXML private void aramaBolgeleriniAc() { bolgeEkraniniYukle(); }
 
-        haritaEkraniniGoster();
-
-        mapView.clearMarkers();
-
-        mapView.clearSearchAreas();
-
-        for (AramaBolgesi bolge : bolgeler) {
-
-            mapView.addSearchArea(
-                haritaBolgesiOlustur(bolge)
-            );
-        }
-
-        if (!bolgeler.isEmpty()) {
-
-            AramaBolgesi ilk = bolgeler.get(0);
-
-            mapView.setCenter(
-
-                ilk.getMerkezEnlem(),
-
-                ilk.getMerkezBoylam()
-            );
-        }
-
-        statusLabel.setText(
-
-            bolgeler.size()
-
-            + " arama bölgesi haritada gösteriliyor."
-        );
+    private AramaBolgesiController bolgeEkraniniYukle() {
+        var c = listeAc("arama-bolgeleri.fxml", aramaBolgeleriButton, AramaBolgesiController.class);
+        if (c == null) return null;
+        c.setHaritaListener(b -> {
+            ozelGorunum();
+            bolgeEkle(b);
+            konumSec(new MapCoordinate(b.getMerkezEnlem(), b.getMerkezBoylam()));
+            goruneneOdaklan();
+            statusLabel.setText(String.format(Locale.forLanguageTag("tr-TR"),
+                "%s  ·  %.3f km²  ·  %s", b.getBolgeAdi(), b.getAlanKm2(), Gorunum.ad(b.getDurum())));
+        });
+        c.setTumHaritaListener(bolgeler -> {
+            ozelGorunum();
+            bolgeler.forEach(this::bolgeEkle);
+            goruneneOdaklan();
+            statusLabel.setText(bolgeler.size() + " arama bölgesi gösteriliyor.");
+        });
+        c.setCizimListener(() -> bolgeSec(c));
+        return c;
     }
 
-    // BOLGE CIZIM SISTEMI
+    private void bolgeEkle(AramaBolgesi b) {
+        var alan = new SearchArea(b.getBolgeAdi(),
+            new MapCoordinate(b.getKuzey(), b.getBati()),
+            new MapCoordinate(b.getGuney(), b.getDogu()));
+        alan.setVertices(PolygonGeometry.decode(b.getPolygon()));
+        alan.setStatus(b.getDurum());
+        mapView.addSearchArea(alan);
+    }
 
-    private void haritaTiklandi(
-            MapCoordinate coordinate) {
+    @FXML private void bolgeCiziminiBaslat() { bolgeSec(null); }
 
-        seciliKonum = coordinate;
-
-        koordinatlariGuncelle(coordinate);
-
-        if (!bolgeCizimModu) {
-
-            statusLabel.setText(
-
-                "Seçili konum: " + coordinate
-            );
-
+    private void bolgeSec(AramaBolgesiController mevcut) {
+        var sonuc = BolgeSecici.sec(dashboardRoot.getScene().getWindow(), seciliKonum, null);
+        if (sonuc.isEmpty()) {
+            statusLabel.setText("Bölge seçimi iptal edildi.");
             return;
         }
-
-        if (ilkKose == null) {
-
-            ilkKose = coordinate;
-
-            mapView.addMarker(
-
-                new MapMarker(
-
-                    coordinate,
-
-                    "1. Köşe",
-
-                    Color.web("#d99546")
-                )
-            );
-
-            statusLabel.setText(
-                "İlk köşe seçildi. Karşı köşeyi seçin."
-            );
-
-            return;
-        }
-
-        MapCoordinate birinci = ilkKose;
-
-        MapCoordinate ikinci = coordinate;
-
-        AramaBolgesi gecici =
-            new AramaBolgesi();
-
-        gecici.koordinatlariAyarla(
-
-            birinci.getLatitude(),
-
-            birinci.getLongitude(),
-
-            ikinci.getLatitude(),
-
-            ikinci.getLongitude()
-        );
-
-        if (!gecici.koordinatlarGecerliMi()) {
-
-            statusLabel.setText(
-                "Geçersiz bölge. Farklı bir köşe seçin."
-            );
-
-            return;
-        }
-
-        bolgeCizimModu = false;
-
-        ilkKose = null;
-
-        mapView.clearMarkers();
-
-        katmanPaneliniEtkinlestir(true);
-
-        AramaBolgesiController controller =
-            bolgeEkraniniYukle();
-
-        if (controller != null) {
-
-            controller.koordinatlardanOlustur(
-
-                birinci,
-
-                ikinci
-            );
-        }
+        var controller = mevcut != null ? mevcut : bolgeEkraniniYukle();
+        if (controller != null) controller.polygonOlustur(sonuc.get());
     }
 
-    @FXML
-    private void bolgeCiziminiBaslat() {
-
-        haritaEkraniniGoster();
-
-        mapView.clearMarkers();
-
-        bolgeCizimModu = true;
-
-        ilkKose = null;
-
-        katmanPaneliniEtkinlestir(false);
-
-        statusLabel.setText(
-            "Bölge çizim modu aktif. İlk köşeyi seçin."
-        );
+    // Önceki dashboard.fxml dosyasıyla geçiş sırasında uyumluluk.
+    @FXML private void bolgeCiziminiIptalEt() {
+        statusLabel.setText("Çizimi kapatmak için seçim penceresindeki İptal düğmesini kullanın.");
     }
 
-    private void cizimiIptalEt() {
-
-        if (bolgeCizimModu) {
-
-            mapView.clearMarkers();
-        }
-
-        bolgeCizimModu = false;
-
-        ilkKose = null;
-
-        katmanPaneliniEtkinlestir(true);
+    @FXML private void bulgulariAc() {
+        var c = listeAc("bulgular.fxml", bulgularButton, BulguController.class);
+        if (c == null) return;
+        c.setHaritaListener(b -> noktaGoster(b.getEnlem(), b.getBoylam(), b.getBaslik(), "#e4c454",
+            Gorunum.ad(b.getOnem()) + " · " + Gorunum.ad(b.getDurum())));
+        c.setTumHaritaListener(bulgular -> {
+            ozelGorunum();
+            for (Bulgu b : bulgular) {
+                var nokta = new MapCoordinate(b.getEnlem(), b.getBoylam());
+                mapView.addMarker(new MapMarker(nokta, b.getBaslik(), Color.web("#e4c454")),
+                    Gorunum.ad(b.getOnem()) + " · " + Gorunum.ad(b.getDurum()) + "\n" + nokta);
+            }
+            goruneneOdaklan();
+            statusLabel.setText(bulgular.size() + " bulgu gösteriliyor.");
+        });
+        if (seciliKonum != null) c.setSeciliKonum(seciliKonum.getLatitude(), seciliKonum.getLongitude());
     }
 
-    private void katmanPaneliniEtkinlestir(
-            boolean etkin) {
-
-        if (operasyonPanelContainer != null) {
-
-            operasyonPanelContainer.setDisable(
-                !etkin
-            );
-        }
+    @FXML private void operasyonGecmisiniAc() {
+        listeAc("operasyon-gecmisi.fxml", operasyonGecmisiButton, OperasyonLogController.class);
     }
 
-    @FXML
-    private void bolgeCiziminiIptalEt() {
+    private void haritayiAc() {
+        dashboardRoot.setCenter(haritaWorkspace);
 
-        cizimiIptalEt();
+        aktifMenu(operasyonButton);
+    }
 
+    @FXML private void operasyonMerkeziniAc() {
+        haritayiAc();
+        operasyonuYenile();
+    }
+
+    @FXML private void operasyonuYenile() {
+        tumOperasyonuGoster();
+        operasyonHarita.verileriYenile();
+    }
+
+    @FXML private void tumOperasyonuGoster() {
+        katmanModu = true;
+        geciciIsaret = null;
         operasyonHarita.haritayiGuncelle();
-
-        statusLabel.setText(
-            "Bölge çizimi iptal edildi."
-        );
+        statusLabel.setText("Operasyon görünümü · Seçili katmanlar");
     }
 
-    // BULGU KAYITLARI
+    private void ozelGorunum() {
+        katmanModu = false;
+        geciciIsaret = null;
+        haritayiAc();
+        mapView.clearAll();
+        konumSec(null);
+    }
 
-    @FXML
-    private void bulgulariAc() {
-
-        try {
-
-            FXMLLoader loader =
-                ekranYukleyici(
-                    "bulgular.fxml"
-                );
-
-            Parent root = loader.load();
-
-            BulguController controller =
-                loader.getController();
-
-            controller.setHaritaListener(
-                this::bulguyuHaritadaGoster
-            );
-
-            controller.setTumHaritaListener(
-                this::tumBulgulariHaritadaGoster
-            );
-
-            if (seciliKonum != null) {
-
-                controller.setSeciliKonum(
-
-                    seciliKonum.getLatitude(),
-
-                    seciliKonum.getLongitude()
-                );
+    private void goruneneOdaklan() {
+        // Harita yeniden yerleşince gerçek boyutuyla hesapla.
+        Platform.runLater(() -> {
+            if (!katmanModu && dashboardRoot.getCenter() == haritaWorkspace) {
+                dashboardRoot.applyCss();
+                dashboardRoot.layout();
+                mapView.fitOperation();
             }
-
-            ekranGoster(
-
-                root,
-
-                bulgularButton,
-
-                "Bulgu kayıt yönetimi"
-            );
-
-        } catch (IOException e) {
-
-            hataGoster(
-                "Bulgu ekranı açılamadı.", e
-            );
-        }
+        });
     }
 
-    private void bulguyuHaritadaGoster(
-            Bulgu bulgu) {
-
-        noktaGoster(
-
-            bulgu.getEnlem(),
-
-            bulgu.getBoylam(),
-
-            bulgu.getBaslik(),
-
-            Color.web("#e4c454")
-        );
-
-        statusLabel.setText(
-
-            "Bulgu: " + bulgu.getBaslik()
-
-            + " | Önem: " + bulgu.getOnem()
-
-            + " | Durum: " + bulgu.getDurum()
-        );
-    }
-
-    private void tumBulgulariHaritadaGoster(
-            List<Bulgu> bulgular) {
-
-        haritaEkraniniGoster();
-
-        mapView.clearMarkers();
-
-        mapView.clearSearchAreas();
-
-        for (Bulgu bulgu : bulgular) {
-
-            mapView.addMarker(
-
-                new MapMarker(
-
-                    new MapCoordinate(
-
-                        bulgu.getEnlem(),
-
-                        bulgu.getBoylam()
-                    ),
-
-                    bulgu.getBaslik(),
-
-                    Color.web("#e4c454")
-                )
-            );
-        }
-
-        if (!bulgular.isEmpty()) {
-
-            Bulgu ilk = bulgular.get(0);
-
-            mapView.setCenter(
-
-                ilk.getEnlem(),
-
-                ilk.getBoylam()
-            );
-        }
-
-        statusLabel.setText(
-
-            bulgular.size()
-
-            + " bulgu haritada gösteriliyor."
-        );
-    }
-
-    // OPERASYON GECMISI
-
-    @FXML
-    private void operasyonGecmisiniAc() {
-
-        try {
-
-            FXMLLoader loader =
-                ekranYukleyici(
-                    "operasyon-gecmisi.fxml"
-                );
-
-            Parent root = loader.load();
-
-            ekranGoster(
-
-                root,
-
-                operasyonGecmisiButton,
-
-                "Operasyon geçmişi ve raporlama"
-            );
-
-        } catch (IOException e) {
-
-            hataGoster(
-                "Operasyon geçmişi açılamadı.", e
-            );
-        }
-    }
-
-    // ORTAK HARITA METOTLARI
-
-    private void noktaGoster(
-
-            double enlem,
-
-            double boylam,
-
-            String baslik,
-
-            Color renk) {
-
-        haritaEkraniniGoster();
-
-        seciliKonum =
-            new MapCoordinate(enlem, boylam);
-
-        mapView.clearMarkers();
-
-        mapView.clearSearchAreas();
-
+    private void noktaGoster(double enlem, double boylam, String ad, String renk, String detay) {
+        ozelGorunum();
+        konumSec(new MapCoordinate(enlem, boylam));
         mapView.setCenter(enlem, boylam);
-
-        mapView.addMarker(
-
-            new MapMarker(
-
-                seciliKonum,
-
-                baslik,
-
-                renk
-            )
-        );
-
-        koordinatlariGuncelle(seciliKonum);
+        mapView.addMarker(new MapMarker(seciliKonum, ad, Color.web(renk)), detay + "\n" + seciliKonum);
+        statusLabel.setText(ad + " · " + detay);
     }
 
-    private void koordinatlariGuncelle(
-            MapCoordinate coordinate) {
-
-        latitudeLabel.setText(
-
-            String.format(
-
-                Locale.US,
-
-                "%.6f",
-
-                coordinate.getLatitude()
-            )
-        );
-
-        longitudeLabel.setText(
-
-            String.format(
-
-                Locale.US,
-
-                "%.6f",
-
-                coordinate.getLongitude()
-            )
-        );
+    private void konumSec(MapCoordinate konum) {
+        seciliKonum = konum;
+        latitudeLabel.setText(konum == null ? "—" : String.format(Locale.US, "%.6f", konum.getLatitude()));
+        longitudeLabel.setText(konum == null ? "—" : String.format(Locale.US, "%.6f", konum.getLongitude()));
     }
 
-    @FXML
-    private void yakinlastir() {
-
-        mapView.zoomIn();
-
-        statusLabel.setText(
-
-            "Yakınlaştırma seviyesi: "
-
-            + mapView.getZoom()
-        );
-    }
-
-    @FXML
-    private void uzaklastir() {
-
-        mapView.zoomOut();
-
-        statusLabel.setText(
-
-            "Yakınlaştırma seviyesi: "
-
-            + mapView.getZoom()
-        );
-    }
-
-    @FXML
-    private void merkezeDon() {
-
-        mapView.setCenter(40.735, 31.606);
-
-        mapView.setZoom(12);
-
-        statusLabel.setText(
-            "Harita Bolu merkezine getirildi."
-        );
-    }
-
-    @FXML
-    private void konumuIsaretle() {
-
-        if (bolgeCizimModu) {
-
-            statusLabel.setText(
-                "Önce bölge çizimini tamamlayın."
-            );
-
-            return;
-        }
-
+    @FXML private void konumuIsaretle() {
         if (seciliKonum == null) {
-
-            statusLabel.setText(
-                "Önce haritadan bir konum seçin."
-            );
-
+            statusLabel.setText("Önce haritada bir noktaya tıklayın.");
             return;
         }
-
-        mapView.addMarker(
-
-            new MapMarker(
-
-                seciliKonum,
-
-                "Seçili konum",
-
-                Color.web("#d99546")
-            )
-        );
-
-        statusLabel.setText(
-            "Seçili konum işaretlendi."
-        );
+        katmanModu = false;
+        if (geciciIsaret != null) mapView.removeMarker(geciciIsaret);
+        geciciIsaret = new MapMarker(seciliKonum, "Seçili konum", Color.web("#ffab52"));
+        mapView.addMarker(geciciIsaret);
+        statusLabel.setText("Geçici konum işaretlendi. Katmanlara dönerek işareti kaldırabilirsiniz.");
     }
 
-    @FXML
-    private void isaretleriTemizle() {
-
-        cizimiIptalEt();
-
-        mapView.clearMarkers();
-
-        mapView.clearSearchAreas();
-
-        seciliKonum = null;
-
-        latitudeLabel.setText("--");
-
-        longitudeLabel.setText("--");
-
-        statusLabel.setText(
-            "Harita işaretleri temizlendi."
-        );
+    @FXML private void isaretleriTemizle() {
+        ozelGorunum();
+        statusLabel.setText("Harita temizlendi. Kayıtlar korundu. Geri dönmek için Katmanlar’a basın.");
     }
 
-    @FXML
-    private void haritaAtfiAc() {
+    @FXML private void operasyonaSigdir() {
+        if (mapView.getMarkers().isEmpty() && mapView.getSearchAreas().isEmpty()) {
+            statusLabel.setText("Sığdırılacak işaret veya bölge yok.");
+            return;
+        }
+        mapView.fitOperation();
+        statusLabel.setText("Görünür işaretler ve bölgeler haritaya sığdırıldı.");
+    }
 
+    @FXML private void yakinlastir() {
+        mapView.zoomIn();
+        statusLabel.setText("Yakınlaştırma düzeyi  " + mapView.getZoom());
+    }
+
+    @FXML private void uzaklastir() {
+        mapView.zoomOut();
+        statusLabel.setText("Yakınlaştırma düzeyi  " + mapView.getZoom());
+    }
+
+    @FXML private void merkezeDon() {
+        mapView.setCenter(40.735, 31.606);
+        mapView.setZoom(12);
+        statusLabel.setText("Bolu merkezine dönüldü.");
+    }
+
+    @FXML private void haritaAtfiAc() {
         try {
-
-            if (Desktop.isDesktopSupported()
-
-                    && Desktop.getDesktop()
-
-                        .isSupported(
-                            Desktop.Action.BROWSE
-                        )) {
-
-                Desktop.getDesktop().browse(
-
-                    URI.create(
-
-                        "https://www.openstreetmap.org/copyright"
-                    )
-                );
-
-            } else {
-
-                statusLabel.setText(
-                    "Tarayıcı açılamıyor."
-                );
-            }
-
+            if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
+                Desktop.getDesktop().browse(URI.create("https://www.openstreetmap.org/copyright"));
+            } else statusLabel.setText("Varsayılan tarayıcı açılamadı.");
         } catch (Exception e) {
-
-            hataGoster(
-                "OpenStreetMap sayfası açılamadı.", e
-            );
+            hataGoster("OpenStreetMap sayfası açılamadı.", e);
         }
     }
 
-    // CIKIS YAPMA
-
-    @FXML
-    private void cikisYap() {
-
-        Alert onay = new Alert(
-            Alert.AlertType.CONFIRMATION
-        );
-
+    @FXML private void cikisYap() {
+        Stage stage = (Stage) dashboardRoot.getScene().getWindow();
+        ButtonType cikis = new ButtonType("Çıkış yap", ButtonBar.ButtonData.OK_DONE);
+        ButtonType iptal = new ButtonType("İptal", ButtonBar.ButtonData.CANCEL_CLOSE);
+        Alert onay = new Alert(Alert.AlertType.CONFIRMATION, "Giriş ekranına döneceksiniz.", cikis, iptal);
+        onay.initOwner(stage);
         onay.setTitle("PUSULA");
-
-        onay.setHeaderText(
-            "Oturum kapatılsın mı?"
-        );
-
-        onay.setContentText(
-            "Giriş ekranına döneceksiniz."
-        );
-
-        if (onay.showAndWait()
-                .orElse(ButtonType.CANCEL)
-                != ButtonType.OK) {
-
-            return;
-        }
-
+        onay.setHeaderText("Oturum kapatılsın mı?");
+        Tema.pencere(onay.getDialogPane());
+        if (onay.showAndWait().orElse(iptal) != cikis) return;
         try {
-
-            FXMLLoader loader =
-                ekranYukleyici("login.fxml");
-
-            Parent root = loader.load();
-
-            Stage stage = (Stage)
-
-                dashboardRoot.getScene()
-                    .getWindow();
-
-            cizimiIptalEt();
-
-            boolean logBasarili =
-                LogService.cikis();
-
-            if (operasyonHarita != null) {
-
-                operasyonHarita.kapat();
-            }
-
+            Parent giris = yukleyici("login.fxml").load();
+            boolean kaydedildi = LogService.cikis();
             Oturum.kapat();
-
-            aktifKullanici = null;
-
             stage.setMaximized(false);
-
-            stage.getScene().setRoot(root);
-
-            stage.setWidth(960);
-
-            stage.setHeight(620);
-
             stage.setResizable(false);
-
+            stage.getScene().setRoot(giris);
             stage.setTitle("PUSULA");
-
+            stage.sizeToScene();
             stage.centerOnScreen();
-
-            if (!logBasarili) {
-
-                Alert alert = new Alert(
-                    Alert.AlertType.WARNING
-                );
-
-                alert.setContentText(
-                    "Çıkış yapıldı ancak log yazılamadı."
-                );
-
-                alert.showAndWait();
+            if (!kaydedildi) {
+                Alert uyari = new Alert(Alert.AlertType.WARNING, "Oturum kapatıldı ancak işlem geçmişi yazılamadı.");
+                uyari.setHeaderText("Kayıt uyarısı");
+                Tema.pencere(uyari.getDialogPane());
+                uyari.showAndWait();
             }
-
         } catch (IOException e) {
-
-            hataGoster(
-                "Oturum kapatılamadı.", e
-            );
+            hataGoster("Giriş ekranı açılamadı.", e);
         }
     }
 
-    // HATA YONETIMI
-
-    private void hataGoster(
-
-            String mesaj,
-
-            Exception e) {
-
+    private void hataGoster(String mesaj, Exception e) {
         statusLabel.setText(mesaj);
-
-        if (e != null) {
-
-            e.printStackTrace();
-        }
-
-        Alert alert = new Alert(
-            Alert.AlertType.ERROR
-        );
-
-        alert.setTitle("PUSULA");
-
-        alert.setHeaderText(
-            "İşlem başarısız"
-        );
-
-        alert.setContentText(mesaj);
-
-        alert.showAndWait();
+        e.printStackTrace();
+        Alert hata = new Alert(Alert.AlertType.ERROR, mesaj);
+        hata.initOwner(dashboardRoot.getScene().getWindow());
+        hata.setTitle("PUSULA");
+        hata.setHeaderText("İşlem başarısız");
+        Tema.pencere(hata.getDialogPane());
+        hata.showAndWait();
     }
 }

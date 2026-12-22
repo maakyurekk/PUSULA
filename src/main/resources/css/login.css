@@ -1,90 +1,71 @@
-
+@import "palet.css";
 .root {
     -fx-font-family: "Segoe UI";
     -fx-font-size: 14px;
-    -fx-background-color: #191e24;
+    -fx-background-color: -pusula-panel;
+    -fx-accent: -pusula-vurgu;
+    -fx-focus-color: -pusula-vurgu;
+    -fx-faint-focus-color: transparent;
 }
 
+.label { -fx-text-fill: -pusula-metin; }
+
 .brand-panel {
-    -fx-background-color: #14191e;
-    -fx-border-color: #303840;
+    -fx-background-color: linear-gradient(to bottom right, -pusula-secili, -pusula-zemin 85%);
+    -fx-border-color: -pusula-kenar;
     -fx-border-width: 0 1 0 0;
 }
 
-.brand-title {
-    -fx-font-size: 48px;
+.brand-title, .login-title {
     -fx-font-weight: bold;
-    -fx-text-fill: #e9edf0;
+    -fx-text-fill: #f6f9ff;
 }
 
-.brand-description {
-    -fx-font-size: 19px;
-    -fx-text-fill: #a4adb6;
+.brand-title { -fx-font-size: 44px; }
+.brand-description { -fx-font-size: 17px; -fx-text-fill: #c8d9e8; }
+.accent-line { -fx-background-color: -pusula-vurgu; }
+.version-label { -fx-font-size: 12px; -fx-text-fill: #a6bed1; }
+.login-panel { -fx-background-color: -pusula-panel; }
+.login-title { -fx-font-size: 28px; }
+.subtitle { -fx-text-fill: -pusula-soluk; }
+#messageLabel { -fx-text-fill: #ff9999; -fx-font-size: 13px; }
+
+.text-field {
+    -fx-background-color: -pusula-zemin;
+    -fx-background-insets: 0;
+    -fx-background-radius: 7;
+    -fx-border-color: -pusula-cerceve;
+    -fx-border-radius: 7;
+    -fx-text-fill: #f5f8fc;
+    -fx-prompt-text-fill: #91a6ba;
+    -fx-highlight-fill: -pusula-secili;
+    -fx-padding: 8 12;
+    -fx-pref-height: 40;
 }
 
-.accent-line {
-    -fx-background-color: #d99546;
-}
-
-.version-label {
-    -fx-font-size: 12px;
-    -fx-text-fill: #77818c;
-}
-
-.login-panel {
-    -fx-background-color: #191e24;
-}
-
-.label {
-    -fx-text-fill: #d5dae0;
-}
-
-.login-title {
-    -fx-font-size: 30px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #e9edf0;
-}
-
-.subtitle {
-    -fx-text-fill: #89939e;
-}
-
-.text-field,
-.password-field {
-    -fx-background-color: #14191e;
-    -fx-border-color: #39434d;
-    -fx-border-radius: 2px;
-    -fx-background-radius: 2px;
-    -fx-text-fill: #e9edf0;
-    -fx-prompt-text-fill: #68737e;
-    -fx-pref-height: 42px;
-    -fx-padding: 10px;
-}
-
-.text-field:focused,
-.password-field:focused {
-    -fx-border-color: #d99546;
-}
+.text-field:hover { -fx-border-color: #607991; }
+.text-field:focused { -fx-border-color: -pusula-vurgu; }
+.register-panel .text-field { -fx-pref-height: 37; -fx-padding: 6 11; }
 
 .login-button {
-    -fx-background-color: #d99546;
-    -fx-background-radius: 2px;
-    -fx-text-fill: #14191e;
+    -fx-background-color: -pusula-vurgu;
+    -fx-background-insets: 0;
+    -fx-background-radius: 7;
+    -fx-text-fill: #121e2a;
     -fx-font-weight: bold;
-    -fx-pref-height: 42px;
+    -fx-pref-height: 42;
     -fx-cursor: hand;
 }
 
-.login-button:hover {
-    -fx-background-color: #e5a65e;
-}
+.login-button:hover { -fx-background-color: derive(-pusula-vurgu, 23%); }
+.login-button:pressed { -fx-background-color: derive(-pusula-vurgu, -12%); }
+.login-button:focused { -fx-effect: dropshadow(gaussian, -pusula-vurgu, 8, 0.15, 0, 0); }
 
 .hyperlink {
-    -fx-text-fill: #a4adb6;
+    -fx-text-fill: -pusula-vurgu;
+    -fx-padding: 3 1;
     -fx-border-color: transparent;
-    -fx-underline: false;
 }
 
-.hyperlink:hover {
-    -fx-text-fill: #d99546;
-}
+.hyperlink:hover, .hyperlink:focused { -fx-underline: true; }
+.hyperlink:focused { -fx-border-color: -pusula-vurgu; }

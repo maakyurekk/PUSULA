@@ -1,5 +1,9 @@
-
 package com.pusula.controller;
+import com.pusula.util.Gorunum;
+import com.pusula.util.KayitFormu;
+import com.pusula.util.Tema;
+import com.pusula.util.DetayPenceresi;
+import static com.pusula.util.KayitFormu.alan;
 
 import com.pusula.dao.*;
 import com.pusula.model.*;
@@ -11,8 +15,6 @@ import javafx.collections.*;
 import javafx.collections.transformation.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
-import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
@@ -75,8 +77,15 @@ public class BulguController {
         }
     }
 
+    @FXML private javafx.scene.layout.VBox seciliDetay;
+
     @FXML
     private void initialize() {
+        javafx.application.Platform.runLater(() -> {
+            Gorunum.panel(bulguTable, seciliDetay, x -> x.getBaslik()+" · "+Gorunum.ad(x.getOnem())+" · "+Gorunum.ad(x.getDurum())+"\nKişi: "+Gorunum.ad(x.getKayipKisiAdi())+" · Bölge: "+Gorunum.ad(x.getBolgeAdi())+"\nEkip: "+Gorunum.ad(x.getEkipAdi())+"\n"+Gorunum.ad(x.getAciklama()));
+            Gorunum.kolon(turColumn);
+            Gorunum.kolon(durumColumn);
+        });
 
         idColumn.setCellValueFactory(d ->
             new SimpleIntegerProperty(d.getValue().getId()));
@@ -123,7 +132,7 @@ public class BulguController {
                         return;
                     }
 
-                    setText(item);
+                    setText(Gorunum.ad(item));
 
                     String renk = switch (item) {
                         case "KRITIK" -> "#e65c5c";
@@ -267,33 +276,8 @@ public class BulguController {
 
             List<AramaBolgesi> bolgeler = bolgeDAO.listele();
 
-            Dialog<ButtonType> dialog = new Dialog<>();
-
-            dialog.setTitle("PUSULA");
-
-            dialog.setHeaderText(mevcut == null
-                ? "Yeni bulgu kaydı oluştur"
-                : "Bulgu kaydını düzenle");
-
-            dialog.initOwner(
-                bulguTable.getScene().getWindow());
-
-            dialog.setResizable(true);
-
-            ButtonType kaydet = new ButtonType(
-                "Kaydet", ButtonBar.ButtonData.OK_DONE);
-
-            ButtonType iptal = new ButtonType(
-                "İptal", ButtonBar.ButtonData.CANCEL_CLOSE);
-
-            DialogPane pane = dialog.getDialogPane();
-
-            pane.getButtonTypes().addAll(kaydet, iptal);
-
-            pane.setPrefWidth(780);
-            pane.setPrefHeight(740);
-
-            temaUygula(pane);
+            KayitFormu form = new KayitFormu(bulguTable.getScene().getWindow(),
+                KayitFormu.Tur.BULGU, mevcut != null);
 
             TextField baslik = new TextField();
 
@@ -440,33 +424,29 @@ public class BulguController {
             konumBilgi.setWrapText(true);
 
             Button konumButton = new Button(
-                "Haritadan konum seç");
-
-            konumButton.setMaxWidth(Double.MAX_VALUE);
-
-            konumButton.getStyleClass().add(
-                "primary-button");
+                "Haritadan seç");
 
             Runnable konumGuncelle = () -> {
 
                 if (konum[0] == null) {
 
                     konumBilgi.setText(
-                        "Henüz bulgu konumu seçilmedi.");
+                        "Henüz seçilmedi");
 
                     konumBilgi.setStyle(
-                        "-fx-text-fill:#89949f;");
+                        "-fx-text-fill:-pusula-soluk;");
 
                 } else {
 
                     konumBilgi.setText(
-                        "Bulgu konumu başarıyla seçildi.");
+                        String.format(Locale.US, "%.6f, %.6f",
+                            konum[0].getLatitude(), konum[0].getLongitude()));
 
                     konumBilgi.setStyle(
-                        "-fx-text-fill:#55b881;");
+                        "-fx-text-fill:#77dbb0;");
 
                     konumButton.setText(
-                        "Haritadan konumu değiştir");
+                        "Konumu değiştir");
                 }
             };
 
@@ -494,7 +474,7 @@ public class BulguController {
                 }
 
                 KonumSecici.sec(
-                    pane.getScene().getWindow(),
+                    form.pencere(),
                     baslangic
                 ).ifPresent(c -> {
 
@@ -505,68 +485,19 @@ public class BulguController {
 
             konumGuncelle.run();
 
-            VBox konumPanel = new VBox(
-                8, konumButton, konumBilgi);
+            Gorunum.combo(tur);
+            Gorunum.combo(onem);
+            Gorunum.combo(durum);
+            aciklama.setPromptText("Bulgunun özellikleri ve gözlemler");
+            form.satir(alan("Bulgu başlığı *", baslik), alan("Bulgu türü *", tur));
+            form.satir(alan("Kayıp kişi *", kisi), alan("Arama ekibi", ekip), alan("Arama bölgesi", bolge));
+            form.satir(alan("Önem derecesi *", onem), alan("Durum *", durum));
+            form.satir(alan("Tespit tarihi *", tarih), alan("Tespit saati *", saat));
+            form.konum("Bulgu konumu *", konumBilgi, konumButton);
+            form.satir(alan("Açıklama", aciklama));
 
-            GridPane grid = new GridPane();
-
-            grid.setPadding(new Insets(20));
-            grid.setHgap(18);
-            grid.setVgap(12);
-
-            ColumnConstraints sol = new ColumnConstraints();
-
-            sol.setMinWidth(165);
-            sol.setPrefWidth(180);
-
-            ColumnConstraints sag = new ColumnConstraints();
-
-            sag.setMinWidth(240);
-            sag.setHgrow(Priority.ALWAYS);
-            sag.setFillWidth(true);
-
-            grid.getColumnConstraints().addAll(sol, sag);
-
-            int s = 0;
-
-            alanEkle(grid, s++, "Bulgu başlığı *", baslik);
-            alanEkle(grid, s++, "Bulgu türü *", tur);
-            alanEkle(grid, s++, "Kayıp kişi *", kisi);
-            alanEkle(grid, s++, "Arama ekibi", ekip);
-            alanEkle(grid, s++, "Arama bölgesi", bolge);
-            alanEkle(grid, s++, "Bulgu konumu *", konumPanel);
-            alanEkle(grid, s++, "Önem derecesi *", onem);
-            alanEkle(grid, s++, "Durum *", durum);
-            alanEkle(grid, s++, "Tespit tarihi *", tarih);
-            alanEkle(grid, s++, "Tespit saati *", saat);
-            alanEkle(grid, s++, "Açıklama", aciklama);
-
-            Label zorunlu = new Label("* Zorunlu alanlar");
-
-            zorunlu.getStyleClass().add("required-label");
-
-            grid.add(zorunlu, 0, s++, 2, 1);
-
-            Label hata = new Label();
-
-            hata.setWrapText(true);
-            hata.getStyleClass().add("error-label");
-
-            grid.add(hata, 0, s, 2, 1);
-
-            ScrollPane scroll = new ScrollPane(grid);
-
-            scroll.setFitToWidth(true);
-
-            scroll.setHbarPolicy(
-                ScrollPane.ScrollBarPolicy.NEVER);
-
-            pane.setContent(scroll);
-
-            Node kaydetButton = pane.lookupButton(kaydet);
-
-            kaydetButton.getStyleClass().add("primary-button");
-
+            Label hata = form.hata();
+            Button kaydetButton = form.kaydetDugmesi();
             kaydetButton.addEventFilter(
                 ActionEvent.ACTION, event -> {
 
@@ -668,24 +599,19 @@ public class BulguController {
 
                     event.consume();
                     hata.setText(e.getMessage());
-                    scroll.setVvalue(1);
 
                 } catch (SQLException e) {
 
                     event.consume();
                     hata.setText("Veri tabanı kayıt hatası.");
                     e.printStackTrace();
-                    scroll.setVvalue(1);
                 }
             });
 
-            dialog.showAndWait().ifPresent(result -> {
-
-                if (result == kaydet) {
-                    yenile();
-                    messageLabel.setText("Bulgu kaydedildi.");
-                }
-            });
+            if (form.goster()) {
+                yenile();
+                messageLabel.setText("Bulgu kaydedildi.");
+            }
 
         } catch (SQLException e) {
 
@@ -721,32 +647,20 @@ public class BulguController {
             e.printStackTrace();
         }
 
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-
-        alert.setTitle("PUSULA");
-        alert.setHeaderText(b.getBaslik());
-
-        alert.setContentText(
-            "Bulgu ID: " + b.getId() +
-            "\nTür: " + b.getBulguTuru() +
-            "\nKayıp kişi: " + bosDeger(b.getKayipKisiAdi()) +
-            "\nEkip: " + bosDeger(b.getEkipAdi()) +
-            "\nBölge: " + bosDeger(b.getBolgeAdi()) +
-            "\nÖnem: " + b.getOnem() +
-            "\nDurum: " + b.getDurum() +
-            "\nTespit tarihi: " +
-                (b.getTespitTarihi() == null
-                    ? "-"
-                    : b.getTespitTarihi().format(tarihFormati)) +
-            "\nSon bilinen konuma uzaklık: " + mesafe +
-            "\n\nAçıklama: " + bosDeger(b.getAciklama())
-        );
-
-        alert.getDialogPane().setMinWidth(500);
-
-        temaUygula(alert.getDialogPane());
-
-        alert.showAndWait();
+        new DetayPenceresi(bulguTable.getScene().getWindow(), "Bulgu ayrıntıları")
+            .satir("Başlık", b.getBaslik())
+            .satir("Bulgu ID", b.getId())
+            .satir("Tür", Gorunum.ad(b.getBulguTuru()))
+            .satir("Kayıp kişi", b.getKayipKisiAdi())
+            .satir("Ekip", b.getEkipAdi())
+            .satir("Bölge", b.getBolgeAdi())
+            .satir("Önem", Gorunum.ad(b.getOnem()))
+            .satir("Durum", Gorunum.ad(b.getDurum()))
+            .satir("Tespit tarihi", b.getTespitTarihi() == null
+                ? null : b.getTespitTarihi().format(tarihFormati))
+            .satir("Son bilinen konuma uzaklık", mesafe)
+            .satir("Açıklama", b.getAciklama())
+            .goster();
     }
 
     @FXML
@@ -766,9 +680,10 @@ public class BulguController {
 
         dialog.setTitle("PUSULA");
         dialog.setHeaderText("Bulgu durumunu değiştir");
-        dialog.setContentText("Durum:");
+        dialog.setContentText("Durum");
+        Tema.durumSecimi(dialog);
 
-        temaUygula(dialog.getDialogPane());
+        Tema.pencere(dialog.getDialogPane());
 
         dialog.showAndWait().ifPresent(durum -> {
 
@@ -826,7 +741,7 @@ public class BulguController {
         alert.setTitle("PUSULA");
         alert.setHeaderText("Bulgu silinsin mi?");
 
-        temaUygula(alert.getDialogPane());
+        Tema.pencere(alert.getDialogPane());
 
         if (alert.showAndWait().orElse(iptal) != sil) {
             return;
@@ -857,49 +772,6 @@ public class BulguController {
         return b;
     }
 
-    private void alanEkle(
-            GridPane grid, int satir,
-            String baslik, Node alan) {
-
-        Label label = new Label(baslik);
-
-        label.setWrapText(true);
-        label.setMinWidth(155);
-
-        if (baslik.endsWith("*")) {
-            label.getStyleClass().add("required-label");
-        }
-
-        if (alan instanceof Region region) {
-            region.setMaxWidth(Double.MAX_VALUE);
-        }
-
-        GridPane.setHgrow(alan, Priority.ALWAYS);
-
-        grid.add(label, 0, satir);
-        grid.add(alan, 1, satir);
-    }
-
-    private String bosDeger(String deger) {
-
-        return deger == null || deger.isBlank()
-            ? "Belirtilmedi" : deger;
-    }
-
-    private void temaUygula(DialogPane pane) {
-
-        var css = getClass().getResource("/css/form.css");
-
-        if (css != null) {
-            pane.getStylesheets().add(css.toExternalForm());
-        }
-
-        Node cancel = pane.lookupButton(ButtonType.CANCEL);
-
-        if (cancel instanceof Button button) {
-            button.setText("İptal");
-        }
-    }
 
     private void hataGoster(String mesaj, Exception e) {
 
@@ -913,7 +785,7 @@ public class BulguController {
         alert.setHeaderText("İşlem başarısız");
         alert.setContentText(mesaj);
 
-        temaUygula(alert.getDialogPane());
+        Tema.pencere(alert.getDialogPane());
 
         alert.showAndWait();
     }

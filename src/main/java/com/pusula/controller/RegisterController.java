@@ -1,6 +1,8 @@
 
 package com.pusula.controller;
 
+import com.pusula.util.Tema;
+
 import com.pusula.dao.KullaniciDAO;
 
 import javafx.fxml.FXML;
@@ -115,6 +117,7 @@ public class RegisterController {
                     "Hesabınız oluşturuldu. Giriş yapabilirsiniz."
                 );
 
+                Tema.pencere(alert.getDialogPane());
                 alert.showAndWait();
 
                 girisEkraninaDon();

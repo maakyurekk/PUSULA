@@ -1,0 +1,101 @@
+
+@import "bulgular.css";
+
+.log-page {
+    -fx-background-color: #181d23;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+}
+
+.log-page .label {
+    -fx-text-fill: #d5dae0;
+}
+
+.log-page .page-title {
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+}
+
+.log-page .muted-label {
+    -fx-text-fill: #89949f;
+}
+
+.log-stat {
+    -fx-background-color: #20262d;
+    -fx-border-color: #303942;
+    -fx-border-width: 1;
+    -fx-padding: 18;
+    -fx-background-radius: 0;
+}
+
+.log-stat .label {
+    -fx-text-fill: #89949f;
+}
+
+.log-stat .log-value {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e1e5e9;
+}
+
+.log-stat .log-orange {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #d99546;
+}
+
+.log-stat .log-green {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #55b881;
+}
+
+.log-page .combo-box,
+.log-page .date-picker,
+.log-page .text-field {
+    -fx-background-color: #252c33;
+    -fx-border-color: #404952;
+    -fx-background-radius: 0;
+    -fx-text-fill: #e1e5e9;
+}
+
+.log-page .combo-box .list-cell {
+    -fx-background-color: #252c33;
+    -fx-text-fill: #e1e5e9;
+}
+
+.log-page .table-view {
+    -fx-background-color: #20262d;
+    -fx-border-color: #303942;
+}
+
+.log-page .table-view .column-header {
+    -fx-background-color: #252c33;
+}
+
+.log-page .table-view .column-header .label {
+    -fx-text-fill: #e1e5e9;
+}
+
+.log-page .table-row-cell {
+    -fx-background-color: #20262d;
+}
+
+.log-page .table-row-cell:odd {
+    -fx-background-color: #242b32;
+}
+
+.log-page .table-row-cell:selected {
+    -fx-background-color: #55432e;
+}
+
+.log-page .table-cell {
+    -fx-text-fill: #d5dae0;
+    -fx-border-color: transparent;
+}
+
+.detail-panel { -fx-background-color: #222a32; -fx-border-color: #394650; -fx-padding: 10; -fx-background-radius: 5; -fx-border-radius: 5; }
+.detail-heading { -fx-font-weight: bold; -fx-text-fill: #e3a455; }
+.detail-scroll, .detail-scroll > .viewport { -fx-background-color: transparent; }
+.table-row-cell:selected { -fx-background-color: #394957; }
+.table-row-cell:selected .table-cell { -fx-text-fill: #f2f5f8; }

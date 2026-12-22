@@ -1,0 +1,55 @@
+/* Ortak renkler. Haritadaki simgeler ve uyarı renkleri sabittir. */
+.root {
+    -pusula-zemin: #101418;
+    -pusula-panel: #181e24;
+    -pusula-kart: #202830;
+    -pusula-alan: #11171d;
+    -pusula-kenar: #303c47;
+    -pusula-cerceve: #394754;
+    -pusula-vurgu: #50ddc4;
+    -pusula-secili: #173933;
+    -pusula-uzerinde: #204941;
+    -pusula-soluk: #a2b2c3;
+    -pusula-metin: #e6edf4;
+}
+.root.palet-mavi {
+    -pusula-zemin: #0b1220;
+    -pusula-panel: #111c2e;
+    -pusula-kart: #19273d;
+    -pusula-alan: #0b1526;
+    -pusula-kenar: #293b55;
+    -pusula-cerceve: #374e6a;
+    -pusula-vurgu: #80b8ff;
+    -pusula-secili: #1d365b;
+    -pusula-uzerinde: #254571;
+}
+.root.palet-lila {
+    -pusula-zemin: #15131f;
+    -pusula-panel: #1d1b2b;
+    -pusula-kart: #29263a;
+    -pusula-alan: #161422;
+    -pusula-kenar: #38344b;
+    -pusula-cerceve: #4b4661;
+    -pusula-vurgu: #c4a3ff;
+    -pusula-secili: #382c54;
+    -pusula-uzerinde: #473769;
+}
+.root.palet-turuncu {
+    -pusula-zemin: #0b1420;
+    -pusula-panel: #111e2e;
+    -pusula-kart: #192c40;
+    -pusula-alan: #0c1724;
+    -pusula-kenar: #2b4056;
+    -pusula-cerceve: #37516a;
+    -pusula-vurgu: #ffab52;
+    -pusula-secili: #3a3028;
+    -pusula-uzerinde: #4a3929;
+}
+.brand-needle { -fx-fill: -pusula-vurgu; }
+
+.root.palet-orman {
+ -pusula-zemin: #182a25; -pusula-panel: #20342e; -pusula-kart: #2a4037;
+ -pusula-alan: #172b24; -pusula-kenar: #3b5549; -pusula-cerceve: #4b6659;
+ -pusula-vurgu: #a4dfbb; -pusula-secili: #365a48; -pusula-uzerinde: #426b56;
+ -pusula-soluk: #b5c9be; -pusula-metin: #f3f8f3;
+}

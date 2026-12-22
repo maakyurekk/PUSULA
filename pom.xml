@@ -9,7 +9,7 @@
 
     <groupId>com.pusula</groupId>
     <artifactId>pusula</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
 
     <name>PUSULA</name>
     <description>Arama Kurtarma Koordinasyon Sistemi</description>
@@ -43,6 +43,11 @@
             <version>8.4.0</version>
         </dependency>
 
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>2.4.240</version>
+        </dependency>
     </dependencies>
 
     <build>

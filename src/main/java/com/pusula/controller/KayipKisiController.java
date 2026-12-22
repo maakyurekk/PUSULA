@@ -1,5 +1,9 @@
-
 package com.pusula.controller;
+import com.pusula.util.Gorunum;
+import com.pusula.util.KayitFormu;
+import com.pusula.util.Tema;
+import com.pusula.util.DetayPenceresi;
+import static com.pusula.util.KayitFormu.alan;
 
 import com.pusula.dao.KayipKisiDAO;
 import com.pusula.model.KayipKisi;
@@ -16,10 +20,7 @@ import javafx.collections.transformation.SortedList;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 
-import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
@@ -69,8 +70,13 @@ public class KayipKisiController {
 
     // BASLANGIC
 
+    @FXML private javafx.scene.layout.VBox seciliDetay;
+
     @FXML
     private void initialize() {
+        javafx.application.Platform.runLater(() -> {
+            Gorunum.panel(kisiTable, seciliDetay, x -> x.getTamAd()+" · "+x.getYas()+" yaş · "+Gorunum.ad(x.getDurum())+"\nSon görülen yer: "+Gorunum.ad(x.getSonGorulenYer())+"\nKıyafet: "+Gorunum.ad(x.getKiyafet())+"\nAçıklama: "+Gorunum.ad(x.getAciklama()));
+        });
 
         idColumn.setCellValueFactory(data ->
             new SimpleIntegerProperty(
@@ -129,12 +135,12 @@ public class KayipKisiController {
                         return;
                     }
 
-                    setText(item);
+                    setText(Gorunum.ad(item));
 
                     if ("BULUNDU".equals(item)) {
 
                         setStyle(
-                            "-fx-text-fill: #55b881;" +
+                            "-fx-text-fill: #77dbb0;" +
                             "-fx-font-weight: bold;"
                         );
 
@@ -301,54 +307,8 @@ public class KayipKisiController {
 
         boolean duzenleme = mevcut != null;
 
-        Dialog<ButtonType> dialog =
-            new Dialog<>();
-
-        dialog.setTitle("PUSULA");
-
-        dialog.setHeaderText(
-            duzenleme
-                ? "Kayıp kişi kaydını düzenle"
-                : "Yeni kayıp kişi kaydı"
-        );
-
-        dialog.initOwner(
-            kisiTable.getScene().getWindow()
-        );
-
-        dialog.setResizable(true);
-
-        ButtonType kaydetType = new ButtonType(
-            "Kaydet",
-            ButtonBar.ButtonData.OK_DONE
-        );
-
-        ButtonType iptalType = new ButtonType(
-            "İptal",
-            ButtonBar.ButtonData.CANCEL_CLOSE
-        );
-
-        DialogPane pane = dialog.getDialogPane();
-
-        pane.getButtonTypes().addAll(
-            kaydetType,
-            iptalType
-        );
-
-        pane.setPrefWidth(760);
-        pane.setPrefHeight(750);
-
-        pane.getStyleClass().add("record-dialog");
-
-        var css = getClass().getResource(
-            "/css/kayip-kisiler.css"
-        );
-
-        if (css != null) {
-            pane.getStylesheets().add(
-                css.toExternalForm()
-            );
-        }
+        KayitFormu form = new KayitFormu(kisiTable.getScene().getWindow(),
+            KayitFormu.Tur.KISI, mevcut != null);
 
         // FORM ALANLARI
 
@@ -416,23 +376,17 @@ public class KayipKisiController {
         }
 
         Label konumLabel = new Label(
-            "Henüz konum seçilmedi."
+            "Henüz seçilmedi"
         );
 
         konumLabel.setWrapText(true);
 
         konumLabel.setStyle(
-            "-fx-text-fill: #a5afb9;"
+            "-fx-text-fill: -pusula-soluk;"
         );
 
         Button konumButton = new Button(
-            "Haritadan konum seç"
-        );
-
-        konumButton.setMaxWidth(Double.MAX_VALUE);
-
-        konumButton.getStyleClass().add(
-            "primary-button"
+            "Haritadan seç"
         );
 
         Runnable konumYazisiniGuncelle = () -> {
@@ -440,11 +394,11 @@ public class KayipKisiController {
             if (konum[0] == null) {
 
                 konumLabel.setText(
-                    "Henüz konum seçilmedi."
+                    "Henüz seçilmedi"
                 );
 
                 konumLabel.setStyle(
-                    "-fx-text-fill: #a5afb9;"
+                    "-fx-text-fill: -pusula-soluk;"
                 );
 
             } else {
@@ -452,19 +406,19 @@ public class KayipKisiController {
                 konumLabel.setText(
                     String.format(
                         Locale.US,
-                        "Konum seçildi: %.6f, %.6f",
+                        "%.6f, %.6f",
                         konum[0].getLatitude(),
                         konum[0].getLongitude()
                     )
                 );
 
                 konumLabel.setStyle(
-                    "-fx-text-fill: #55b881;" +
+                    "-fx-text-fill: #77dbb0;" +
                     "-fx-font-weight: bold;"
                 );
 
                 konumButton.setText(
-                    "Haritadan konumu değiştir"
+                    "Konumu değiştir"
                 );
             }
         };
@@ -477,7 +431,7 @@ public class KayipKisiController {
                     : seciliKonum;
 
             KonumSecici.sec(
-                pane.getScene().getWindow(),
+                form.pencere(),
                 baslangic
             ).ifPresent(coordinate -> {
 
@@ -486,16 +440,6 @@ public class KayipKisiController {
                 konumYazisiniGuncelle.run();
             });
         });
-
-        VBox konumPaneli = new VBox(
-            8,
-            konumButton,
-            konumLabel
-        );
-
-        konumPaneli.setMaxWidth(
-            Double.MAX_VALUE
-        );
 
         konumYazisiniGuncelle.run();
 
@@ -589,157 +533,26 @@ public class KayipKisiController {
         );
 
         fizikselField.setPromptText(
-            "Saç rengi, göz rengi, ayırt edici özellikler"
+            "Saç, göz rengi ve ayırt edici özellikler"
         );
 
         kiyafetField.setPromptText(
-            "Son görüldüğünde giydiği kıyafet"
+            "Son görüldüğünde giydikleri"
         );
 
-        // FORM YERLESIMI
+        Gorunum.combo(durumCombo);
+        aciklamaField.setPromptText("Aramaya yardımcı olabilecek ek bilgiler");
+        form.satir(alan("Ad *", adField), alan("Soyad *", soyadField), alan("Durum", durumCombo));
+        form.satir(alan("Yaş *", yasField), alan("Cinsiyet", cinsiyetCombo),
+            alan("Boy (cm)", boyField), alan("Kilo (kg)", kiloField));
+        form.satir(alan("Fiziksel özellikler", fizikselField), alan("Kıyafet", kiyafetField));
+        form.satir(alan("Kaybolma tarihi *", tarihPicker), alan("Saat (SS:DD) *", saatField),
+            alan("Son görülen yer", yerField));
+        form.konum("Son bilinen konum *", konumLabel, konumButton);
+        form.satir(alan("Açıklama", aciklamaField));
 
-        GridPane grid = new GridPane();
-
-        grid.setHgap(18);
-        grid.setVgap(12);
-
-        grid.setPadding(
-            new Insets(15, 20, 15, 20)
-        );
-
-        ColumnConstraints solKolon =
-            new ColumnConstraints();
-
-        solKolon.setMinWidth(170);
-        solKolon.setPrefWidth(185);
-
-        ColumnConstraints sagKolon =
-            new ColumnConstraints();
-
-        sagKolon.setMinWidth(220);
-        sagKolon.setHgrow(Priority.ALWAYS);
-        sagKolon.setFillWidth(true);
-
-        grid.getColumnConstraints().addAll(
-            solKolon,
-            sagKolon
-        );
-
-        int satir = 0;
-
-        alanEkle(grid, satir++, "Ad *", adField);
-
-        alanEkle(grid, satir++, "Soyad *", soyadField);
-
-        alanEkle(grid, satir++, "Yaş *", yasField);
-
-        alanEkle(grid, satir++, "Cinsiyet", cinsiyetCombo);
-
-        alanEkle(grid, satir++, "Boy (cm)", boyField);
-
-        alanEkle(grid, satir++, "Kilo (kg)", kiloField);
-
-        alanEkle(
-            grid, satir++,
-            "Fiziksel özellikler",
-            fizikselField
-        );
-
-        alanEkle(grid, satir++, "Kıyafet", kiyafetField);
-
-        alanEkle(
-            grid, satir++,
-            "Kaybolma tarihi *",
-            tarihPicker
-        );
-
-        alanEkle(
-            grid, satir++,
-            "Saat (SS:DD) *",
-            saatField
-        );
-
-        alanEkle(
-            grid, satir++,
-            "Son görülen yer",
-            yerField
-        );
-
-        alanEkle(
-            grid, satir++,
-            "Son bilinen konum *",
-            konumPaneli
-        );
-
-        alanEkle(grid, satir++, "Durum", durumCombo);
-
-        alanEkle(
-            grid, satir++,
-            "Açıklama",
-            aciklamaField
-        );
-
-        Label zorunluLabel = new Label(
-            "* Zorunlu alanlar"
-        );
-
-        zorunluLabel.setStyle(
-            "-fx-text-fill: #d99546;"
-        );
-
-        grid.add(
-            zorunluLabel,
-            0,
-            satir++,
-            2,
-            1
-        );
-
-        Label hataLabel = new Label();
-
-        hataLabel.setWrapText(true);
-
-        hataLabel.setStyle(
-            "-fx-text-fill: #e65c5c;"
-        );
-
-        grid.add(
-            hataLabel,
-            0,
-            satir,
-            2,
-            1
-        );
-
-        ScrollPane scrollPane =
-            new ScrollPane(grid);
-
-        scrollPane.setFitToWidth(true);
-
-        scrollPane.setHbarPolicy(
-            ScrollPane.ScrollBarPolicy.NEVER
-        );
-
-        scrollPane.setVbarPolicy(
-            ScrollPane.ScrollBarPolicy.AS_NEEDED
-        );
-
-        scrollPane.setPrefViewportHeight(570);
-
-        pane.setContent(scrollPane);
-
-        Node kaydetButton =
-            pane.lookupButton(kaydetType);
-
-        kaydetButton.getStyleClass().add(
-            "primary-button"
-        );
-
-        pane.lookupButton(iptalType)
-            .getStyleClass().add("tool-button");
-
-        // KAYDETME VE DOGRULAMA
-
+        Label hataLabel = form.hata();
+        Button kaydetButton = form.kaydetDugmesi();
         kaydetButton.addEventFilter(
             ActionEvent.ACTION,
             event -> {
@@ -944,15 +757,11 @@ public class KayipKisiController {
                         "Yaş, boy ve kilo alanlarına sayı girin."
                     );
 
-                    scrollPane.setVvalue(1);
-
                 } catch (IllegalArgumentException e) {
 
                     event.consume();
 
                     hataLabel.setText(e.getMessage());
-
-                    scrollPane.setVvalue(1);
 
                 } catch (SQLException e) {
 
@@ -963,63 +772,20 @@ public class KayipKisiController {
                     );
 
                     e.printStackTrace();
-
-                    scrollPane.setVvalue(1);
                 }
             }
         );
 
-        dialog.showAndWait().ifPresent(result -> {
+        if (form.goster()) {
+            yenile();
 
-            if (result == kaydetType) {
-
-                yenile();
-
-                messageLabel.setText(
-                    duzenleme
-                        ? "Kayıt başarıyla güncellendi."
-                        : "Yeni kayıp kişi kaydedildi."
-                );
-            }
-        });
-    }
-
-    // FORM YERLESIM YARDIMCISI
-
-    private void alanEkle(
-            GridPane grid,
-            int satir,
-            String baslik,
-            Node alan) {
-
-        Label label = new Label(baslik);
-
-        label.setWrapText(true);
-
-        label.setMinWidth(160);
-
-        if (baslik.endsWith("*")) {
-
-            label.setStyle(
-                "-fx-text-fill: #d99546;"
+            messageLabel.setText(
+                duzenleme
+                    ? "Kayıt başarıyla güncellendi."
+                    : "Yeni kayıp kişi kaydedildi."
             );
         }
-
-        if (alan instanceof Region region) {
-
-            region.setMaxWidth(Double.MAX_VALUE);
-        }
-
-        GridPane.setHgrow(
-            alan,
-            Priority.ALWAYS
-        );
-
-        grid.add(label, 0, satir);
-        grid.add(alan, 1, satir);
     }
-
-    // DETAY GOSTER
 
     @FXML
     private void detayGoster() {
@@ -1030,60 +796,21 @@ public class KayipKisiController {
             return;
         }
 
-        Alert alert = new Alert(
-            Alert.AlertType.INFORMATION
-        );
-
-        alert.setTitle("PUSULA");
-
-        alert.setHeaderText(
-            kisi.getTamAd()
-        );
-
-        String detay =
-
-            "Kayıt ID: " + kisi.getId() +
-
-            "\nYaş: " + kisi.getYas() +
-
-            "\nCinsiyet: " +
-            bosDeger(kisi.getCinsiyet()) +
-
-            "\nBoy: " +
-            (kisi.getBoy() > 0
-                ? kisi.getBoy() + " cm"
-                : "Belirtilmedi") +
-
-            "\nKilo: " +
-            (kisi.getKilo() > 0
-                ? kisi.getKilo() + " kg"
-                : "Belirtilmedi") +
-
-            "\nFiziksel özellikler: " +
-            bosDeger(kisi.getFizikselOzellikler()) +
-
-            "\nKıyafet: " +
-            bosDeger(kisi.getKiyafet()) +
-
-            "\nKaybolma tarihi: " +
-            (kisi.getKaybolmaTarihi() == null
-                ? "-"
-                : kisi.getKaybolmaTarihi()
-                    .format(tarihFormati)) +
-
-            "\nSon görülen yer: " +
-            bosDeger(kisi.getSonGorulenYer()) +
-
-            "\nDurum: " + kisi.getDurum() +
-
-            "\n\nAçıklama: " +
-            bosDeger(kisi.getAciklama());
-
-        alert.setContentText(detay);
-
-        alert.getDialogPane().setMinWidth(480);
-
-        alert.showAndWait();
+        new DetayPenceresi(kisiTable.getScene().getWindow(), "Kayıp kişi ayrıntıları")
+            .satir("Ad soyad", kisi.getTamAd())
+            .satir("Kayıt ID", kisi.getId())
+            .satir("Durum", Gorunum.ad(kisi.getDurum()))
+            .satir("Yaş", kisi.getYas())
+            .satir("Cinsiyet", kisi.getCinsiyet())
+            .satir("Boy", kisi.getBoy() > 0 ? kisi.getBoy() + " cm" : null)
+            .satir("Kilo", kisi.getKilo() > 0 ? kisi.getKilo() + " kg" : null)
+            .satir("Fiziksel özellikler", kisi.getFizikselOzellikler())
+            .satir("Kıyafet", kisi.getKiyafet())
+            .satir("Kaybolma tarihi", kisi.getKaybolmaTarihi() == null
+                ? null : kisi.getKaybolmaTarihi().format(tarihFormati))
+            .satir("Son görülen yer", kisi.getSonGorulenYer())
+            .satir("Açıklama", kisi.getAciklama())
+            .goster();
     }
 
     // HARITADA GOSTER
@@ -1150,6 +877,7 @@ public class KayipKisiController {
             iptalType
         );
 
+        Tema.pencere(onay.getDialogPane());
         if (onay.showAndWait().orElse(iptalType)
                 != silType) {
 
@@ -1210,12 +938,6 @@ public class KayipKisiController {
         return kisi;
     }
 
-    private String bosDeger(String deger) {
-
-        return deger == null || deger.isBlank()
-            ? "Belirtilmedi"
-            : deger;
-    }
 
     private void hataGoster(
             String mesaj,
@@ -1239,6 +961,7 @@ public class KayipKisiController {
 
         alert.setContentText(mesaj);
 
+        Tema.pencere(alert.getDialogPane());
         alert.showAndWait();
     }
 }

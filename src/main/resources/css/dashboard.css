@@ -1,686 +1,345 @@
-
+@import "palet.css";
 @import "operasyon-merkezi.css";
 
-/* GENEL */
-
+/* PUSULA V2 | Ana pencere ve harita araçları */
 .root {
-
-    -fx-background-color: #181d23;
-
     -fx-font-family: "Segoe UI";
-
     -fx-font-size: 13px;
-
-    -fx-accent: #d99546;
-
-    -fx-focus-color: #d99546;
-
+    -fx-background-color: -pusula-zemin;
+    -fx-accent: -pusula-vurgu;
+    -fx-focus-color: -pusula-vurgu;
     -fx-faint-focus-color: transparent;
+    -fx-base: -pusula-kart;
+    -fx-background: -pusula-panel;
+    -fx-control-inner-background: -pusula-panel;
+    -fx-control-inner-background-alt: derive(-pusula-panel, 8%);
 }
-
-.label {
-
-    -fx-text-fill: #dce1e6;
+.label { -fx-text-fill: -pusula-metin; }
+.label.muted-label { -fx-text-fill: -pusula-soluk; -fx-font-size: 12px; }
+.section-title, .menu-heading {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -pusula-soluk;
 }
+.menu-heading { -fx-padding: 13 7 4 9; }
+.top-bar, .status-bar, .sidebar, .right-panel, .coordinate-panel, .operasyon-panel {
+    -fx-background-color: -pusula-panel;
+    -fx-border-color: -pusula-kenar;
+}
+.top-bar { -fx-padding: 10 18; -fx-border-width: 0 0 1 0; }
+.status-bar { -fx-padding: 6 16; -fx-border-width: 1 0 0 0; }
+.sidebar { -fx-padding: 8 10 15 10; -fx-border-width: 0 1 0 0; }
+.app-title { -fx-font-size: 23px; -fx-text-fill: #f3f8ff; -fx-font-weight: bold; }
+.top-subtitle { -fx-font-size: 14px; -fx-text-fill: #b4c7db; }
+.value-label { -fx-font-size: 14px; -fx-font-weight: bold; }
+.online-label { -fx-text-fill: #70dcb1; -fx-font-size: 12px; }
+.map-attribution { -fx-text-fill: #b0c5da; -fx-padding: 0; -fx-font-size: 11px; }
+.map-attribution:hover { -fx-text-fill: -pusula-vurgu; }
+.separator .line { -fx-border-color: -pusula-kenar; -fx-border-width: 1 0 0 0; }
+.separator:vertical .line { -fx-border-width: 0 0 0 1; }
 
+/* Fare ve klavye durumları */
 .button {
-
+    -fx-background-color: -pusula-kart;
+    -fx-background-insets: 0;
+    -fx-border-color: -pusula-cerceve;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-text-fill: -pusula-metin;
+    -fx-font-size: 12px;
+    -fx-padding: 7 11;
     -fx-cursor: hand;
-
-    -fx-background-radius: 0;
-
-    -fx-border-radius: 0;
-
-    -fx-focus-traversable: false;
 }
-
-/* UST PANEL */
-
-.top-bar {
-
-    -fx-background-color: #20262d;
-
-    -fx-border-color: #39424c;
-
-    -fx-border-width: 0 0 1 0;
-}
-
-.app-title {
-
-    -fx-font-size: 29px;
-
-    -fx-font-weight: bold;
-
-    -fx-text-fill: #d99546;
-}
-
-.app-description {
-
-    -fx-font-size: 9px;
-
-    -fx-font-weight: bold;
-
-    -fx-text-fill: #89949f;
-}
-
-.top-subtitle {
-
-    -fx-font-size: 15px;
-
-    -fx-font-weight: bold;
-
-    -fx-text-fill: #e1e5e9;
-}
-
-/* SOL MENU */
-
-.sidebar {
-
-    -fx-background-color: #1b2229;
-
-    -fx-border-color: #303942;
-
-    -fx-border-width: 0 1 0 0;
-}
-
-.section-title {
-
-    -fx-font-size: 11px;
-
-    -fx-font-weight: bold;
-
-    -fx-text-fill: #a5afb9;
-}
-
-.sidebar-brand {
-
-    -fx-font-size: 19px;
-
-    -fx-font-weight: bold;
-
-    -fx-text-fill: #d99546;
-}
-
-.nav-button {
-
-    -fx-background-color: transparent;
-
-    -fx-text-fill: #bfc7d0;
-
-    -fx-alignment: CENTER_LEFT;
-
-    -fx-font-size: 13px;
-
-    -fx-padding: 13 12 13 12;
-
-    -fx-border-color: transparent;
-
-    -fx-border-width: 0 0 0 3;
-}
-
-.nav-button:hover {
-
-    -fx-background-color: #2b333c;
-
-    -fx-text-fill: #ffffff;
-}
-
-.nav-active {
-
-    -fx-background-color: #34312d;
-
-    -fx-text-fill: #e4a85f;
-
-    -fx-font-size: 13px;
-
-    -fx-font-weight: bold;
-
-    -fx-alignment: CENTER_LEFT;
-
-    -fx-padding: 13 12 13 12;
-
-    -fx-border-color: #d99546;
-
-    -fx-border-width: 0 0 0 3;
-}
-
-.nav-active:hover {
-
-    -fx-background-color: #40392f;
-}
-
-/* MERKEZ */
-
-.workspace {
-
-    -fx-background-color: #181d23;
-}
-
-.statistics-container {
-
-    -fx-background-color: #181d23;
-}
-
-.operasyon-istatistikler {
-
-    -fx-background-color: #181d23;
-
-    -fx-padding: 12;
-
-    -fx-spacing: 10;
-}
-
-.operasyon-stat {
-
-    -fx-background-color: #20262d;
-
-    -fx-border-color: #343e48;
-
-    -fx-border-width: 1;
-
-    -fx-background-radius: 0;
-
-    -fx-border-radius: 0;
-}
-
-.map-toolbar {
-
-    -fx-background-color: #252c33;
-
-    -fx-border-color: #39424c;
-
-    -fx-border-width: 1 0 1 0;
-}
-
-.map-container {
-
-    -fx-background-color: #181d23;
-}
-
-/* SAG PANEL */
-
-.right-panel {
-
-    -fx-background-color: #20262d;
-}
-
-.right-scroll {
-
-    -fx-background-color: #20262d;
-
-    -fx-background: #20262d;
-
-    -fx-border-color: #39424c;
-
-    -fx-border-width: 0 0 0 1;
-
-    -fx-padding: 0;
-}
-
-.right-scroll > .viewport {
-
-    -fx-background-color: #20262d;
-}
-
-.coordinate-panel {
-
-    -fx-background-color: #20262d;
-
-    -fx-border-color: #39424c;
-
-    -fx-border-width: 1 0 0 0;
-}
-
-.operasyon-panel {
-
-    -fx-background-color: #20262d;
-}
-
-.coordinate-value {
-
-    -fx-font-family: "Consolas";
-
-    -fx-font-size: 17px;
-
-    -fx-font-weight: bold;
-
-    -fx-text-fill: #d99546;
-}
-
-/* YAZILAR */
-
-.muted-label {
-
-    -fx-font-size: 11px;
-
-    -fx-text-fill: #89949f;
-}
-
-.value-label {
-
-    -fx-font-size: 14px;
-
-    -fx-font-weight: bold;
-
-    -fx-text-fill: #e1e5e9;
-}
-
-.online-label {
-
-    -fx-font-size: 11px;
-
-    -fx-text-fill: #55b881;
-}
-
-/* BUTONLAR */
-
-.tool-button {
-
-    -fx-background-color: #303942;
-
-    -fx-border-color: #46515d;
-
-    -fx-border-width: 1;
-
-    -fx-text-fill: #dce1e6;
-
-    -fx-font-size: 12px;
-
-    -fx-padding: 8 12 8 12;
-}
-
-.tool-button:hover {
-
-    -fx-background-color: #404b57;
-
-    -fx-border-color: #64717d;
-
-    -fx-text-fill: #ffffff;
-}
-
-.tool-button:pressed {
-
-    -fx-background-color: #252c33;
-}
-
-.zoom-button {
-
-    -fx-background-color: #303942;
-
-    -fx-border-color: #46515d;
-
-    -fx-border-width: 1;
-
-    -fx-text-fill: #e1e5e9;
-
-    -fx-font-size: 16px;
-
-    -fx-font-weight: bold;
-
-    -fx-min-width: 34px;
-
-    -fx-min-height: 32px;
-
-    -fx-padding: 3 8 3 8;
-}
-
-.zoom-button:hover {
-
-    -fx-background-color: #d99546;
-
-    -fx-text-fill: #181d23;
-}
-
+.button:hover { -fx-background-color: derive(-pusula-kart, 22%); -fx-text-fill: white; }
+.button:pressed { -fx-background-color: derive(-pusula-kart, 22%); }
+.button:disabled { -fx-opacity: 0.5; -fx-cursor: default; }
 .primary-button {
-
-    -fx-background-color: #d99546;
-
-    -fx-text-fill: #181d23;
-
-    -fx-font-weight: bold;
-
-    -fx-font-size: 12px;
-
-    -fx-padding: 10 13 10 13;
-
-    -fx-border-color: #d99546;
-
-    -fx-border-width: 1;
-}
-
-.primary-button:hover {
-
-    -fx-background-color: #e5ad6b;
-
-    -fx-border-color: #e5ad6b;
-}
-
-.primary-button:pressed {
-
-    -fx-background-color: #b87936;
-}
-
-.logout-button {
-
-    -fx-background-color: transparent;
-
-    -fx-text-fill: #e27979;
-
-    -fx-border-color: #844c50;
-
-    -fx-border-width: 1;
-
-    -fx-padding: 9 16 9 16;
-
-    -fx-font-size: 12px;
-}
-
-.logout-button:hover {
-
-    -fx-background-color: #653438;
-
-    -fx-text-fill: #ffffff;
-}
-
-.button:disabled {
-
-    -fx-opacity: 0.45;
-
-    -fx-cursor: default;
-}
-
-/* HARITA RENKLERI */
-
-.legend-red {
-
-    -fx-text-fill: #e65c5c;
-
-    -fx-font-size: 16px;
-}
-
-.legend-blue {
-
-    -fx-text-fill: #579bdf;
-
-    -fx-font-size: 16px;
-}
-
-.legend-yellow {
-
-    -fx-text-fill: #e4c454;
-
-    -fx-font-size: 16px;
-}
-
-.legend-green {
-
-    -fx-text-fill: #55b881;
-
-    -fx-font-size: 16px;
-}
-
-.legend-orange {
-
-    -fx-text-fill: #d99546;
-
-    -fx-font-size: 16px;
-}
-
-/* AYIRICILAR */
-
-.separator .line {
-
-    -fx-border-color: #39424c;
-
-    -fx-border-width: 1 0 0 0;
-}
-
-.separator:vertical .line {
-
-    -fx-border-width: 0 0 0 1;
-}
-
-/* ALT DURUM CUBUGU */
-
-.status-bar {
-
-    -fx-background-color: #20262d;
-
-    -fx-border-color: #39424c;
-
-    -fx-border-width: 1 0 0 0;
-}
-
-.map-attribution {
-
-    -fx-text-fill: #89949f;
-
-    -fx-font-size: 10px;
-
+    -fx-background-color: -pusula-vurgu;
     -fx-border-color: transparent;
-
-    -fx-padding: 0;
+    -fx-text-fill: #101a26;
+    -fx-font-weight: bold;
+    -fx-padding: 8 12;
 }
-
-.map-attribution:hover {
-
-    -fx-text-fill: #d99546;
-}
-
-/* SCROLLBAR */
-
-.scroll-bar:vertical {
-
-    -fx-background-color: #181d23;
-
-    -fx-pref-width: 9px;
-}
-
-.scroll-bar:horizontal {
-
-    -fx-background-color: #181d23;
-
-    -fx-pref-height: 9px;
-}
-
-.scroll-bar .track {
-
-    -fx-background-color: #181d23;
-
-    -fx-background-radius: 0;
-}
-
-.scroll-bar .thumb {
-
-    -fx-background-color: #48535e;
-
-    -fx-background-radius: 0;
-}
-
-.scroll-bar .thumb:hover {
-
-    -fx-background-color: #687580;
-}
-
-.scroll-bar .increment-button,
-
-.scroll-bar .decrement-button {
-
+.primary-button:hover { -fx-background-color: derive(-pusula-vurgu, 23%); -fx-text-fill: #0c1622; }
+.primary-button:pressed { -fx-background-color: derive(-pusula-vurgu, -12%); }
+.logout-button { -fx-background-color: transparent; -fx-text-fill: #ffc1ba; -fx-border-color: #69424b; }
+.logout-button:hover { -fx-background-color: #66373f; }
+.zoom-button { -fx-font-size: 17px; -fx-padding: 3 8; -fx-min-width: 34; }
+.nav-button, .nav-active {
     -fx-background-color: transparent;
+    -fx-text-fill: #c6d6e8;
+    -fx-alignment: CENTER_LEFT;
+    -fx-font-size: 13px;
+    -fx-graphic-text-gap: 10;
+    -fx-padding: 11 8;
+    -fx-border-color: transparent;
+}
+.nav-active { -fx-background-color: -pusula-secili; -fx-text-fill: -pusula-vurgu; -fx-font-weight: bold; }
+.nav-active:hover { -fx-background-color: -pusula-uzerinde; -fx-text-fill: derive(-pusula-vurgu, 23%); }
+.nav-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #a5bbd3;
+    -fx-stroke-width: 1.6;
+    -fx-stroke-line-join: round;
+    -fx-stroke-line-cap: round;
+}
+.nav-active .nav-icon { -fx-stroke: -pusula-vurgu; }
+.button:focused, .check-box:focused .box, .combo-box:focused { -fx-border-color: -pusula-vurgu; }
 
+/* Harita ve göstergeler */
+.workspace, .statistics-container, .map-container { -fx-background-color: -pusula-zemin; }
+.operasyon-istatistikler {
+    -fx-padding: 12 13 6 13;
+    -fx-background-color: -pusula-zemin;
+    -fx-border-width: 0;
+}
+.operasyon-stat {
+    -fx-background-color: -pusula-kart;
+    -fx-border-color: -pusula-kenar;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12;
+}
+.map-toolbar {
+    -fx-background-color: -pusula-zemin;
+    -fx-padding: 4 13 10 13;
+    -fx-spacing: 7;
+}
+.right-scroll, .right-scroll > .viewport {
+    -fx-background: -pusula-panel;
+    -fx-background-color: -pusula-panel;
     -fx-padding: 0;
 }
-
-.scroll-bar .increment-arrow,
-
-.scroll-bar .decrement-arrow {
-
+.right-scroll { -fx-border-width: 0 0 0 1; -fx-border-color: -pusula-kenar; }
+.right-panel { -fx-border-width: 0; }
+.operasyon-panel { -fx-padding: 13 14; -fx-border-width: 0; }
+.coordinate-panel { -fx-padding: 12 14; -fx-border-width: 1 0 0 0; }
+.coordinate-value { -fx-text-fill: -pusula-vurgu; -fx-font-family: "Consolas"; -fx-font-size: 14px; }
+.operasyon-panel .operasyon-ilerleme { -fx-font-size: 18px; -fx-text-fill: #67dbac; -fx-font-weight: bold; }
+.operasyon-panel .check-box { -fx-text-fill: #dae7f6; -fx-cursor: hand; -fx-padding: 2 0; }
+.operasyon-panel .check-box .box { -fx-background-radius: 4; -fx-border-radius: 4; -fx-border-color: #567089; }
+.operasyon-panel .check-box:selected .box { -fx-background-color: -pusula-vurgu; -fx-border-color: -pusula-vurgu; }
+.operasyon-panel .check-box:selected .mark { -fx-background-color: #112030; }
+.operasyon-panel .combo-box, .combo-box, .text-field, .date-picker {
+    -fx-background-color: -pusula-alan;
+    -fx-border-color: -pusula-cerceve;
+    -fx-text-fill: -pusula-metin;
+    -fx-prompt-text-fill: -pusula-soluk;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+.operasyon-panel .combo-box .list-cell, .combo-box .list-cell {
     -fx-background-color: transparent;
+    -fx-text-fill: #d9e8f7;
+    -fx-padding: 7;
+}
+.combo-box-popup .list-view .list-cell { -fx-background-color: -pusula-kart; -fx-text-fill: #e3edf8; }
+.combo-box-popup .list-view .list-cell:filled:hover,
+.combo-box-popup .list-view .list-cell:filled:selected { -fx-background-color: -pusula-uzerinde; }
+.operasyon-panel .progress-bar .bar, .progress-bar .bar {
+    -fx-background-color: #62d7a6;
+    -fx-background-radius: 4;
+    -fx-background-insets: 0;
+    -fx-padding: 3;
+}
+.operasyon-panel .bolge-bar .bar { -fx-background-color: #81b8ff; }
+.operasyon-panel .progress-bar .track, .progress-bar .track {
+    -fx-background-color: -pusula-kenar;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+}
+.legend { -fx-text-fill: #bfd2e7; -fx-font-size: 12px; }
+.legend > .title { -fx-background-color: -pusula-kart; -fx-padding: 10 14; -fx-cursor: hand; }
+.legend > .content { -fx-background-color: -pusula-panel; -fx-border-width: 0; -fx-padding: 12; }
+.legend-red { -fx-text-fill: #ff8585; }
+.legend-blue { -fx-text-fill: #84baff; }
+.legend-yellow { -fx-text-fill: #f0d475; }
+.legend-orange { -fx-text-fill: #ffab52; }
+.legend-green { -fx-text-fill: #67d9a8; }
 
+/* Bu beş ekranın kendi CSS dosyalarındaki renkleri ortak temaya uyarla. */
+#dashboardRoot .record-page, #dashboardRoot .team-page, #dashboardRoot .region-page,
+#dashboardRoot .bulgu-page, #dashboardRoot .log-page {
+    -fx-background-color: -pusula-zemin;
+    -fx-padding: 12 18 9 18;
+    -fx-spacing: 8;
+}
+#dashboardRoot .page-title { -fx-text-fill: #eff5ff; -fx-font-size: 22px; -fx-font-weight: bold; }
+#dashboardRoot .muted-label { -fx-text-fill: -pusula-soluk; -fx-font-size: 12px; }
+#dashboardRoot .stat-panel, #dashboardRoot .log-stat, #dashboardRoot .bulgu-stat,
+#dashboardRoot .detail-panel {
+    -fx-background-color: -pusula-kart;
+    -fx-border-color: -pusula-kenar;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-padding: 7 12;
+    -fx-spacing: 3;
+}
+#dashboardRoot .detail-heading { -fx-text-fill: -pusula-vurgu; -fx-font-size: 11px; }
+#dashboardRoot .detail-scroll, #dashboardRoot .detail-scroll > .viewport { -fx-background-color: transparent; -fx-padding: 0; }
+#dashboardRoot .stat-value, #dashboardRoot .log-value, #dashboardRoot .bulgu-value,
+#dashboardRoot .stat-green, #dashboardRoot .log-green, #dashboardRoot .bulgu-green,
+#dashboardRoot .stat-orange, #dashboardRoot .log-orange, #dashboardRoot .bulgu-orange,
+#dashboardRoot .bulgu-red { -fx-font-size: 21px; }
+#dashboardRoot .text-field {
+    -fx-background-color: -pusula-alan;
+    -fx-text-fill: -pusula-metin;
+    -fx-prompt-text-fill: -pusula-soluk;
+    -fx-border-color: -pusula-cerceve;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 7 10;
+}
+#dashboardRoot .text-field:focused { -fx-border-color: -pusula-vurgu; }
+#dashboardRoot .table-view {
+    -fx-background-color: -pusula-panel;
+    -fx-border-color: -pusula-kenar;
     -fx-padding: 0;
+    -fx-min-height: 76;
+    -fx-table-cell-border-color: transparent;
 }
-
-/* TABLOLAR */
-
-.table-view {
-
-    -fx-background-color: #181d23;
-
-    -fx-border-color: #39424c;
-
-    -fx-background-radius: 0;
-
-    -fx-border-radius: 0;
-}
-
-.table-view .column-header-background {
-
-    -fx-background-color: #252c33;
-}
-
-.table-view .column-header,
-
-.table-view .filler {
-
-    -fx-background-color: #252c33;
-
-    -fx-border-color: #39424c;
-
+#dashboardRoot .table-view .column-header-background,
+#dashboardRoot .table-view .column-header, #dashboardRoot .table-view .filler {
+    -fx-background-color: -pusula-kart;
+    -fx-border-color: -pusula-kenar;
     -fx-border-width: 0 1 1 0;
 }
-
-.table-view .column-header .label {
-
-    -fx-text-fill: #aeb8c2;
-
-    -fx-font-weight: bold;
-
-    -fx-padding: 10 6 10 6;
-}
-
-.table-row-cell {
-
-    -fx-background-color: #20262d;
-
-    -fx-border-color: #303942;
-
-    -fx-border-width: 0 0 1 0;
-
-    -fx-cell-size: 38px;
-}
-
-.table-row-cell:odd {
-
-    -fx-background-color: #1c2229;
-}
-
-.table-row-cell:selected {
-
-    -fx-background-color: #59452e;
-}
-
-.table-cell {
-
-    -fx-text-fill: #dce1e6;
-
-    -fx-border-color: transparent;
-
-    -fx-padding: 8;
-}
-
-/* FORM ALANLARI */
-
-.text-field,
-
-.password-field,
-
-.text-area,
-
-.combo-box,
-
-.date-picker {
-
-    -fx-background-color: #252c33;
-
-    -fx-border-color: #404b57;
-
-    -fx-background-radius: 0;
-
-    -fx-border-radius: 0;
-
-    -fx-text-fill: #e1e5e9;
-
-    -fx-prompt-text-fill: #77828d;
-}
-
-.text-field:focused,
-
-.password-field:focused,
-
-.text-area:focused,
-
-.combo-box:focused {
-
-    -fx-border-color: #d99546;
-}
-
-.text-area .content {
-
-    -fx-background-color: #252c33;
-
-    -fx-background-radius: 0;
-}
-
-.combo-box .list-cell {
-
-    -fx-text-fill: #dce1e6;
-
-    -fx-background-color: #252c33;
-}
-
-.combo-box-popup .list-view {
-
-    -fx-background-color: #252c33;
-
-    -fx-border-color: #46515d;
-}
-
-.combo-box-popup .list-cell:hover {
-
-    -fx-background-color: #59452e;
-}
-
-/* ILERLEME CUBUGU */
-
-.progress-bar .track {
-
-    -fx-background-color: #303942;
-
-    -fx-background-radius: 0;
-}
-
-.progress-bar .bar {
-
-    -fx-background-color: #55b881;
-
-    -fx-background-radius: 0;
-
-    -fx-background-insets: 0;
-}
-
-/* TOOLTIP */
-
-.tooltip {
-
-    -fx-background-color: #252c33;
-
-    -fx-text-fill: #e1e5e9;
-
-    -fx-border-color: #46515d;
-
-    -fx-background-radius: 0;
-
-    -fx-border-radius: 0;
-
+#dashboardRoot .table-view .column-header .label {
+    -fx-text-fill: #c6d7e9;
+    -fx-padding: 7 5;
     -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
 }
+#dashboardRoot .table-cell { -fx-text-fill: #deebf8; -fx-alignment: CENTER_LEFT; -fx-padding: 4 7; -fx-border-width: 0; }
+#dashboardRoot .table-row-cell { -fx-background-color: -pusula-panel; -fx-cell-size: 35px; -fx-border-width: 0; }
+#dashboardRoot .table-row-cell:odd { -fx-background-color: derive(-pusula-panel, 8%); }
+#dashboardRoot .table-row-cell:filled:hover { -fx-background-color: derive(-pusula-kart, 22%); }
+#dashboardRoot .table-row-cell:filled:selected { -fx-background-color: -pusula-secili; }
+#dashboardRoot .danger-button { -fx-background-color: #592e3a; -fx-text-fill: #ffdcdf; -fx-border-color: #884854; }
+#dashboardRoot .danger-button:hover { -fx-background-color: #893e4c; }
+#dashboardRoot .primary-button { -fx-background-color: -pusula-vurgu; -fx-text-fill: #121e2a; -fx-border-color: transparent; }
+#dashboardRoot .primary-button:hover { -fx-background-color: derive(-pusula-vurgu, 23%); }
+#dashboardRoot .region-page .button, #dashboardRoot .bulgu-page .button, #dashboardRoot .team-page .button,
+#dashboardRoot .record-page .button, #dashboardRoot .log-page .button {
+    -fx-padding: 7 11;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+.scroll-bar { -fx-background-color: -pusula-panel; }
+.scroll-bar:vertical { -fx-pref-width: 10; }
+.scroll-bar:horizontal { -fx-pref-height: 10; }
+.scroll-bar .thumb { -fx-background-color: #46607c; -fx-background-radius: 5; }
+.scroll-bar .thumb:hover { -fx-background-color: #6283a6; }
+.tooltip { -fx-background-color: -pusula-kart; -fx-text-fill: #f2f7ff; -fx-font-size: 12px; }
+
+#dashboardRoot .log-page .combo-box, #dashboardRoot .log-page .date-picker {
+    -fx-background-color: -pusula-alan;
+    -fx-border-color: -pusula-cerceve;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+#dashboardRoot .log-page .combo-box .list-cell {
+    -fx-text-fill: #e3eef9;
+    -fx-background-color: transparent;
+}
+
+.theme-menu {
+    -fx-background-insets: 0;
+    -fx-background-color: -pusula-kart;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: -pusula-cerceve;
+    -fx-padding: 2 3;
+    -fx-cursor: hand;
+}
+.theme-menu:hover, .theme-menu:showing, .theme-menu:focused { -fx-border-color: -pusula-vurgu; }
+.theme-menu > .label { -fx-font-size: 12px; -fx-graphic-text-gap: 8; }
+.theme-menu > .arrow-button > .arrow { -fx-background-color: -pusula-soluk; }
+.context-menu {
+    -fx-background-color: #202830;
+    -fx-background-radius: 9;
+    -fx-border-color: #3a4857;
+    -fx-border-radius: 9;
+    -fx-padding: 5;
+}
+.menu-item { -fx-padding: 8 14; -fx-background-radius: 6; -fx-cursor: hand; }
+.menu-item .label { -fx-text-fill: #e6edf4; }
+.menu-item:focused { -fx-background-color: #354451; }
+.radio-menu-item:checked .radio { -fx-background-color: #e6edf4; }
+#dashboardRoot .nav-button, #dashboardRoot .nav-active { -fx-background-radius: 9; -fx-border-radius: 9; }
+#dashboardRoot .stat-panel, #dashboardRoot .bulgu-stat, #dashboardRoot .log-stat,
+#dashboardRoot .operasyon-stat { -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 10 14; }
+#dashboardRoot .table-view .column-header, #dashboardRoot .table-view .filler { -fx-border-width: 0 0 1 0; }
+#dashboardRoot .table-view .column-header .label { -fx-padding: 9 7; }
+#dashboardRoot .table-view .table-row-cell { -fx-cell-size: 39px; }
+#dashboardRoot .table-row-cell:filled:selected { -fx-background-color: -pusula-secili; -fx-border-color: -pusula-vurgu; -fx-border-width: 0 0 0 3; }
+#dashboardRoot .table-row-cell:filled:selected .table-cell { -fx-text-fill: #f4f8ff; }
+#dashboardRoot .table-row-cell:empty { -fx-background-color: -pusula-panel; }
+#dashboardRoot .tool-button:focused { -fx-border-color: -pusula-vurgu; }
+.tatbikat, .label.stage-time {
+    -fx-text-fill: -pusula-vurgu;
+    -fx-background-color: -pusula-secili;
+    -fx-background-radius: 6;
+    -fx-padding: 4 9;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+.scenario {
+    -fx-background-color: -pusula-kart;
+    -fx-padding: 14 15 16 15;
+    -fx-border-color: -pusula-kenar;
+    -fx-border-width: 0 0 1 0;
+}
+.label.stage-no { -fx-text-fill: -pusula-vurgu; -fx-font-size: 11px; -fx-font-weight: bold; }
+.label.stage-title { -fx-font-size: 19px; -fx-font-weight: bold; }
+.label.stage-story { -fx-font-size: 13px; -fx-text-fill: #c4d3e2; -fx-line-spacing: 2px; }
+.step-done, .step-next { -fx-pref-height: 4; -fx-min-height: 4; -fx-background-radius: 4; }
+.step-done { -fx-background-color: -pusula-vurgu; }
+.step-next { -fx-background-color: -pusula-cerceve; }
+.scenario .button { -fx-min-height: 36; }
+.scenario .primary-button { -fx-padding: 7 9; }
+
+/* Map-first saha çalışma alanı */
+.top-bar { -fx-background-color: #203c34; -fx-border-color: #36584b; -fx-padding: 10 18; }
+.horizontal-nav { -fx-background-color: #f7f9f6; -fx-padding: 5 18 5 18; -fx-border-color: #cbd8ce; -fx-border-width: 0 0 1 0; }
+#dashboardRoot .horizontal-nav .nav-button, #dashboardRoot .horizontal-nav .nav-active {
+ -fx-padding: 8 15; -fx-font-size: 13px; -fx-graphic-text-gap: 7; -fx-text-fill: #415c50;
+ -fx-background-radius: 5; -fx-border-radius: 5;
+}
+#dashboardRoot .horizontal-nav .nav-active { -fx-background-color: #dcece1; -fx-text-fill: #244e39; -fx-border-color: #a9c8b5; }
+#dashboardRoot .horizontal-nav .button:hover { -fx-background-color: #e4efe7; -fx-text-fill: #244e39; }
+.horizontal-nav .nav-icon { -fx-stroke: #4e7160; }
+.floating-summary, .floating-progress, .map-toolbar, .map-inspector .right-scroll {
+ -fx-background-color: #fafbf8; -fx-border-color: #c5d0c2; -fx-border-width: 1;
+ -fx-background-radius: 10; -fx-border-radius: 10;
+ -fx-effect: dropshadow(gaussian, #203c3430, 12, 0.15, 0, 3);
+}
+.floating-summary { -fx-padding: 11 14 9 14; }
+.float-heading { -fx-font-size: 10px; -fx-text-fill: #60796a; -fx-font-weight: bold; }
+.float-title { -fx-font-size: 17px; -fx-text-fill: #27483b; -fx-font-weight: bold; }
+.floating-summary .statistics-container, .floating-summary .operasyon-istatistikler { -fx-background-color: transparent; -fx-padding: 0; -fx-spacing: 8; }
+#dashboardRoot .floating-summary .operasyon-stat { -fx-background-color: transparent; -fx-border-color: #d4ddd2; -fx-border-width: 0 0 0 1; -fx-padding: 4 6; -fx-background-radius: 0; -fx-border-radius: 0; }
+#dashboardRoot .floating-summary .muted-label, #dashboardRoot .floating-progress .muted-label { -fx-text-fill: #536b5e; -fx-font-size: 11px; }
+.floating-progress { -fx-padding: 12 14; }
+.floating-progress .section-title { -fx-text-fill: #536b5e; }
+.floating-progress .operasyon-ilerleme { -fx-text-fill: #316c4e; -fx-font-size: 22px; }
+.floating-progress .progress-bar .track { -fx-background-color: #dce6da; }
+.floating-progress .progress-bar .bar { -fx-background-color: #508364; }
+.floating-progress .bolge-bar .bar { -fx-background-color: #638eaa; }
+.map-inspector .float-toggle { -fx-background-color: #f6faf5; -fx-border-color: #adbfaf; -fx-border-radius: 7; -fx-background-radius: 7; -fx-text-fill: #254839; -fx-padding: 9 12; -fx-font-weight: bold; -fx-cursor: hand; }
+.map-inspector .float-toggle:selected { -fx-background-color: #dcece1; }
+.map-inspector .right-scroll { -fx-background-color: -pusula-panel; -fx-border-color: -pusula-kenar; }
+.map-toolbar { -fx-padding: 7; -fx-spacing: 5; }
+.map-toolbar .button { -fx-background-color: #f4f7f1; -fx-border-color: #bacab9; -fx-text-fill: #345144; }
+.map-toolbar .button:hover { -fx-background-color: #dcece1; -fx-text-fill: #214c35; }
+.scenario { -fx-background-color: #f8faf6; -fx-border-color: #c8d5c9; -fx-border-width: 1 0 0 0; -fx-padding: 12 18; }
+.scenario .stage-title { -fx-text-fill: #1c3b2c; -fx-font-size: 19px; }
+.scenario .stage-no, .scenario .section-title { -fx-text-fill: #426553; }
+.scenario .stage-time { -fx-text-fill: #315b43; -fx-background-color: #e2ede1; }
+#dashboardRoot .scenario .muted-label, .scenario .stage-story { -fx-text-fill: #4f6458; -fx-font-size: 12px; }
+.scenario .step-next { -fx-background-color: #d3dfd2; }
+.scenario .step-done { -fx-background-color: #568564; }
+.scenario .button { -fx-background-color: #e9efe8; -fx-text-fill: #31513e; -fx-border-color: #c1d0bf; }
+#dashboardRoot .scenario .primary-button { -fx-background-color: #2c6248; -fx-text-fill: white; }
+#dashboardRoot .scenario .primary-button:hover { -fx-background-color: #397b5b; }
+.status-bar { -fx-padding: 5 16; }

@@ -1,5 +1,9 @@
-
 package com.pusula.controller;
+import com.pusula.util.Gorunum;
+import com.pusula.util.KayitFormu;
+import com.pusula.util.Tema;
+import com.pusula.util.DetayPenceresi;
+import static com.pusula.util.KayitFormu.alan;
 
 import com.pusula.dao.AramaEkibiDAO;
 import com.pusula.model.AramaEkibi;
@@ -14,9 +18,6 @@ import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
-import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
@@ -58,8 +59,14 @@ public class AramaEkibiController {
 
     // BASLANGIC
 
+    @FXML private javafx.scene.layout.VBox seciliDetay;
+
     @FXML
     private void initialize() {
+        javafx.application.Platform.runLater(() -> {
+            Gorunum.panel(ekipTable, seciliDetay, x -> x.getEkipAdi()+" · "+x.getPersonelSayisi()+" personel · "+Gorunum.ad(x.getDurum())+"\nLider: "+Gorunum.ad(x.getEkipLideri())+"\nTelefon: "+Gorunum.ad(x.getTelefon())+"\nAçıklama: "+Gorunum.ad(x.getAciklama()));
+            Gorunum.kolon(turColumn);
+        });
 
         idColumn.setCellValueFactory(data ->
             new SimpleIntegerProperty(
@@ -113,7 +120,7 @@ public class AramaEkibiController {
                         return;
                     }
 
-                    setText(item);
+                    setText(Gorunum.ad(item));
 
                     String renk = switch (item) {
 
@@ -275,55 +282,8 @@ public class AramaEkibiController {
 
         boolean duzenleme = mevcut != null;
 
-        Dialog<ButtonType> dialog =
-            new Dialog<>();
-
-        dialog.setTitle("PUSULA");
-
-        dialog.setHeaderText(
-            duzenleme
-                ? "Arama ekibini düzenle"
-                : "Yeni arama ekibi oluştur"
-        );
-
-        dialog.initOwner(
-            ekipTable.getScene().getWindow()
-        );
-
-        dialog.setResizable(true);
-
-        ButtonType kaydetType = new ButtonType(
-            "Kaydet",
-            ButtonBar.ButtonData.OK_DONE
-        );
-
-        ButtonType iptalType = new ButtonType(
-            "İptal",
-            ButtonBar.ButtonData.CANCEL_CLOSE
-        );
-
-        DialogPane pane = dialog.getDialogPane();
-
-        pane.getButtonTypes().addAll(
-            kaydetType,
-            iptalType
-        );
-
-        pane.setPrefWidth(760);
-        pane.setPrefHeight(700);
-
-        pane.getStyleClass().add("team-dialog");
-
-        var css = getClass().getResource(
-            "/css/arama-ekipleri.css"
-        );
-
-        if (css != null) {
-
-            pane.getStylesheets().add(
-                css.toExternalForm()
-            );
-        }
+        KayitFormu form = new KayitFormu(ekipTable.getScene().getWindow(),
+            KayitFormu.Tur.EKIP, mevcut != null);
 
         // FORM ALANLARI
 
@@ -336,7 +296,7 @@ public class AramaEkibiController {
         TextField liderField = new TextField();
 
         liderField.setPromptText(
-            "Ekip liderinin adı ve soyadı"
+            "Ad ve soyad"
         );
 
         TextField personelField = new TextField();
@@ -362,7 +322,7 @@ public class AramaEkibiController {
         TextField telefonField = new TextField();
 
         telefonField.setPromptText(
-            "İletişim numarası (isteğe bağlı)"
+            "05XX XXX XX XX"
         );
 
         ComboBox<String> durumCombo =
@@ -383,7 +343,7 @@ public class AramaEkibiController {
         aciklamaField.setWrapText(true);
 
         aciklamaField.setPromptText(
-            "Ekibe ilişkin ek bilgiler..."
+            "Ekiple ilgili notlar"
         );
 
         // HARITADAN KONUM SECIMI
@@ -403,19 +363,11 @@ public class AramaEkibiController {
         konumLabel.setWrapText(true);
 
         Button konumButton = new Button(
-            "Haritadan konum seç"
-        );
-
-        konumButton.getStyleClass().add(
-            "primary-button"
-        );
-
-        konumButton.setMaxWidth(
-            Double.MAX_VALUE
+            "Haritadan seç"
         );
 
         Button konumSilButton = new Button(
-            "Konumu kaldır"
+            "Kaldır"
         );
 
         konumSilButton.getStyleClass().add(
@@ -427,16 +379,15 @@ public class AramaEkibiController {
             if (konum[0] == null) {
 
                 konumLabel.setText(
-                    "Konum belirtilmedi. " +
-                    "İsteğe bağlı olarak seçebilirsiniz."
+                    "İsteğe bağlı"
                 );
 
                 konumLabel.setStyle(
-                    "-fx-text-fill: #89949f;"
+                    "-fx-text-fill: -pusula-soluk;"
                 );
 
                 konumButton.setText(
-                    "Haritadan konum seç"
+                    "Haritadan seç"
                 );
 
                 konumSilButton.setDisable(true);
@@ -446,19 +397,19 @@ public class AramaEkibiController {
                 konumLabel.setText(
                     String.format(
                         Locale.US,
-                        "Konum seçildi: %.6f, %.6f",
+                        "%.6f, %.6f",
                         konum[0].getLatitude(),
                         konum[0].getLongitude()
                     )
                 );
 
                 konumLabel.setStyle(
-                    "-fx-text-fill: #55b881;" +
+                    "-fx-text-fill: #77dbb0;" +
                     "-fx-font-weight: bold;"
                 );
 
                 konumButton.setText(
-                    "Haritadan konumu değiştir"
+                    "Konumu değiştir"
                 );
 
                 konumSilButton.setDisable(false);
@@ -473,7 +424,7 @@ public class AramaEkibiController {
                     : seciliKonum;
 
             KonumSecici.sec(
-                pane.getScene().getWindow(),
+                form.pencere(),
                 baslangic
             ).ifPresent(coordinate -> {
 
@@ -489,27 +440,6 @@ public class AramaEkibiController {
 
             konumuGuncelle.run();
         });
-
-        HBox konumButonlari = new HBox(
-            10,
-            konumButton,
-            konumSilButton
-        );
-
-        HBox.setHgrow(
-            konumButton,
-            Priority.ALWAYS
-        );
-
-        konumButonlari.setAlignment(
-            Pos.CENTER_LEFT
-        );
-
-        VBox konumPaneli = new VBox(
-            8,
-            konumButonlari,
-            konumLabel
-        );
 
         konumuGuncelle.run();
 
@@ -548,142 +478,15 @@ public class AramaEkibiController {
             );
         }
 
-        // FORM YERLESIMI
+        Gorunum.combo(durumCombo);
+        form.satir(alan("Ekip adı *", adField), alan("Ekip lideri *", liderField));
+        form.satir(alan("Ekip türü *", turCombo), alan("Personel sayısı *", personelField));
+        form.satir(alan("Telefon", telefonField), alan("Durum", durumCombo));
+        form.konum("Ekip konumu", konumLabel, konumButton, konumSilButton);
+        form.satir(alan("Açıklama", aciklamaField));
 
-        GridPane grid = new GridPane();
-
-        grid.setHgap(18);
-        grid.setVgap(14);
-
-        grid.setPadding(
-            new Insets(20)
-        );
-
-        ColumnConstraints solKolon =
-            new ColumnConstraints();
-
-        solKolon.setMinWidth(165);
-        solKolon.setPrefWidth(180);
-
-        ColumnConstraints sagKolon =
-            new ColumnConstraints();
-
-        sagKolon.setMinWidth(220);
-
-        sagKolon.setHgrow(
-            Priority.ALWAYS
-        );
-
-        sagKolon.setFillWidth(true);
-
-        grid.getColumnConstraints().addAll(
-            solKolon,
-            sagKolon
-        );
-
-        int satir = 0;
-
-        alanEkle(
-            grid, satir++,
-            "Ekip adı *",
-            adField
-        );
-
-        alanEkle(
-            grid, satir++,
-            "Ekip lideri *",
-            liderField
-        );
-
-        alanEkle(
-            grid, satir++,
-            "Personel sayısı *",
-            personelField
-        );
-
-        alanEkle(
-            grid, satir++,
-            "Ekip türü *",
-            turCombo
-        );
-
-        alanEkle(
-            grid, satir++,
-            "Telefon",
-            telefonField
-        );
-
-        alanEkle(
-            grid, satir++,
-            "Durum",
-            durumCombo
-        );
-
-        alanEkle(
-            grid, satir++,
-            "Ekip konumu",
-            konumPaneli
-        );
-
-        alanEkle(
-            grid, satir++,
-            "Açıklama",
-            aciklamaField
-        );
-
-        Label zorunluLabel = new Label(
-            "* Zorunlu alanlar"
-        );
-
-        zorunluLabel.setStyle(
-            "-fx-text-fill: #d99546;"
-        );
-
-        grid.add(
-            zorunluLabel,
-            0, satir++, 2, 1
-        );
-
-        Label hataLabel = new Label();
-
-        hataLabel.setWrapText(true);
-
-        hataLabel.setStyle(
-            "-fx-text-fill: #e65c5c;"
-        );
-
-        grid.add(
-            hataLabel,
-            0, satir, 2, 1
-        );
-
-        ScrollPane scrollPane =
-            new ScrollPane(grid);
-
-        scrollPane.setFitToWidth(true);
-
-        scrollPane.setHbarPolicy(
-            ScrollPane.ScrollBarPolicy.NEVER
-        );
-
-        scrollPane.setVbarPolicy(
-            ScrollPane.ScrollBarPolicy.AS_NEEDED
-        );
-
-        pane.setContent(scrollPane);
-
-        Node kaydetButton =
-            pane.lookupButton(kaydetType);
-
-        kaydetButton.getStyleClass().add(
-            "primary-button"
-        );
-
-        pane.lookupButton(iptalType)
-            .getStyleClass().add("tool-button");
-
-        // KAYDETME ISLEMI
-
+        Label hataLabel = form.hata();
+        Button kaydetButton = form.kaydetDugmesi();
         kaydetButton.addEventFilter(
             ActionEvent.ACTION,
             event -> {
@@ -843,8 +646,6 @@ public class AramaEkibiController {
                         "Personel sayısına tam sayı girin."
                     );
 
-                    scrollPane.setVvalue(1);
-
                 } catch (IllegalArgumentException e) {
 
                     event.consume();
@@ -852,8 +653,6 @@ public class AramaEkibiController {
                     hataLabel.setText(
                         e.getMessage()
                     );
-
-                    scrollPane.setVvalue(1);
 
                 } catch (SQLException e) {
 
@@ -864,65 +663,20 @@ public class AramaEkibiController {
                     );
 
                     e.printStackTrace();
-
-                    scrollPane.setVvalue(1);
                 }
             }
         );
 
-        dialog.showAndWait().ifPresent(result -> {
+        if (form.goster()) {
+            yenile();
 
-            if (result == kaydetType) {
-
-                yenile();
-
-                messageLabel.setText(
-                    duzenleme
-                        ? "Ekip başarıyla güncellendi."
-                        : "Yeni arama ekibi oluşturuldu."
-                );
-            }
-        });
-    }
-
-    // FORM ALANI OLUSTURMA
-
-    private void alanEkle(
-            GridPane grid,
-            int satir,
-            String baslik,
-            Node alan) {
-
-        Label label = new Label(baslik);
-
-        label.setWrapText(true);
-
-        label.setMinWidth(155);
-
-        if (baslik.endsWith("*")) {
-
-            label.setStyle(
-                "-fx-text-fill: #d99546;"
+            messageLabel.setText(
+                duzenleme
+                    ? "Ekip başarıyla güncellendi."
+                    : "Yeni arama ekibi oluşturuldu."
             );
         }
-
-        if (alan instanceof Region region) {
-
-            region.setMaxWidth(
-                Double.MAX_VALUE
-            );
-        }
-
-        GridPane.setHgrow(
-            alan,
-            Priority.ALWAYS
-        );
-
-        grid.add(label, 0, satir);
-        grid.add(alan, 1, satir);
     }
-
-    // EKIP DETAYLARI
 
     @FXML
     private void detayGoster() {
@@ -933,50 +687,19 @@ public class AramaEkibiController {
             return;
         }
 
-        Alert alert = new Alert(
-            Alert.AlertType.INFORMATION
-        );
-
-        alert.setTitle("PUSULA");
-
-        alert.setHeaderText(
-            ekip.getEkipAdi()
-        );
-
-        String konumBilgisi =
-            ekip.konumuVarMi()
-                ? "Haritada kayıtlı konum mevcut."
-                : "Konum belirtilmedi.";
-
-        alert.setContentText(
-
-            "Ekip ID: " + ekip.getId() +
-
-            "\nEkip lideri: " +
-            ekip.getEkipLideri() +
-
-            "\nPersonel sayısı: " +
-            ekip.getPersonelSayisi() +
-
-            "\nEkip türü: " +
-            ekip.getEkipTuru() +
-
-            "\nTelefon: " +
-            bosDeger(ekip.getTelefon()) +
-
-            "\nDurum: " +
-            ekip.getDurum() +
-
-            "\nKonum: " +
-            konumBilgisi +
-
-            "\n\nAçıklama: " +
-            bosDeger(ekip.getAciklama())
-        );
-
-        alert.getDialogPane().setMinWidth(480);
-
-        alert.showAndWait();
+        new DetayPenceresi(ekipTable.getScene().getWindow(), "Ekip ayrıntıları")
+            .satir("Ekip adı", ekip.getEkipAdi())
+            .satir("Ekip ID", ekip.getId())
+            .satir("Ekip lideri", ekip.getEkipLideri())
+            .satir("Ekip türü", ekip.getEkipTuru())
+            .satir("Personel sayısı", ekip.getPersonelSayisi())
+            .satir("Telefon", ekip.getTelefon())
+            .satir("Durum", Gorunum.ad(ekip.getDurum()))
+            .satir("Konum", ekip.konumuVarMi()
+                ? String.format(Locale.US, "%.6f, %.6f", ekip.getEnlem(), ekip.getBoylam())
+                : null)
+            .satir("Açıklama", ekip.getAciklama())
+            .goster();
     }
 
     // HARITADA GOSTER
@@ -1052,6 +775,7 @@ public class AramaEkibiController {
             iptalType
         );
 
+        Tema.pencere(onay.getDialogPane());
         if (onay.showAndWait().orElse(iptalType)
                 != silType) {
 
@@ -1102,12 +826,6 @@ public class AramaEkibiController {
         return ekip;
     }
 
-    private String bosDeger(String deger) {
-
-        return deger == null || deger.isBlank()
-            ? "Belirtilmedi"
-            : deger;
-    }
 
     private void hataGoster(
             String mesaj,
@@ -1131,6 +849,7 @@ public class AramaEkibiController {
 
         alert.setContentText(mesaj);
 
+        Tema.pencere(alert.getDialogPane());
         alert.showAndWait();
     }
 }

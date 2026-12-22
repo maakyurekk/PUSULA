@@ -1,119 +1,195 @@
+@import "palet.css";
 
+/* Açılır pencerelerin zemin, metin ve klavye odağı renkleri. */
 .dialog-pane {
-    -fx-background-color: #181d23;
     -fx-font-family: "Segoe UI";
     -fx-font-size: 13px;
+    -fx-base: -pusula-kart;
+    -fx-background: -pusula-panel;
+    -fx-control-inner-background: -pusula-alan;
+    -fx-background-color: -pusula-panel;
+    -fx-accent: -pusula-vurgu;
+    -fx-focus-color: -pusula-vurgu;
+    -fx-faint-focus-color: transparent;
+    -fx-text-background-color: -pusula-metin;
 }
-
-.dialog-pane .header-panel {
-    -fx-background-color: #20262d;
-    -fx-padding: 18;
+.dialog-pane .label { -fx-text-fill: -pusula-metin; }
+.dialog-pane > .header-panel {
+    -fx-background-color: -pusula-kart;
+    -fx-padding: 16 20;
+    -fx-border-color: -pusula-kenar;
+    -fx-border-width: 0 0 1 0;
 }
-
-.dialog-pane .header-panel .label {
-    -fx-text-fill: #e1e5ea;
-    -fx-font-size: 17px;
+.dialog-pane > .header-panel .label { -fx-font-size: 17; -fx-font-weight: bold; }
+.dialog-pane > .content.label { -fx-padding: 20; -fx-line-spacing: 4; }
+.dialog-pane > .button-bar > .container {
+    -fx-background-color: transparent;
+    -fx-border-color: -pusula-kenar;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 14 22;
 }
-
-.dialog-pane .label {
-    -fx-text-fill: #dce1e6;
-}
-
-.dialog-pane .required-label {
-    -fx-text-fill: #d99546;
-}
-
-.dialog-pane .text-field,
-.dialog-pane .text-area,
-.dialog-pane .combo-box,
-.dialog-pane .date-picker {
-    -fx-background-color: #15191e;
-    -fx-border-color: #39424c;
-    -fx-background-radius: 0;
-    -fx-border-radius: 0;
-    -fx-text-fill: #e1e5ea;
-    -fx-prompt-text-fill: #89949f;
-}
-
-.dialog-pane .text-field {
-    -fx-padding: 10;
-}
-
-.dialog-pane .text-field:focused,
-.dialog-pane .text-area:focused,
-.dialog-pane .combo-box:focused {
-    -fx-border-color: #d99546;
-}
-
-.dialog-pane .text-area .content {
-    -fx-background-color: #15191e;
-    -fx-background-radius: 0;
-}
-
-.dialog-pane .combo-box .list-cell {
-    -fx-background-color: #20262d;
-    -fx-text-fill: #e1e5ea;
-}
-
-.dialog-pane .combo-box-popup .list-view {
-    -fx-background-color: #20262d;
-}
-
-.dialog-pane .combo-box-popup .list-cell:hover,
-.dialog-pane .combo-box-popup .list-cell:selected {
-    -fx-background-color: #55432e;
-    -fx-text-fill: white;
-}
-
 .dialog-pane .button {
-    -fx-background-color: #303942;
-    -fx-text-fill: #e1e5ea;
-    -fx-background-radius: 0;
-    -fx-border-radius: 0;
-    -fx-padding: 11 18;
+    -fx-background-insets: 0;
+    -fx-background-color: -pusula-kart;
+    -fx-text-fill: -pusula-metin;
+    -fx-border-color: -pusula-cerceve;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-min-height: 36;
+    -fx-padding: 8 16;
     -fx-cursor: hand;
+    -fx-graphic-text-gap: 9;
 }
-
-.dialog-pane .button:hover {
-    -fx-background-color: #414c56;
-}
-
-.dialog-pane .primary-button {
-    -fx-background-color: #d99546;
-    -fx-text-fill: #181d23;
+.dialog-pane .button:hover { -fx-background-color: derive(-pusula-kart, 22%); }
+.dialog-pane .button:focused { -fx-border-color: -pusula-vurgu; }
+.dialog-pane .button:default, .dialog-pane .button.save-action {
+    -fx-text-fill: #0d1921;
+    -fx-background-color: -pusula-vurgu;
+    -fx-border-color: transparent;
     -fx-font-weight: bold;
 }
-
-.dialog-pane .primary-button:hover {
-    -fx-background-color: #e9aa61;
+.dialog-pane .button:default:hover, .dialog-pane .button.save-action:hover { -fx-background-color: derive(-pusula-vurgu, 22%); }
+.dialog-pane .button:default:focused { -fx-border-color: #f2f7ff; }
+.dialog-pane .button.delete-action, .dialog-pane .button.delete-action:default {
+    -fx-background-color: #ff9497;
+    -fx-text-fill: #3c101b;
 }
+.dialog-pane .button.delete-action:hover { -fx-background-color: #ffb1b3; }
+.dialog-pane .button:pressed { -fx-opacity: .8; }
+.dialog-pane .button:disabled { -fx-opacity: .45; }
 
-.dialog-pane .scroll-pane,
-.dialog-pane .scroll-pane .viewport {
-    -fx-background-color: #181d23;
+/* Başlık, gövde ve alt düğmeler birbirinden bağımsız yerleşir. */
+.dialog-pane.entry-dialog {
+    -fx-border-color: -pusula-cerceve;
+    -fx-border-radius: 15;
+    -fx-background-radius: 15;
+    -fx-padding: 0;
 }
-
-.dialog-pane .scroll-bar {
-    -fx-background-color: #20262d;
+.dialog-pane.entry-dialog > .form-heading {
+    -fx-padding: 20 24 18 24;
+    -fx-background-color: transparent;
+    -fx-border-color: -pusula-kenar;
+    -fx-border-width: 0 0 1 0;
 }
-
-.dialog-pane .scroll-bar .thumb {
-    -fx-background-color: #49535e;
-    -fx-background-radius: 0;
+.form-icon {
+    -fx-fill: transparent;
+    -fx-stroke: -pusula-vurgu;
+    -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
 }
-
-.dialog-pane .button-bar {
-    -fx-padding: 15;
+.form-badge {
+    -fx-min-width: 46;
+    -fx-min-height: 46;
+    -fx-max-height: 46;
+    -fx-background-color: -pusula-secili;
+    -fx-background-radius: 13;
 }
-
-.dialog-pane .error-label {
-    -fx-text-fill: #e65c5c;
+.dialog-pane .label.form-section { -fx-font-size: 10.5; -fx-text-fill: -pusula-vurgu; -fx-font-weight: bold; }
+.dialog-pane .label.form-title { -fx-font-size: 21; -fx-font-weight: bold; -fx-text-fill: #f4f7fb; }
+.dialog-pane .button.close-action {
+    -fx-min-height: 32;
+    -fx-min-width: 32;
+    -fx-padding: 7;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
 }
-
-.dialog-pane .success-label {
-    -fx-text-fill: #55b881;
+.dialog-pane .close-action:hover, .dialog-pane .close-action:focused { -fx-background-color: -pusula-kart; }
+.dialog-pane .close-action .form-icon { -fx-stroke: -pusula-soluk; }
+.dialog-pane .save-action .form-icon { -fx-stroke: #0d1921; -fx-stroke-width: 2.1; }
+.dialog-pane .label.form-hint { -fx-text-fill: -pusula-soluk; -fx-font-size: 12; }
+.dialog-pane > .entry-body, .dialog-pane .entry-grid,
+.dialog-pane .scroll-pane, .dialog-pane .scroll-pane > .viewport,
+.dialog-pane .scroll-pane > .corner {
+    -fx-background: -pusula-panel;
+    -fx-background-color: -pusula-panel;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-width: 0;
 }
-
-.dialog-pane .muted-label {
-    -fx-text-fill: #89949f;
+.dialog-pane .entry-grid { -fx-padding: 19 24 20 24; }
+.dialog-pane .label.field-name { -fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #dce6f0; }
+.dialog-pane .label.field-required { -fx-text-fill: -pusula-vurgu; -fx-font-weight: bold; }
+.dialog-pane .label.form-error {
+    -fx-background-color: #42242d;
+    -fx-padding: 10 24;
+    -fx-text-fill: #ffb6bb;
+    -fx-font-weight: bold;
 }
+.dialog-pane .text-field, .dialog-pane .text-area, .dialog-pane .combo-box, .dialog-pane .date-picker {
+    -fx-background-color: -pusula-alan;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: -pusula-cerceve;
+    -fx-border-radius: 8;
+    -fx-text-fill: #eff5fb;
+    -fx-prompt-text-fill: #91a2b4;
+    -fx-highlight-fill: -pusula-uzerinde;
+    -fx-highlight-text-fill: white;
+    -fx-font-size: 13;
+}
+.dialog-pane .text-field, .dialog-pane .combo-box, .dialog-pane .date-picker {
+    -fx-pref-height: 39;
+    -fx-min-height: 39;
+}
+.dialog-pane .text-field { -fx-padding: 8 11; }
+.dialog-pane .text-field:hover, .dialog-pane .text-area:hover,
+.dialog-pane .combo-box:hover, .dialog-pane .date-picker:hover { -fx-border-color: #64788a; }
+.dialog-pane .text-field:focused, .dialog-pane .text-area:focused, .dialog-pane .combo-box:focused,
+.dialog-pane .combo-box:showing, .dialog-pane .date-picker:focused, .dialog-pane .date-picker:showing {
+    -fx-border-color: -pusula-vurgu;
+    -fx-effect: dropshadow(gaussian, -pusula-uzerinde, 6, 0.15, 0, 0);
+}
+.dialog-pane .combo-box, .dialog-pane .arrow-button { -fx-cursor: hand; }
+.dialog-pane .combo-box .list-cell { -fx-text-fill: #eff5fb; -fx-background-color: transparent; -fx-padding: 7 11; }
+.dialog-pane .combo-box .arrow-button, .dialog-pane .date-picker > .arrow-button { -fx-background-color: transparent; }
+.dialog-pane .combo-box .arrow-button .arrow, .dialog-pane .date-picker > .arrow-button > .arrow { -fx-background-color: -pusula-soluk; }
+.dialog-pane .date-picker > .text-field {
+    -fx-min-height: 34;
+    -fx-pref-height: 34;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-effect: none;
+}
+.combo-box-popup .list-view { -fx-background-color: #202832; -fx-padding: 4; }
+.combo-box-popup .list-view .list-cell { -fx-background-color: #202832; -fx-text-fill: #e6edf4; -fx-padding: 9 11; }
+.combo-box-popup .list-view .list-cell:filled:selected { -fx-background-color: #354553; }
+.combo-box-popup .list-view .list-cell:filled:hover { -fx-background-color: #415363; }
+.dialog-pane .text-area { -fx-padding: 0; -fx-pref-height: 69; -fx-min-height: 69; }
+.dialog-pane .text-area .scroll-pane, .dialog-pane .text-area .scroll-pane > .viewport, .dialog-pane .text-area .content {
+    -fx-background: -pusula-alan;
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+.dialog-pane .text-area .content { -fx-padding: 9 11; }
+.dialog-pane .scroll-bar { -fx-background-color: transparent; }
+.dialog-pane .scroll-bar:vertical { -fx-pref-width: 11; }
+.dialog-pane .scroll-bar .thumb { -fx-background-color: #506173; -fx-background-radius: 6; }
+.dialog-pane .location-card {
+    -fx-background-color: -pusula-kart;
+    -fx-background-radius: 10;
+    -fx-padding: 12 14;
+    -fx-border-radius: 10;
+    -fx-border-color: -pusula-kenar;
+}
+.dialog-pane .label.location-info { -fx-text-fill: -pusula-soluk; -fx-font-size: 12; }
+.dialog-pane .button.map-action {
+    -fx-background-color: -pusula-secili;
+    -fx-border-color: derive(-pusula-uzerinde, 18%);
+    -fx-text-fill: -pusula-vurgu;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14;
+}
+.dialog-pane .button.map-action:hover, .dialog-pane .button.map-action:focused {
+    -fx-background-color: -pusula-uzerinde;
+    -fx-border-color: -pusula-vurgu;
+}
+.dialog-pane .button.remove-location { -fx-padding: 7 10; -fx-text-fill: #ffa6ae; }
+.dialog-pane > .header-panel .graphic-container { -fx-padding: 0; }
+.info-dialog .info-row {
+    -fx-border-color: -pusula-kenar;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 11 20;
+}
+.info-dialog .label.info-key { -fx-text-fill: -pusula-soluk; -fx-font-size: 12; }
+.info-dialog > .header-panel .label { -fx-text-fill: -pusula-vurgu; }

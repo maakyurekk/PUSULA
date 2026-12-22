@@ -155,6 +155,7 @@
         </placeholder>
 
     </TableView>
+    <VBox fx:id="seciliDetay" spacing="5" styleClass="detail-panel"/>
 
     <HBox spacing="10">
 

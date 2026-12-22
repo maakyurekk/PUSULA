@@ -1,6 +1,8 @@
 
 package com.pusula.map;
 
+import com.pusula.util.Tema;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -44,13 +46,16 @@ public final class KonumSecici {
 
         mapView.setCenter(39.0, 35.0);
         mapView.setZoom(6);
+        HaritaBaglami baglam = HaritaBaglami.yukle();
+        baglam.odakla(mapView);
+        baglam.ciz(mapView);
 
         Label baslik = new Label("HARİTADAN KONUM SEÇ");
 
         baslik.setStyle(
             "-fx-font-size: 18px;" +
             "-fx-font-weight: bold;" +
-            "-fx-text-fill: #d99546;"
+            "-fx-text-fill: -pusula-vurgu;"
         );
 
         Label aciklama = new Label(
@@ -58,7 +63,7 @@ public final class KonumSecici {
         );
 
         aciklama.setStyle(
-            "-fx-text-fill: #a5afb9;"
+            "-fx-text-fill: -pusula-soluk;"
         );
 
         Label koordinatLabel = new Label(
@@ -66,7 +71,7 @@ public final class KonumSecici {
         );
 
         koordinatLabel.setStyle(
-            "-fx-text-fill: #d99546;" +
+            "-fx-text-fill: -pusula-vurgu;" +
             "-fx-font-family: Consolas;" +
             "-fx-font-size: 14px;"
         );
@@ -111,13 +116,13 @@ public final class KonumSecici {
 
             secilen[0] = coordinate;
 
-            mapView.clearMarkers();
+            baglam.ciz(mapView);
 
             mapView.addMarker(
                 new MapMarker(
                     coordinate,
                     "Seçilen konum",
-                    Color.web("#d99546")
+                    Color.web("#a66bea")
                 )
             );
 
@@ -146,7 +151,7 @@ public final class KonumSecici {
                 new MapMarker(
                     mevcutKonum,
                     "Mevcut konum",
-                    Color.web("#d99546")
+                    Color.web("#a66bea")
                 )
             );
 
@@ -200,7 +205,7 @@ public final class KonumSecici {
         ustPanel.setPadding(new Insets(15));
 
         ustPanel.setStyle(
-            "-fx-background-color: #20262d;"
+            "-fx-background-color: -pusula-panel;"
         );
 
         Region altBosluk = new Region();
@@ -222,7 +227,7 @@ public final class KonumSecici {
         altPanel.setPadding(new Insets(15));
 
         altPanel.setStyle(
-            "-fx-background-color: #20262d;"
+            "-fx-background-color: -pusula-panel;"
         );
 
         BorderPane root = new BorderPane();
@@ -232,10 +237,13 @@ public final class KonumSecici {
         root.setBottom(altPanel);
 
         root.setStyle(
-            "-fx-background-color: #181d23;"
+            "-fx-background-color: -pusula-zemin;"
         );
 
-        Scene scene = new Scene(root, 1000, 680);
+        Tema.uygula(root);
+        var ekran = Tema.ekran(owner);
+        Scene scene = new Scene(root, Math.min(1000, ekran.getWidth() - 40),
+            Math.min(680, ekran.getHeight() - 70));
 
         var css = KonumSecici.class.getResource(
             "/css/dashboard.css"
